@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.66</title>
+<title>YKS RPG V3.67</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -115,7 +115,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.66</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.67</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
@@ -1835,6 +1835,7 @@ let plannerWeek=null;
 function planLockReason(s){
  if(COACH_MODE)return 'Koç görünümü: salt okunur.';
  if(!validDay(s)||s<START)return 'Takip başlangıcından önceki günler düzenlenemez.';
+ if(s===today()&&!isRest(s))return '';
  if(dayHasTransfer(s))return 'Ders aktarımı var: plan kilitli.';
  if(s<today())return '';
  if(state.swaps[s])return 'Swap kaydı var: plan kilitli.';
@@ -1851,7 +1852,7 @@ function setDayPlan(s,keys){
  const frequencies=slots=>slots.reduce((acc,slot)=>{const key=planSlotBase(slot);acc[key]=(acc[key]||0)+1;return acc},{});
  const oldCount=frequencies(original),newCount=frequencies(keys);
  if(Object.entries(newCount).some(([key,n])=>n>Math.max(1,oldCount[key]||0)))return false;
- if(removed.some(k=>completedPlanSlot(s,k)))return false;
+ if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k))return false;
  // Past days permit removing unfinished lessons only, not adding or reordering.
  if(s<today()&&keys.join('|')!==original.filter(k=>!removed.includes(k)).join('|'))return false;
  if(removed.length&&!confirm(fmt(s)+' planından '+removed.map(k=>planSlotName(s,k)).join(', ')+' kaldırılsın mı?\n\nBu derslerin tamamlanma işaretleri ve plan notları kaldırılır; XP, Rank ve streak yeniden hesaplanır. Kayıtlı kronometre süreleri ve alınmış ödüller korunur.'))return false;
@@ -1861,6 +1862,7 @@ function writeDayPlan(s,keys){
  // Called only after edit permissions and any destructive confirmation are checked.
  if(!canEditPlan(s))return;
  const removed=plannedTasks(s).filter(k=>!keys.includes(k));
+ if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k))return;
  for(const k of removed){delete state.checks[checkKey(s,k)];delete state.checks[s+'|'+k]}
  if(removed.includes(state.swaps[s]?.outKey))delete state.swaps[s];
  const w=monday(s);if(!state.weekPlans[w]||typeof state.weekPlans[w]!=='object'||Array.isArray(state.weekPlans[w]))state.weekPlans[w]={};
@@ -1877,7 +1879,7 @@ function resetWeekPlan(){
 }
 function planSessionSummary(a,b){let done=0,total=0;const end=b<today()?b:today();for(let s=a<START?START:a;s<=end;s=add(s,1)){const counts=taskCounts(s);done+=counts.done;total+=counts.total}return {done,total,text:`${done} / ${total} (bugüne kadar)`}}
 function renderPlanner(items=radarData()){
- if(!plannerWeek)plannerWeek=add(monday(today()),7);$('planWeek').value=plannerWeek;
+ if(!plannerWeek)plannerWeek=monday(today());$('planWeek').value=plannerWeek;
  const days=datesBetween(plannerWeek,add(plannerWeek,6)),radar=new Set(items.filter(x=>x.level!=='balanced').map(x=>x.key)),counts={total:0,geo:0,physics:0,chem:0,bio:0,mat:0,other:0};
  for(const s of days)for(const k of tasks(s)){const subject=radarSubject(planSlotBase(k));counts.total++;if(Object.hasOwn(counts,subject)&&subject!=='total'&&subject!=='other')counts[subject]++;else counts.other++}
  $('planSummary').innerHTML=statHTML('Planlanan ana oturum',counts.total)+statHTML('Geometri',counts.geo)+statHTML('Fizik',counts.physics)+statHTML('Kimya',counts.chem)+statHTML('Biyoloji',counts.bio)+statHTML('TYT Matematik',counts.mat)+statHTML('Diğer',counts.other);
@@ -1889,7 +1891,7 @@ function renderPlanner(items=radarData()){
   keys.forEach((k,index)=>{const base=planSlotBase(k),row=document.createElement('div');row.className='planRow';const label=document.createElement('span');label.className='planName';label.textContent=planSlotName(s,k)+' · '+xpFor(s,base)+' XP';row.append(label);
    if(radar.has(radarSubject(base))){const tag=document.createElement('small');tag.className='radarTag';tag.textContent='⚠️ Radarda';row.append(tag)}
    const swap=currentSwap(s);if(swap?.outKey===k){const tag=document.createElement('small');tag.className='swapTag';tag.textContent='↔ '+EXTRA_NAMES[swap.inKey]+' olarak çalışılacak';row.append(tag)}
-   for(const [text,disabled,action] of [['↑',index===0,()=>{const next=[...keys];[next[index-1],next[index]]=[next[index],next[index-1]];setDayPlan(s,next)}],['↓',index===keys.length-1,()=>{const next=[...keys];[next[index+1],next[index]]=[next[index],next[index+1]];setDayPlan(s,next)}],['Kaldır',false,()=>removePlannedLesson(s,k)]]){const button=document.createElement('button');button.textContent=text;button.setAttribute('aria-label',planSlotName(s,k)+' '+text);button.disabled=!editable||disabled||(s<today()&&(text!=='Kaldır'||completedPlanSlot(s,k)));button.onclick=action;row.append(button)}card.append(row);appendPlanNoteEditor(card,s,k);
+   for(const [text,disabled,action] of [['↑',index===0,()=>{const next=[...keys];[next[index-1],next[index]]=[next[index],next[index-1]];setDayPlan(s,next)}],['↓',index===keys.length-1,()=>{const next=[...keys];[next[index+1],next[index]]=[next[index],next[index+1]];setDayPlan(s,next)}],['Kaldır',false,()=>removePlannedLesson(s,k)]]){const button=document.createElement('button');button.textContent=text;button.setAttribute('aria-label',planSlotName(s,k)+' '+text);button.disabled=!editable||disabled||(s<today()&&text!=='Kaldır')||(text==='Kaldır'&&(completedPlanSlot(s,k)||!!outgoingTransfer(s,k)||currentSwap(s)?.outKey===k));button.onclick=action;row.append(button)}card.append(row);appendPlanNoteEditor(card,s,k);
   });
   const add=document.createElement('div');add.className='planAdd';const select=document.createElement('select');select.setAttribute('aria-label',s+' eklenecek ders');
   const used=new Set(keys.map(planSlotBase));let availableCount=0;
@@ -1904,12 +1906,12 @@ function renderPlanner(items=radarData()){
   const label=document.createElement('label');label.textContent='📝 Ders notu (opsiyonel)';const note=document.createElement('textarea');note.rows=2;note.maxLength=PLAN_NOTE_LIMIT;note.value=draft.text;note.placeholder='Örn. Üçgende merkezlerden 20 soru çöz.';note.disabled=select.disabled;note.setAttribute('aria-label',s+' yeni ders notu');label.append(note);
   const remember=()=>planAddDrafts.set(s,{key:select.value,text:note.value});note.oninput=remember;select.onchange=remember;
   const button=document.createElement('button');button.textContent='Ders ekle';button.disabled=select.disabled;button.onclick=()=>addPlannedLesson(s,select.value,note.value);add.append(select,label,button);card.append(add);
-  const reset=document.createElement('button');reset.textContent='Günün planını temizle';reset.disabled=!editable||s<today();reset.onclick=()=>resetDayPlan(s);card.append(reset);wrap.append(card);
+  const reset=document.createElement('button');reset.textContent='Günün planını temizle';reset.disabled=!editable||s<today()||keys.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k);reset.onclick=()=>resetDayPlan(s);card.append(reset);wrap.append(card);
  }
 }
 function initV33(){
  $('radarShortcut').onclick=()=>showTab('radarTab');$('errorWindow').onchange=renderErrorAnalysis;$('errorSubject').onchange=renderErrorAnalysis;
- plannerWeek=add(monday(today()),7);$('planWeek').onchange=()=>{if(!validDay($('planWeek').value))return;plannerWeek=monday($('planWeek').value);renderPlanner();if(COACH_MODE)enforceCoachReadOnly()};
+ plannerWeek=monday(today());$('planWeek').onchange=()=>{if(!validDay($('planWeek').value))return;plannerWeek=monday($('planWeek').value);renderPlanner();if(COACH_MODE)enforceCoachReadOnly()};
  for(const [id,getWeek] of [['planPrev',()=>add(plannerWeek,-7)],['planNext',()=>add(plannerWeek,7)],['planCurrent',()=>monday(today())]])$(id).onclick=()=>{plannerWeek=getWeek();renderPlanner();if(COACH_MODE)enforceCoachReadOnly()};
  $('resetPlanWeek').onclick=resetWeekPlan;
  $('editSelectedPlan').onclick=()=>{plannerWeek=monday(selected);showTab('planTab');renderPlanner();if(COACH_MODE)enforceCoachReadOnly();const card=document.querySelector('.planCard[data-date="'+selected+'"]');if(card)card.scrollIntoView({block:'start'})};
