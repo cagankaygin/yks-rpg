@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.74</title>
+<title>YKS RPG V3.75</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.74</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.75</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
@@ -196,7 +196,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
         <label>Konu<input id="vaultQuestionTopic" list="vaultTopicOptions" maxlength="120" placeholder="Örn. Üçgende merkezler" required><datalist id="vaultTopicOptions"></datalist></label>
         <label>Çözümü öğrendiğim tarih<input id="vaultLearnedDate" type="date" required></label>
         <label>Sayfa no<input id="vaultPage" type="text" inputmode="numeric" maxlength="20" placeholder="84" required></label>
-        <label>Zorluk<select id="vaultDifficulty"><option value="">Henüz atanmadı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label>Soru no<input id="vaultQuestionNo" type="text" maxlength="100" placeholder="7 veya 3, 7, 11" required></label>
+        <label>Zorluk<select id="vaultDifficulty"><option value="">Henüz atanmadı</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label>Soru no<input id="vaultQuestionNo" type="text" maxlength="100" placeholder="7 veya 3, 7, 11" required></label>
       </div>
       <div class="actions"><button class="primary" type="submit">🔴 Kasaya ekle</button></div>
       <p class="notice" id="vaultQuestionNotice" aria-live="polite"></p>
@@ -207,7 +207,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
   
 <section class="panel vaultHero">
     <div class="top"><div><span class="overline">BUGÜNÜN TEKRAR NABZI</span><h2>🔥 Bugün yapılacaklar</h2></div><button id="vaultStartDue" class="primary" type="button">Bugünküleri çöz</button></div>
-    <div class="stats vaultStats" id="vaultSummary"></div><details class="vaultDailyGroup" id="vaultDifficultyDetails"><summary>🎯 Zorluk profili ve seviye rehberi</summary><p class="notice">D: standart / bilgi eksiği · C: küçük püf noktası · B: birden çok bilgi ve yorum · A: güçlü muhakeme · S: YKS üst sınırı, özgün çözüm. İnsafsız: zorunlu analizden hariç. Zorluk, çözüm sonucundan bağımsızdır.</p><p class="notice">Başarı oranı, yeni sistemde seviyesi kaydedilmiş çözüm denemelerinden hesaplanır (son 30 kayıt/soru). Eski denemeler korunur, geriye dönük seviye uydurulmaz.</p><div id="vaultDifficultyProfile"></div></details>
+    <div class="stats vaultStats" id="vaultSummary"></div><details class="vaultDailyGroup" id="vaultDifficultyDetails"><summary>🎯 Zorluk profili ve seviye rehberi</summary><p class="notice">Kazanım tekrarı: konunun temel kazanımını pekiştiren veya unutulan bilgiyi hatırlatan soru (zorunlu analize dahil, ayrı kota yok) · D: standart / bilgi eksiği · C: küçük püf noktası · B: birden çok bilgi ve yorum · A: güçlü muhakeme · S: YKS üst sınırı, özgün çözüm. İnsafsız: zorunlu analizden hariç. Zorluk, çözüm sonucundan bağımsızdır.</p><p class="notice">Başarı oranı, yeni sistemde seviyesi kaydedilmiş çözüm denemelerinden hesaplanır (son 30 kayıt/soru). Eski denemeler korunur, geriye dönük seviye uydurulmaz.</p><div id="vaultDifficultyProfile"></div></details>
     <p class="notice">Yalnızca daha önce senin aktif tekrar zincirine soktuğun sorular burada günü geldiğinde görünür. Hiç dokunmadığın mavi Serbest Havuz soruları otomatik görev olmaz.</p>
     <div id="vaultDueList"></div></section><section class="panel"><h2>🎯 Bugünkü analizlerim</h2><div id="vaultDailyHistory"></div>
   </section>
@@ -218,7 +218,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
     <div class="vaultSessionRef" id="vaultSessionRef"></div>
     <div class="vaultSub" id="vaultSessionSub"></div>
     <p class="notice">Önce çözümü açmadan gerçek bir deneme yap. Sonucu ancak denemenden sonra işaretle.</p>
-    <label style="margin:12px 0;display:block">Çözüm sonrası zorluk seviyesi<select id="vaultSessionDifficulty"><option value="">Henüz atanmadı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label>
+    <label style="margin:12px 0;display:block">Çözüm sonrası zorluk seviyesi<select id="vaultSessionDifficulty"><option value="">Henüz atanmadı</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label>
     <div class="vaultResultButtons">
       <button id="vaultSolved" class="solved" type="button">✅ Çözdüm</button>
       <button id="vaultPartial" class="partial" type="button">◐ Kısmen çözdüm</button>
@@ -235,7 +235,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
           <label>Ders<select id="vaultFilterSubject" class="viewControl"><option value="">Tümü</option></select></label>
           <label>Kitap<select id="vaultFilterBook" class="viewControl"><option value="">Tümü</option></select></label>
           <label>Konu<input id="vaultFilterTopic" class="viewControl" type="search" placeholder="Konu ara"></label>
-          <label>Zorluk<select id="vaultFilterDifficulty" class="viewControl"><option value="">Tüm zorluklar</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option><option value="unknown">Henüz atanmadı</option></select></label>
+          <label>Zorluk<select id="vaultFilterDifficulty" class="viewControl"><option value="">Tüm zorluklar</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option><option value="unknown">Henüz atanmadı</option></select></label>
         </div>
         <div class="actions"><button id="vaultRandom20" type="button">🎲 Karıştır ve 20 seç</button><button id="vaultClearSelection" type="button">Seçimi temizle</button><button id="vaultStartSelected" class="primary" type="button">Seçilenleri çöz <span id="vaultSelectedCount">0</span></button></div>
         <div id="vaultReadyList"></div>
@@ -375,7 +375,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
         <label>Konu<input id="quickVaultTopic" list="quickVaultTopicOptions" maxlength="120" placeholder="Örn. Üçgende merkezler" required><datalist id="quickVaultTopicOptions"></datalist></label>
         <label>Çözümü öğrendiğim tarih<input id="quickVaultDate" type="date" required></label>
         <label>Sayfa no<input id="quickVaultPage" type="text" inputmode="numeric" maxlength="20" placeholder="84" required></label>
-        <label>Zorluk<select id="quickVaultDifficulty"><option value="">Henüz atanmadı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label class="full">Soru no<input id="quickVaultQuestionNo" type="text" maxlength="100" placeholder="7 veya 3, 7, 11" required></label>
+        <label>Zorluk<select id="quickVaultDifficulty"><option value="">Henüz atanmadı</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label class="full">Soru no<input id="quickVaultQuestionNo" type="text" maxlength="100" placeholder="7 veya 3, 7, 11" required></label>
       </div>
       <div class="actions"><button class="primary" type="submit">🔴 Kasaya ekle</button><button id="quickVaultGoManage" type="button">Kaynakları yönet</button></div>
       <p class="notice" id="quickVaultNotice" aria-live="polite"></p>
@@ -391,7 +391,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
       <div class="formGrid">
         <label>Ders<select id="mockVaultSubject" required></select></label>
         <label>Çözümü öğrendiğim tarih<input id="mockVaultLearnedDate" type="date" required></label>
-        <label>Zorluk<select id="mockVaultDifficulty"><option value="">Henüz atanmadı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label class="full">Soru no<input id="mockVaultQuestionNo" type="text" maxlength="160" placeholder="Örn. 12, 18, 27" required></label>
+        <label>Zorluk<select id="mockVaultDifficulty"><option value="">Henüz atanmadı</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label class="full">Soru no<input id="mockVaultQuestionNo" type="text" maxlength="160" placeholder="Örn. 12, 18, 27" required></label>
         <label class="full">Konu <input id="mockVaultTopic" type="text" maxlength="120" placeholder="İsteğe bağlı · Örn. Problemler"></label>
       </div>
       <div class="divider"></div>
@@ -436,7 +436,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
         <label><input type="radio" name="mathAnalysisMethod" value="self" checked>✅ Çözümü görmeden kendim yaptım</label>
         <label><input type="radio" name="mathAnalysisMethod" value="video">🎥 Video/çözümden öğrendim</label>
       </div>
-      <label>Zorluk<select id="mathAnalysisDifficulty"><option value="">Henüz atanmadı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label id="mathAnalysisVaultWrap" style="margin-top:10px"><input id="mathAnalysisAddVault" type="checkbox" checked> Video çözümle öğrendiysem Zor Soru Kasası’na da ekle</label></div>
+      <label>Zorluk<select id="mathAnalysisDifficulty"><option value="">Henüz atanmadı</option><option value="review">🔵 Kazanım tekrarı</option><option value="rankD">🟢 D · Temel</option><option value="rankC">🟡 C · Orta</option><option value="rankB">🟠 B · Zor</option><option value="rankA">🔴 A · Çok zor</option><option value="rankS">🟣 S · Elit</option><option value="outside">⚪ İnsafsız</option></select></label><label id="mathAnalysisVaultWrap" style="margin-top:10px"><input id="mathAnalysisAddVault" type="checkbox" checked> Video çözümle öğrendiysem Zor Soru Kasası’na da ekle</label></div>
       <p class="notice">“Kendim yaptım” kaydı kasaya girmez; bağımsız geri kazanım istatistiğine eklenir. Video çözüm gerekiyorsa 7 günlük tekrar zincirine aktarabilirsin.</p>
       <div class="actions"><button class="primary" type="submit">Analizi kaydet</button></div>
       <p class="notice" id="mathAnalysisNotice" aria-live="polite"></p>
@@ -2117,9 +2117,10 @@ function appendPlanNoteEditor(card,day,key){
 
 
 
-const VAULT_DIFFICULTIES={"rankD":"🟢 D · Temel","rankC":"🟡 C · Orta","rankB":"🟠 B · Zor","rankA":"🔴 A · Çok zor","rankS":"🟣 S · Elit","outside":"⚪ İnsafsız"};
+const VAULT_DIFFICULTIES={"review":"🔵 Kazanım tekrarı","rankD":"🟢 D · Temel","rankC":"🟡 C · Orta","rankB":"🟠 B · Zor","rankA":"🔴 A · Çok zor","rankS":"🟣 S · Elit","outside":"⚪ İnsafsız"};
 const VAULT_RANK_WEIGHTS={rankD:.10,rankC:.25,rankB:.35,rankA:.25,rankS:.05};
 function vaultIsRank(key){return Object.hasOwn(VAULT_RANK_WEIGHTS,key)}
+function vaultTracksDifficulty(key){return key==="review"||vaultIsRank(key)}
 function vaultHasLegacyDifficulty(raw){return Array.isArray(raw?.questions)&&raw.questions.some(q=>q&&typeof q.difficulty==='string'&&q.difficulty!==''&&!Object.hasOwn(VAULT_DIFFICULTIES,q.difficulty))}
 const VAULT_SUBJECTS={
  mathStudy:'TYT Matematik',problem:'Problem',geo:'Geometri',physics:'TYT Fizik',chem:'TYT Kimya',bio:'TYT Biyoloji',
@@ -2155,7 +2156,7 @@ function normalizeQuestionVault(raw){
   const addedAt=validDay(q.addedAt)?q.addedAt:today(),firstEligibleAt=validDay(q.firstEligibleAt)?q.firstEligibleAt:add(addedAt,7);
   const active=!!q.active,mastered=!!q.mastered,stage=Math.max(0,Math.min(3,Number(q.successStage)||0));
   const result=['solved','partial','failed'].includes(q.lastResult)?q.lastResult:null;
-  const history=Array.isArray(q.history)?q.history.filter(h=>h&&validDay(h.date)&&['solved','partial','failed'].includes(h.result)).map(h=>({date:h.date,result:h.result,...(vaultIsRank(h.difficulty)?{difficulty:h.difficulty}:{})})).slice(-30):[];
+  const history=Array.isArray(q.history)?q.history.filter(h=>h&&validDay(h.date)&&['solved','partial','failed'].includes(h.result)).map(h=>({date:h.date,result:h.result,...(vaultTracksDifficulty(h.difficulty)?{difficulty:h.difficulty}:{})})).slice(-30):[];
   const common={
    id:q.id,sourceType,topic:typeof q.topic==='string'&&q.topic.trim()?q.topic.trim().slice(0,120):'Konu belirtilmedi',
    page:typeof q.page==='string'||typeof q.page==='number'?String(q.page).trim().slice(0,20):'',
@@ -2328,7 +2329,7 @@ function renderVaultDue(){
 }
 function vaultDifficultyStats(questions){
  const buckets=Object.fromEntries([...Object.keys(VAULT_DIFFICULTIES),'unknown'].map(k=>[k,{count:0,attempts:0,solved:0}]));
- for(const q of questions){buckets[Object.hasOwn(VAULT_DIFFICULTIES,q.difficulty)?q.difficulty:'unknown'].count++;for(const h of q.history||[]){if(!vaultIsRank(h.difficulty))continue;const b=buckets[h.difficulty];b.attempts++;if(h.result==='solved')b.solved++;}}
+ for(const q of questions){buckets[Object.hasOwn(VAULT_DIFFICULTIES,q.difficulty)?q.difficulty:'unknown'].count++;for(const h of q.history||[]){if(!vaultTracksDifficulty(h.difficulty))continue;const b=buckets[h.difficulty];b.attempts++;if(h.result==='solved')b.solved++;}}
  return buckets;
 }
 function renderVaultDifficultyProfile(){
@@ -2341,7 +2342,7 @@ function renderVaultDifficultyProfile(){
  for(const [key,b] of Object.entries(stats)){
  const line=document.createElement('div');line.className='vaultTopicRow';
  const name=document.createElement('span');name.textContent=VAULT_DIFFICULTIES[key]||'Atanmamış';
- const value=document.createElement('small');value.textContent=b.count+' soru'+(vaultIsRank(key)?' · '+(b.attempts?Math.round(100*b.solved/b.attempts)+'% bağımsız ('+b.solved+'/'+b.attempts+')':'Henüz deneme yok'):'');
+ const value=document.createElement('small');value.textContent=b.count+' soru'+(vaultTracksDifficulty(key)?' · '+(b.attempts?Math.round(100*b.solved/b.attempts)+'% bağımsız ('+b.solved+'/'+b.attempts+')':'Henüz deneme yok'):'');
  line.append(name,value);box.append(line);
  }wrap.append(box);
  }
@@ -2664,7 +2665,7 @@ function sendVaultQuestionToTeacher(){
 }
 function recordVaultResult(result){
  if(COACH_MODE||!['solved','partial','failed'].includes(result)||vaultSessionIndex>=vaultSessionIds.length)return;
- const q=vaultQuestions().find(x=>x.id===vaultSessionIds[vaultSessionIndex]);if(!q||q.mastered)return;const difficulty=$('vaultSessionDifficulty');if(difficulty.dataset.questionId===q.id){if(Object.hasOwn(VAULT_DIFFICULTIES,difficulty.value))q.difficulty=difficulty.value;else delete q.difficulty;}difficulty.dataset.questionId='';const day=today();ensureVaultGoalDay(day);const previouslySolved=q.successStage>0||q.history?.some(h=>h.result==='solved'),wasRepeat=q.active&&q.lastResult==='solved'&&q.successStage>0;q.active=true;q.lastAttemptAt=day;q.lastResult=result;q.history??=[];q.history.push({date:day,result,...(vaultIsRank(q.difficulty)?{difficulty:q.difficulty}:{})});if(q.history.length>30)q.history=q.history.slice(-30);
+ const q=vaultQuestions().find(x=>x.id===vaultSessionIds[vaultSessionIndex]);if(!q||q.mastered)return;const difficulty=$('vaultSessionDifficulty');if(difficulty.dataset.questionId===q.id){if(Object.hasOwn(VAULT_DIFFICULTIES,difficulty.value))q.difficulty=difficulty.value;else delete q.difficulty;}difficulty.dataset.questionId='';const day=today();ensureVaultGoalDay(day);const previouslySolved=q.successStage>0||q.history?.some(h=>h.result==='solved'),wasRepeat=q.active&&q.lastResult==='solved'&&q.successStage>0;q.active=true;q.lastAttemptAt=day;q.lastResult=result;q.history??=[];q.history.push({date:day,result,...(vaultTracksDifficulty(q.difficulty)?{difficulty:q.difficulty}:{})});if(q.history.length>30)q.history=q.history.slice(-30);
  if(result==='failed'){q.successStage=0;q.nextDueAt=add(day,7);q.mastered=false}
  else if(result==='partial'){q.nextDueAt=add(day,7);q.mastered=false}
  else{
