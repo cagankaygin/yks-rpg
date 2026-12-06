@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.71</title>
+<title>YKS RPG V3.72</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.71</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.72</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
@@ -2848,10 +2848,11 @@ function sleepXpTotals(a=SLEEP_START,b=calendarToday()){
 }
 function sleepState(){state.sleepTracking??={nights:{},routines:{},wakePresses:{}};state.sleepTracking.nights??={};state.sleepTracking.routines??={};state.sleepTracking.wakePresses??={};return state.sleepTracking}
 function sleepRoutine(day){return sleepState().routines[day]??={night:{},morning:{},nightXP:false,morningXP:false}}
+function sleepLocalClock(stamp){const d=new Date(stamp);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function sleepEditorFill(){
  const day=$('sleepWakeDate').value,e=sleepNights()[day],stamp=state.sleepTracking?.wakePresses?.[day];
  $('sleepBedTime').value=e?.bedtime||'23:00';
- $('sleepWakeTime').value=e?.wakeTime||(stamp?new Date(stamp).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false}):'07:30');
+ $('sleepWakeTime').value=e?.wakeTime||(stamp?sleepLocalClock(stamp):'07:30');
  $('sleepQuality').value=String(e?.quality||3);$('sleepNote').value=e?.note||'';
  $('sleepFeedback').textContent=e?'Bu tarihte kayıt var; kaydedersen güncellenir.':'';
  renderSleepRoutines();
@@ -2860,7 +2861,7 @@ function sleepWakeUp(){
  if(COACH_MODE)return;
  const day=calendarToday(),st=sleepState();$('sleepWakeDate').max=day;if(!st.wakePresses[day])st.wakePresses[day]=new Date().toISOString();
  $('sleepWakeDate').value=day;$('sleepNightForDay').value=day;
- sleepEditorFill();save();render();
+ sleepEditorFill();save();renderSleepTracking();render();
  $('sleepForm').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function sleepSave(event){
@@ -2872,7 +2873,7 @@ function sleepSave(event){
  if(!Number.isInteger(quality)||quality<1||quality>5)return;
  const st=sleepState(),old=st.nights[day];
  st.nights[day]={bedtime,wakeTime,quality,note:$('sleepNote').value.trim().slice(0,200),xpEligible:!!old?.xpEligible||sleepAllowed(day)};
- save();render();$('sleepFeedback').textContent='✓ '+fmt(day)+' kaydedildi · '+sleepTextMinutes(mins);
+ save();renderSleepTracking();$('sleepFeedback').textContent='✓ '+fmt(day)+' kaydedildi · '+sleepTextMinutes(mins);render();
 }
 function sleepDelete(day){
  if(COACH_MODE||!sleepNights()[day]||!confirm(fmt(day)+' tarihli uyku kaydı silinsin mi?'))return;
@@ -2907,14 +2908,14 @@ function renderSleepTracking(){
  const rested=entries.length?(entries.reduce((n,x)=>n+x.quality,0)/entries.length).toFixed(1):null;
  const scores=$('sleepXpSummary');scores.replaceChildren();
  for(const [name,value] of [['BUGÜNÜN UYKU XP',sleepAward(now).total+' / 39'],['BU HAFTA',sleepXpTotals(monday(now),now).total+' XP'],['TOPLAM',sleepXpTotals().total+' XP']]){
-  const tile=document.createElement('div');tile.className='stat',k=document.createElement('small'),v=document.createElement('b');k.textContent=name;v.textContent=value;tile.append(k,v);scores.append(tile);
+  const tile=document.createElement('div'),k=document.createElement('small'),v=document.createElement('b');tile.className='stat';k.textContent=name;v.textContent=value;tile.append(k,v);scores.append(tile);
  }
  const wake=state.sleepTracking?.wakePresses?.[now],button=$('sleepWakeButton');button.disabled=COACH_MODE||!!wake;
  button.textContent=wake?'✓ Günaydın kaydı yapıldı':'☀️ Günaydın! Uyandım';
  $('sleepWakeStatus').textContent=wake?'Uyanış kaydı: '+new Date(wake).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'. Saati aşağıdan düzeltebilirsin.':'Uyanınca bir kez dokun, saatin otomatik kaydedilsin. (+2 XP)';
  const summary=$('sleepSummary');summary.replaceChildren();
  for(const [name,value] of [['KAYITLI GECE',entries.length+' / 7'],['ORT. UYKU',avg===null?'—':sleepTextMinutes(avg)],['8 SAAT VE ÜSTÜ',entries.filter(e=>e.minutes>=480).length+' gece'],['DİNLENMİŞLİK',rested===null?'—':rested+' / 5']]){
-  const box=document.createElement('div');box.className='stat',label=document.createElement('small'),b=document.createElement('b');label.textContent=name;b.textContent=value;box.append(label,b);summary.append(box);
+  const box=document.createElement('div'),label=document.createElement('small'),b=document.createElement('b');box.className='stat';label.textContent=name;b.textContent=value;box.append(label,b);summary.append(box);
  }
  const graph=$('sleepWeekChart');graph.replaceChildren();
  for(const day of days){
