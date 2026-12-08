@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.75</title>
+<title>YKS RPG V3.76</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.75</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.76</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
@@ -639,7 +639,7 @@ function renderIncomingTransfers(day,wrap){
 }
 
 
-const VAULT_GOAL_START='2026-12-12',VAULT_GOAL_KEY='mandatoryVault';
+const VAULT_GOAL_START='2026-12-11',VAULT_GOAL_KEY='mandatoryVault';
 const VAULT_GOAL_NAMES=['Matematik','Geometri','Fizik','Kimya','Biyoloji'];
 const VAULT_GOAL_SUBJECTS=[['mathStudy','problem'],['geo'],['physics'],['chem'],['bio']];
 function vaultGoalBase(d){return [0,2,3].includes(idx(d))?[8,8,4,3,2]:[6,6,3,3,2]}
@@ -730,7 +730,7 @@ function vaultGoalPanel(d,withButton=true){
  if(withButton){const b=document.createElement('button');b.type='button';b.className='primary';b.textContent=p.complete?'Analiz tamamlandı':'Hedef sorularını çöz';b.disabled=COACH_MODE||d!==today()||p.complete||!p.total||isRest(d);b.onclick=startVaultGoal;box.append(b)}return box;
 }
 function vaultGoalWeekPanel(d){
- const start=add(d,-((idx(d)+2)%7)),end=add(start,6),box=document.createElement('div');box.className='vaultGoalCard';const title=document.createElement('strong');title.textContent='Cumartesi–Cuma analiz karnesi';box.append(title);
+ const start=add(d,-((idx(d)+3)%7)),end=add(start,6),box=document.createElement('div');box.className='vaultGoalCard';const title=document.createElement('strong');title.textContent='Cuma–Perşembe analiz karnesi';box.append(title);
  let goal=0,done=0,first=0,repeat=0,teacher=0;
  for(let day=start;day<=end&&day<=today();day=add(day,1)){if(day<VAULT_GOAL_START||isRest(day))continue;const p=vaultGoalProgress(day);goal+=p.total;done+=p.done;for(const e of Object.values(state.vaultGoalDays?.[day]?.entries||{})){if(e.first)first++;if(e.repeat&&e.result==='solved')repeat++;if(e.result==='teacher')teacher++}}
  const added=vaultQuestions().filter(q=>vaultGoalGroup(q)>=0&&q.addedAt>=start&&q.addedAt<=end&&q.addedAt<=today()).length;
