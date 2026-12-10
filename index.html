@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.77</title>
+<title>YKS RPG V3.78</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.77</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.78</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 
@@ -643,7 +643,13 @@ const VAULT_GOAL_START='2026-12-11',VAULT_GOAL_KEY='mandatoryVault';
 const VAULT_GOAL_NAMES=['TYT Matematik','TYT Geometri','TYT Fizik','AYT Matematik','AYT Geometri','AYT Fizik'];
 const VAULT_GOAL_SUBJECTS=[['mathStudy','problem'],['geo'],['physics'],['aytMath'],['aytGeo'],['aytPhysics']];
 const VAULT_GOAL_EXAMS=[{name:'TYT',start:0,end:3},{name:'AYT',start:3,end:6}];
-function vaultGoalBase(d){return [0,2,3].includes(idx(d))?[5,4,3,6,4,3]:[4,3,2,5,4,2]}
+// V3.77 mixed-phase plan retained; set activation date when owner requests AYT.
+const VAULT_AYT_FROM=null;
+function vaultGoalMixedBase(d){return [0,2,3].includes(idx(d))?[5,4,3,6,4,3]:[4,3,2,5,4,2]}
+function vaultAytEnabled(d){return !!VAULT_AYT_FROM&&d>=VAULT_AYT_FROM}
+function vaultGoalBase(d){return vaultAytEnabled(d)?vaultGoalMixedBase(d):[0,2,3].includes(idx(d))?[10,9,6,0,0,0]:[8,7,5,0,0,0]}
+function vaultGoalExamList(d){return VAULT_GOAL_EXAMS.filter(e=>e.name==='TYT'||vaultAytEnabled(d))}
+function vaultPhaseAllows(q,d=today()){const g=vaultGoalGroup(q);return g>=0&&(g<3||vaultAytEnabled(d))}
 function vaultGoalGroup(q){return VAULT_GOAL_SUBJECTS.findIndex(keys=>keys.includes(vaultQuestionSubject(q)))}
 function vaultGoalSum(a){return a.reduce((n,x)=>n+x,0)}
 function normalizeVaultGoalDays(raw){
@@ -655,7 +661,7 @@ function normalizeVaultGoalDays(raw){
 }
 function vaultGoalCandidates(d){
  const entries=state.vaultGoalDays?.[d]?.entries||{};
- return vaultQuestions().filter(q=>vaultGoalGroup(q)>=0&&q.difficulty!=='outside'&&!q.mastered&&!Object.hasOwn(entries,q.id)&&((!q.active&&q.firstEligibleAt<=d)||(q.active&&q.nextDueAt&&q.nextDueAt<=d)||(q.lastAttemptAt===d&&q.lastResult!=='solved')));
+ return vaultQuestions().filter(q=>vaultPhaseAllows(q,d)&&q.difficulty!=='outside'&&!q.mastered&&!Object.hasOwn(entries,q.id)&&((!q.active&&q.firstEligibleAt<=d)||(q.active&&q.nextDueAt&&q.nextDueAt<=d)||(q.lastAttemptAt===d&&q.lastResult!=='solved')));
 }
 function vaultGoalAllocate(base,available){
  const goals=base.map((n,i)=>Math.min(n,available[i]));
@@ -718,7 +724,7 @@ function startVaultGoal(examName){
 }
 function logVaultGoal(q,d,result,previouslySolved,wasRepeat){
  if(d<VAULT_GOAL_START||isRest(d)||!state.vaultGoalDays?.[d])return;
- const group=vaultGoalGroup(q);if(group<0||q.difficulty==='outside')return;
+ const group=vaultGoalGroup(q);if(!vaultPhaseAllows(q,d)||q.difficulty==='outside')return;
  const teacher=result==='failed'&&teacherQuestions().some(t=>t.vaultQuestionId===q.id&&t.addedAt===d);
  if(result!=='solved'&&!teacher)return;
  const entries=state.vaultGoalDays[d].entries,old=entries[q.id];if(old?.result==='solved')return;
@@ -727,8 +733,8 @@ function logVaultGoal(q,d,result,previouslySolved,wasRepeat){
 function vaultGoalPanel(d,withButton=true){
  const p=vaultGoalProgress(d),box=document.createElement('div');box.className='vaultGoalCard';
  const title=document.createElement('strong');title.textContent='🔍 Zorunlu Soru Analizi · '+(p.complete?'✓ ':'')+p.done+'/'+p.total+' · '+vaultGoalXP(d)+' XP';box.append(title);
- const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(vaultGoalBase(d))?'Uygun soru sayısına göre kota ayarlandı. TYT ve AYT kotaları birbirine aktarılmaz.':'TYT ve AYT hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
- for(const exam of VAULT_GOAL_EXAMS){
+ const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(vaultGoalBase(d))?'Uygun soru sayısına göre kota ayarlandı. TYT ve AYT kotaları birbirine aktarılmaz.':'Aktif sınav hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
+ for(const exam of vaultGoalExamList(d)){
  const section=document.createElement('div');section.className='vaultGoalCard';const h=document.createElement('strong'),total=vaultGoalSum(p.goals.slice(exam.start,exam.end)),done=vaultGoalSum(p.counts.slice(exam.start,exam.end).map((n,i)=>Math.min(n,p.goals[exam.start+i])));h.textContent=exam.name+' · '+done+'/'+total;section.append(h);
  for(let i=exam.start;i<exam.end;i++){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const num=document.createElement('b');num.textContent=Math.min(p.counts[i],p.goals[i])+'/'+p.goals[i];line.append(name,num);section.append(line)}
  if(withButton){const b=document.createElement('button');b.type='button';b.className='primary';b.textContent=total===0?'Uygun soru yok':done===total?'✓ '+exam.name+' tamamlandı':exam.name+' hedef sorularını çöz';b.disabled=COACH_MODE||d!==today()||done===total||isRest(d);b.onclick=()=>startVaultGoal(exam.name);section.append(b)}box.append(section);
@@ -739,7 +745,7 @@ function vaultGoalWeekPanel(d){
  const info=document.createElement('p');info.className='notice';info.textContent=fmt(start)+' – '+fmt(end);box.append(info);
  const totals=Array(VAULT_GOAL_NAMES.length).fill(0),done=Array(VAULT_GOAL_NAMES.length).fill(0),first=Array(VAULT_GOAL_NAMES.length).fill(0),repeat=Array(VAULT_GOAL_NAMES.length).fill(0),teacher=Array(VAULT_GOAL_NAMES.length).fill(0);
  for(let day=start;day<=end&&day<=today();day=add(day,1)){if(day<VAULT_GOAL_START||isRest(day))continue;const p=vaultGoalProgress(day);for(let i=0;i<totals.length;i++){totals[i]+=p.goals[i];done[i]+=Math.min(p.counts[i],p.goals[i])}for(const e of Object.values(state.vaultGoalDays?.[day]?.entries||{})){if(e.first)first[e.group]++;if(e.repeat&&e.result==='solved')repeat[e.group]++;if(e.result==='teacher')teacher[e.group]++}}
- for(const exam of VAULT_GOAL_EXAMS){const sum=a=>vaultGoalSum(a.slice(exam.start,exam.end));const added=vaultQuestions().filter(q=>vaultGoalGroup(q)>=exam.start&&vaultGoalGroup(q)<exam.end&&q.difficulty!=='outside'&&q.addedAt>=start&&q.addedAt<=end&&q.addedAt<=today()).length;
+ for(const exam of VAULT_GOAL_EXAMS.filter(e=>e.name==='TYT'||vaultAytEnabled(end)||totals.slice(e.start,e.end).some(Boolean))){const sum=a=>vaultGoalSum(a.slice(exam.start,exam.end));const added=vaultQuestions().filter(q=>vaultGoalGroup(q)>=exam.start&&vaultGoalGroup(q)<exam.end&&q.difficulty!=='outside'&&q.addedAt>=start&&q.addedAt<=end&&q.addedAt<=today()).length;
  const h=document.createElement('strong');h.textContent=exam.name+' · '+sum(done)+'/'+sum(totals)+' hedef';box.append(h);
  for(let i=exam.start;i<exam.end;i++){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const n=document.createElement('b');n.textContent=done[i]+'/'+totals[i];line.append(name,n);box.append(line)}
  const detail=document.createElement('p');detail.className='notice';detail.textContent='Yeni kayıt '+added+' · İlk bağımsız çözüm '+sum(first)+' · Başarılı tekrar '+sum(repeat)+' · Hocaya sor '+sum(teacher)+' · İlk çözüm farkı '+(added-sum(first));box.append(detail);
@@ -781,7 +787,7 @@ function migrateLegacyAnalysis(){
   delete state.checks[key];
  }
 }
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){state=normalizeRemoteState(x);clearPlanNoteDrafts();migrateLegacyAnalysis();if(!COACH_MODE&&vaultHasLegacyDifficulty(x.questionVault))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){alert('Kayıt okunamadı. JSON yedeğini geri yükleyebilirsin.')}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){state=normalizeRemoteState(x);clearPlanNoteDrafts();migrateLegacyAnalysis();if(!COACH_MODE&&(vaultHasLegacyDifficulty(x.questionVault)||vaultHasExcludedRecords(x)))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){alert('Kayıt okunamadı. JSON yedeğini geri yükleyebilirsin.')}}
 function save(){if(COACH_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='Son yerel kayıt: '+new Date().toLocaleString('tr-TR');if(!COACH_MODE&&!suppressCloud&&ownerToken)scheduleCloudSave()}catch(e){alert('Tarayıcı kayıt yapamadı. JSON yedeği indir.')}}
 function setCloudStatus(txt,detail){if($('cloudStatus'))$('cloudStatus').textContent=txt;if(detail&&$('cloudDetail'))$('cloudDetail').textContent=detail}
 function scheduleCloudSave(){clearTimeout(cloudTimer);setCloudStatus('Bekliyor');cloudTimer=setTimeout(()=>syncToCloud(false),500)}
@@ -824,6 +830,7 @@ function normalizeLockIn(raw){
 
 function normalizeRemoteState(st){
  if(!st||typeof st!=='object')return null;
+ const cleanVault=normalizeQuestionVault(st.questionVault),cleanBookIds=new Set(cleanVault.books.map(b=>b.id)),cleanQuestionIds=new Set(cleanVault.questions.map(q=>q.id));
  return {
   vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
   spentRests:Number(st.spentRests)||0,ticketEconomy:normalizeTicketEconomy(st.ticketEconomy,Number(st.purchases)||0,Number(st.refunds)||0),rewardBuys:(st.rewardBuys||[]).map(x=>typeof x==='string'?{type:x,date:'',price:LEGACY_REWARD_PRICES[x]||0,couponUsed:false}:{...x,price:Number(x.price)||LEGACY_REWARD_PRICES[x.type]||0,couponUsed:!!x.couponUsed}),
@@ -833,8 +840,8 @@ function normalizeRemoteState(st){
   mockExams:Array.isArray(st.mockExams)?st.mockExams:[],
   planNotes:normalizePlanNotes(st.planNotes),
   weekPlans:st.weekPlans&&typeof st.weekPlans==='object'&&!Array.isArray(st.weekPlans)?st.weekPlans:{},
-  questionVault:normalizeQuestionVault(st.questionVault),
-  teacherQuestions:Array.isArray(st.teacherQuestions)?st.teacherQuestions.filter(q=>q&&typeof q==='object'&&typeof q.id==='string'&&q.id&&typeof q.bookId==='string'&&typeof q.topic==='string'&&typeof q.page==='string'&&typeof q.questionNo==='string').map(q=>({id:q.id,vaultQuestionId:typeof q.vaultQuestionId==='string'?q.vaultQuestionId:'',bookId:q.bookId,topic:q.topic.slice(0,120),page:q.page.slice(0,20),questionNo:q.questionNo.slice(0,40),note:typeof q.note==='string'?q.note.slice(0,500):'',addedAt:validDay(q.addedAt)?q.addedAt:today()})):[],
+  questionVault:cleanVault,
+  teacherQuestions:Array.isArray(st.teacherQuestions)?st.teacherQuestions.filter(q=>q&&typeof q==='object'&&typeof q.id==='string'&&q.id&&typeof q.bookId==='string'&&typeof q.topic==='string'&&typeof q.page==='string'&&typeof q.questionNo==='string'&&(q.vaultQuestionId?cleanQuestionIds.has(q.vaultQuestionId):cleanBookIds.has(q.bookId))).map(q=>({id:q.id,vaultQuestionId:typeof q.vaultQuestionId==='string'?q.vaultQuestionId:'',bookId:q.bookId,topic:q.topic.slice(0,120),page:q.page.slice(0,20),questionNo:q.questionNo.slice(0,40),note:typeof q.note==='string'?q.note.slice(0,500):'',addedAt:validDay(q.addedAt)?q.addedAt:today()})):[],
   studyTimer:normalizeStudyTimer(st.studyTimer),
   sleepTracking:normalizeSleepTracking(st.sleepTracking),
   lockIn:normalizeLockIn(st.lockIn),
@@ -850,7 +857,7 @@ async function pullOwnerCloud(){
    if(error)throw error;
    const row=Array.isArray(data)?data[0]:data;
    if(row&&row.state&&Object.keys(row.state).length){
-     const remote=normalizeRemoteState(row.state);if(remote){suppressCloud=true;state=remote;clearPlanNoteDrafts();localStorage.setItem(KEY,JSON.stringify(state));suppressCloud=false;lastCloudSavedAt=row.updated_at;finalizePendingXpReset();if(vaultHasLegacyDifficulty(row.state.questionVault))scheduleCloudSave();}
+     const remote=normalizeRemoteState(row.state);if(remote){suppressCloud=true;state=remote;clearPlanNoteDrafts();localStorage.setItem(KEY,JSON.stringify(state));suppressCloud=false;lastCloudSavedAt=row.updated_at;finalizePendingXpReset();if(vaultHasLegacyDifficulty(row.state.questionVault)||vaultHasExcludedRecords(row.state))scheduleCloudSave();}
    }
    setCloudStatus('Bağlı',row?.updated_at?`Buluttaki son kayıt: ${new Date(row.updated_at).toLocaleString('tr-TR')}`:'Bulut hesabı bağlı.');
    return true;
@@ -2144,13 +2151,20 @@ const MOCK_VAULT_REASON={wrong:'Yanlış',blank:'Boş',time:'Süre',uncertain:'Z
 let vaultSelectedReady=new Set(),vaultSessionIds=[],vaultSessionIndex=0,vaultLastBookId='',vaultLastTopic='';
 
 function vaultId(prefix){return prefix+'-'+(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)))}
+const VAULT_ALLOWED_SUBJECTS=new Set(['mathStudy','problem','geo','physics','aytMath','aytGeo','aytPhysics']);
+function vaultAllowedSubject(key){return VAULT_ALLOWED_SUBJECTS.has(key)}
+function vaultHasExcludedRecords(st){
+ const raw=st?.questionVault||{},books=Array.isArray(raw.books)?raw.books:[],questions=Array.isArray(raw.questions)?raw.questions:[],allowedBooks=new Set(books.filter(b=>b&&vaultAllowedSubject(b.subject)).map(b=>b.id));
+ const allowedQuestions=new Set(questions.filter(q=>q&&(q.sourceType==='mock'?vaultAllowedSubject(q.subject):allowedBooks.has(q.bookId))).map(q=>q.id));
+ return books.some(b=>b&&!vaultAllowedSubject(b.subject))||questions.some(q=>q&&!allowedQuestions.has(q.id))||(Array.isArray(st?.teacherQuestions)&&st.teacherQuestions.some(t=>t&&!(t.vaultQuestionId?allowedQuestions.has(t.vaultQuestionId):allowedBooks.has(t.bookId))));
+}
 function normalizeQuestionVault(raw){
  const out={books:[],questions:[]};
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
  const books=Array.isArray(raw.books)?raw.books:[];
  const seen=new Set();
  for(const b of books){
-  if(!b||typeof b!=='object'||typeof b.id!=='string'||!b.id||seen.has(b.id)||typeof b.name!=='string'||!b.name.trim())continue;
+  if(!b||typeof b!=='object'||typeof b.id!=='string'||!b.id||seen.has(b.id)||typeof b.name!=='string'||!b.name.trim()||!vaultAllowedSubject(b.subject))continue;
   const progressUnit=b.progressUnit==='page'?'page':'test';
   const totalUnits=Number.isInteger(Number(b.totalUnits))&&Number(b.totalUnits)>0?Math.min(10000,Number(b.totalUnits)):0;
   const completedUnits=totalUnits?Math.max(0,Math.min(totalUnits,Number.isFinite(Number(b.completedUnits))?Math.floor(Number(b.completedUnits)):0)):0;
@@ -2162,6 +2176,7 @@ function normalizeQuestionVault(raw){
   if(!q||typeof q!=='object'||typeof q.id!=='string'||!q.id)continue;
   const sourceType=q.sourceType==='mock'?'mock':'book';
   if(sourceType==='book'&&!validBooks.has(q.bookId))continue;
+  if(sourceType==='mock'&&!vaultAllowedSubject(q.subject))continue;
   const addedAt=validDay(q.addedAt)?q.addedAt:today(),firstEligibleAt=validDay(q.firstEligibleAt)?q.firstEligibleAt:add(addedAt,7);
   const active=!!q.active,mastered=!!q.mastered,stage=Math.max(0,Math.min(3,Number(q.successStage)||0));
   const result=['solved','partial','failed'].includes(q.lastResult)?q.lastResult:null;
@@ -2203,14 +2218,14 @@ let vaultBookRenameId=null;
 function closeVaultBookRename(){vaultBookRenameId=null;$('vaultBookRenameModal').classList.remove('show')}
 function openVaultBookRename(id){
  if(COACH_MODE)return;const book=vaultBook(id);if(!book)return;
- vaultBookRenameId=id;$('vaultBookRenameInput').value=book.name;const subject=$('vaultBookEditSubject');subject.replaceChildren();for(const [key,label] of Object.entries(VAULT_SUBJECTS))subject.add(new Option(label,key));subject.value=book.subject;$('vaultBookRenameNotice').textContent='';$('vaultBookRenameModal').classList.add('show');$('vaultBookRenameInput').focus();$('vaultBookRenameInput').select();
+ vaultBookRenameId=id;$('vaultBookRenameInput').value=book.name;const subject=$('vaultBookEditSubject');subject.replaceChildren();for(const [key,label] of Object.entries(VAULT_SUBJECTS))if(vaultAllowedSubject(key))subject.add(new Option(label,key));subject.value=book.subject;$('vaultBookRenameNotice').textContent='';$('vaultBookRenameModal').classList.add('show');$('vaultBookRenameInput').focus();$('vaultBookRenameInput').select();
 }
 function renameVaultBook(id,rawName,newSubject){
  if(COACH_MODE)return false;const book=vaultBook(id),name=cleanVaultBookName(rawName);
  if(!book){$('vaultBookRenameNotice').textContent='Kaynak artık bulunamıyor.';return false}
  if(!name||name.length>160){$('vaultBookRenameNotice').textContent='Kaynak adı 1–160 karakter olmalı.';return false}
  if(vaultBookNameExists(name,id)){$('vaultBookRenameNotice').textContent='Bu isimde bir kaynak zaten kayıtlı. Başka bir isim seç.';return false}
- book.name=name;if(Object.hasOwn(VAULT_SUBJECTS,newSubject))book.subject=newSubject;save();renderQuestionVault();renderTeacherQuestions();return true;
+ book.name=name;if(vaultAllowedSubject(newSubject))book.subject=newSubject;save();renderQuestionVault();renderTeacherQuestions();return true;
 }
 function saveVaultBookRename(event){event.preventDefault();if(!COACH_MODE&&vaultBookRenameId&&renameVaultBook(vaultBookRenameId,$('vaultBookRenameInput').value,$('vaultBookEditSubject').value))closeVaultBookRename()}
 function vaultBookEditButton(book){const button=document.createElement('button');button.type='button';button.className='vaultBookRenameButton';button.textContent='✏️ Düzenle';button.dataset.renameBook=book.id;button.setAttribute('aria-label',book.name+' kaynak ismini düzenle');button.onclick=()=>openVaultBookRename(book.id);return button}
@@ -2235,7 +2250,7 @@ function vaultState(q){
  return {key:'neutral',label:'Aktif tekrar'};
 }
 function vaultDueQuestions(){
- return vaultQuestions().filter(q=>q.active&&!q.mastered&&q.nextDueAt&&q.nextDueAt<=today()).sort((a,b)=>{
+ return vaultQuestions().filter(q=>vaultPhaseAllows(q)&&q.active&&!q.mastered&&q.nextDueAt&&q.nextDueAt<=today()).sort((a,b)=>{
   const ao=a.nextDueAt<today(),bo=b.nextDueAt<today();if(ao!==bo)return ao?-1:1;
   const score=q=>q.lastResult==='failed'?3:q.lastResult==='partial'?2:1;
   if(score(a)!==score(b))return score(b)-score(a);
@@ -2245,10 +2260,10 @@ function vaultDueQuestions(){
  });
 }
 function vaultReadyQuestions(){
- return vaultQuestions().filter(q=>!q.active&&!q.mastered&&q.firstEligibleAt<=today());
+ return vaultQuestions().filter(q=>vaultPhaseAllows(q)&&!q.active&&!q.mastered&&q.firstEligibleAt<=today());
 }
-function vaultLockedQuestions(){return vaultQuestions().filter(q=>!q.active&&!q.mastered&&q.firstEligibleAt>today())}
-function vaultFutureActive(){return vaultQuestions().filter(q=>q.active&&!q.mastered&&q.nextDueAt&&q.nextDueAt>today())}
+function vaultLockedQuestions(){return vaultQuestions().filter(q=>vaultPhaseAllows(q)&&!q.active&&!q.mastered&&q.firstEligibleAt>today())}
+function vaultFutureActive(){return vaultQuestions().filter(q=>vaultPhaseAllows(q)&&q.active&&!q.mastered&&q.nextDueAt&&q.nextDueAt>today())}
 function vaultQuestionLabel(q){
  if(vaultSourceIsMock(q))return vaultMockName(q)+' · '+fmt(q.mockDate)+' · '+vaultSubjectLabel(q.subject)+' · S.'+(q.questionNo||'—');
  const b=vaultBook(q.bookId);return (b?b.name:'Kaynak')+' · '+q.topic+' · s.'+(q.page||'—')+' / S.'+(q.questionNo||'—');
@@ -2292,7 +2307,7 @@ function renderVaultSelectionCount(){if($('vaultSelectedCount'))$('vaultSelected
 function renderVaultFilters(){
  const subject=$('vaultFilterSubject'),book=$('vaultFilterBook');if(!subject||!book)return;
  const sv=subject.value,bv=book.value;subject.replaceChildren(new Option('Tümü',''));
- for(const [key,name] of Object.entries(VAULT_SUBJECTS))subject.add(new Option(name,key));
+ for(const [key,name] of Object.entries(VAULT_SUBJECTS))if(vaultAllowedSubject(key))subject.add(new Option(name,key));
  if([...subject.options].some(o=>o.value===sv))subject.value=sv;
  const allowed=vaultBooks().filter(b=>!subject.value||b.subject===subject.value);book.replaceChildren(new Option('Tümü',''));
  for(const b of allowed)book.add(new Option(b.name,b.id));
@@ -2390,7 +2405,7 @@ function renderVaultBookOptions(){
  const select=$('vaultQuestionBook'),subject=$('vaultBookSubject');if(!select||!subject)return;
  const old=select.value||vaultLastBookId;
  fillGroupedVaultBooks(select,old,'Önce bir kitap ekle');
- subject.replaceChildren();for(const [key,name] of Object.entries(VAULT_SUBJECTS))subject.add(new Option(name,key));
+ subject.replaceChildren();for(const [key,name] of Object.entries(VAULT_SUBJECTS))if(vaultAllowedSubject(key))subject.add(new Option(name,key));
  updateVaultTopicOptions();
 }
 function updateVaultTopicOptions(){
@@ -2603,19 +2618,15 @@ function renderVaultDailyHistory(){
  const root=$('vaultDailyHistory');if(!root)return;
  const open=new Set([...root.querySelectorAll('details[open]')].map(d=>d.dataset.group));root.replaceChildren();
  if(today()>=VAULT_GOAL_START){root.append(vaultGoalPanel(today()),vaultGoalWeekPanel(today()));return}
- const groups=[['Matematik',['mathStudy','aytMath','problem']],['Geometri',['geo']],['Fizik',['physics','aytPhysics']],['Kimya',['chem','aytChem']],['Biyoloji',['bio','aytBio']]];
- const rows=vaultQuestions().filter(q=>q.lastAttemptAt===today()||q.history?.some(h=>h.date===today()));
- const total=groups.reduce((n,g)=>n+rows.filter(q=>g[1].includes(vaultQuestionSubject(q))).length,0);
- const headline=document.createElement('h3');headline.textContent=total+' / 40 soru · '+Math.max(0,40-total)+' soru kaldı';root.append(headline);
- const note=document.createElement('p');note.className='notice';note.textContent='Her dersten 8 farklı soru hedefi. Çözüldü, kısmen çözüldü ve çözülemedi sonuçlarının tümü bir analiz sayılır. Aynı soru günde bir kez sayılır.';root.append(note);
- const other=rows.filter(q=>!groups.some(g=>g[1].includes(vaultQuestionSubject(q))));
- for(const [name,keys] of [...groups,...(other.length?[['Diğer dersler',null]]:[])]){
-  const items=keys?rows.filter(q=>keys.includes(vaultQuestionSubject(q))):other;
-  const details=document.createElement('details');details.className='vaultDailyGroup';details.dataset.group=name;details.open=open.has(name);
-  const summary=document.createElement('summary');summary.textContent=name+' · '+items.length+(keys?' / 8 · '+(items.length>=8?'Tamamlandı':(8-items.length)+' kaldı'):' soru');details.append(summary);
-  if(keys){const bar=document.createElement('progress');bar.max=8;bar.value=Math.min(8,items.length);bar.setAttribute('aria-label',name+' günlük hedefi');details.append(bar)}
-  for(const q of items){const line=document.createElement('div');line.className='vaultDailyHistoryRow';const title=document.createElement('strong');title.textContent=vaultQuestionLabel(q)+(vaultSourceIsMock(q)?' · '+q.topic:'');const sub=document.createElement('small');const result=q.history?.filter(h=>h.date===today()).at(-1)?.result||q.lastResult;sub.textContent=(VAULT_DIFFICULTIES[q.difficulty]||'Zorluk atanmadı')+' · '+({solved:'Çözdüm',partial:'Kısmen çözdüm',failed:'Çözemedim'}[result]||'Sonuç belirtilmedi');line.append(title,sub);details.append(line)}
-  if(!items.length){const p=document.createElement('p');p.className='notice';p.textContent='Bugün henüz analiz yok.';details.append(p)}root.append(details);
+ const groups=[['Matematik / Problem',['mathStudy','problem']],['Geometri',['geo']],['Fizik',['physics']]];
+ const rows=vaultQuestions().filter(q=>vaultPhaseAllows(q)&&(q.lastAttemptAt===today()||q.history?.some(h=>h.date===today())));
+ const headline=document.createElement('h3');headline.textContent=rows.length+' soru analiz edildi';root.append(headline);
+ const note=document.createElement('p');note.className='notice';note.textContent='11 Aralık 06.00 öncesi zorunlu kota yok. TYT analiz geçmişi gösteriliyor.';root.append(note);
+ for(const [name,keys] of groups){
+ const items=rows.filter(q=>keys.includes(vaultQuestionSubject(q))),details=document.createElement('details');details.className='vaultDailyGroup';details.dataset.group=name;details.open=open.has(name);
+ const summary=document.createElement('summary');summary.textContent=name+' · '+items.length+' soru';details.append(summary);
+ for(const q of items){const line=document.createElement('div');line.className='vaultDailyHistoryRow';const title=document.createElement('strong');title.textContent=vaultQuestionLabel(q);const sub=document.createElement('small');const result=q.history?.filter(h=>h.date===today()).at(-1)?.result||q.lastResult;sub.textContent=(VAULT_DIFFICULTIES[q.difficulty]||'Zorluk atanmadı')+' · '+({solved:'Çözdüm',partial:'Kısmen çözdüm',failed:'Çözemedim'}[result]||'Sonuç belirtilmedi');line.append(title,sub);details.append(line)}
+ if(!items.length){const p=document.createElement('p');p.className='notice';p.textContent='Bugün henüz analiz yok.';details.append(p)}root.append(details);
  }
 }
 function renderQuestionVault(){
@@ -2625,7 +2636,7 @@ function renderQuestionVault(){
 }
 function addVaultBook(event){
  event.preventDefault();if(COACH_MODE)return;const subject=$('vaultBookSubject').value,name=cleanVaultBookName($('vaultBookName').value);
- if(!VAULT_SUBJECTS[subject]||!name)return;
+ if(!vaultAllowedSubject(subject)||!name)return;
  if(name.length>160){alert('Kaynak adı en fazla 160 karakter olabilir.');return}
  const exists=vaultBookNameExists(name);
  if(exists){vaultLastBookId=exists.id;alert('Bu kaynak zaten kayıtlı.');renderQuestionVault();return}
@@ -2662,7 +2673,7 @@ function deleteVaultBook(id){
  state.questionVault.books=state.questionVault.books.filter(x=>x.id!==id);state.questionVault.questions=state.questionVault.questions.filter(q=>q.bookId!==id);state.teacherQuestions=teacherQuestions().filter(q=>q.bookId!==id);save();renderQuestionVault();renderTeacherQuestions();
 }
 function startVaultSession(ids){
- if(COACH_MODE)return;const unique=[...new Set(ids)].filter(id=>vaultQuestions().some(q=>q.id===id&&!q.mastered));if(!unique.length)return;
+ if(COACH_MODE)return;const unique=[...new Set(ids)].filter(id=>vaultQuestions().some(q=>q.id===id&&!q.mastered&&vaultPhaseAllows(q)));if(!unique.length)return;
  vaultSessionIds=unique;vaultSessionIndex=0;$('vaultSessionDifficulty').dataset.questionId='';renderVaultSession();$('vaultSessionPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function sendVaultQuestionToTeacher(){
@@ -2722,7 +2733,7 @@ function openMockVault(examId){
  if(COACH_MODE)return;const exam=state.mockExams.find(e=>e.id===examId);if(!validMock(exam))return;mockVaultExamId=examId;
  const def=EXAM_TYPES[exam.type];$('mockVaultExamInfo').textContent=(exam.name?exam.name+' · ':'')+fmt(exam.date)+' · '+def.name;
  const select=$('mockVaultSubject');select.replaceChildren();
- for(const [key,[name]] of Object.entries(def.subjects)){const mapped=MOCK_VAULT_SUBJECT_MAP[exam.type]?.[key];if(mapped)select.add(new Option(vaultSubjectLabel(mapped),mapped));if(key==='math')select.add(new Option(exam.type==='AYT'?'AYT Geometri':'TYT Geometri',exam.type==='AYT'?'aytGeo':'geo'));if(exam.type==='TYT'&&key==='science'){for(const k of ['physics','chem','bio'])select.add(new Option(vaultSubjectLabel(k),k))}}
+ for(const [key,[name]] of Object.entries(def.subjects)){const mapped=MOCK_VAULT_SUBJECT_MAP[exam.type]?.[key];if(mapped&&vaultAllowedSubject(mapped))select.add(new Option(vaultSubjectLabel(mapped),mapped));if(key==='math')select.add(new Option(exam.type==='AYT'?'AYT Geometri':'TYT Geometri',exam.type==='AYT'?'aytGeo':'geo'));if(exam.type==='TYT'&&key==='science'){for(const k of ['physics'])select.add(new Option(vaultSubjectLabel(k),k))}}
  $('mockVaultLearnedDate').value=today();$('mockVaultQuestionNo').value='';$('mockVaultTopic').value='';$('mockVaultNotice').textContent='';
  const first=$('mockVaultForm').querySelector('input[name="mockVaultReason"]');if(first)first.checked=true;
  $('mockVaultModal').classList.add('show');$('mockVaultQuestionNo').focus();
@@ -2733,7 +2744,7 @@ function saveMockVaultQuestions(event){
  const subject=$('mockVaultSubject').value,learned=$('mockVaultLearnedDate').value,topic=$('mockVaultTopic').value.trim()||'Konu belirtilmedi';
  const reason=$('mockVaultForm').querySelector('input[name="mockVaultReason"]:checked')?.value||'wrong';
  const nums=$('mockVaultQuestionNo').value.split(/[;,]+/).map(x=>x.trim()).filter(Boolean);
- if(!VAULT_SUBJECTS[subject]||!validDay(learned)||!nums.length){$('mockVaultNotice').textContent='Ders, tarih ve soru numarasını kontrol et.';return}
+ if(!vaultAllowedSubject(subject)||!validDay(learned)||!nums.length){$('mockVaultNotice').textContent='Ders, tarih ve soru numarasını kontrol et.';return}
  let added=0,skipped=0;
  for(const questionNo of nums){
   const duplicate=vaultQuestions().some(q=>q.sourceType==='mock'&&q.mockId===exam.id&&q.subject===subject&&q.questionNo===questionNo);
