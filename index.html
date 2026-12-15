@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.82</title>
+<title>YKS RPG V3.83</title>
 <style>
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
@@ -113,13 +113,15 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 .transferBtn{font-size:11px;padding:6px 8px;min-height:30px;flex:none}.transferDialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:calc(100vw - 32px);width:380px}.transferDialog::backdrop{background:#0009}.transferDialog select{width:100%;margin:12px 0}.transferDialog .actions{display:flex;justify-content:flex-end;gap:8px}
 
 .vaultGoalCard{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;margin:8px 0}.vaultGoalLine{display:flex;justify-content:space-between;gap:10px;font-size:13px}.vaultGoalCard button{align-self:stretch}
+.studyTimerMini{position:sticky;top:66px;z-index:19;display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px}.studyTimerMini[hidden]{display:none!important}.studyTimerMini strong{font-variant-numeric:tabular-nums;white-space:nowrap}.studyTimerMini button{font-size:11px}.studyTimerClock{min-height:1.2em;white-space:nowrap}.tab.active#daily{animation:none}
 </style>
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.82</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.83</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
+<div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
 
 <div id="daily" class="tab active" role="tabpanel" aria-labelledby="nav-daily">
 <button id="radarShortcut" class="radarLink viewControl"><strong id="radarBrief">📡 Radar</strong><span aria-hidden="true">İncele →</span></button>
@@ -488,7 +490,7 @@ const COACH_MODE=location.hash.startsWith('#coach=');
 const URL_COACH_TOKEN=COACH_MODE?decodeURIComponent(location.hash.slice(7)):'';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let ownerToken=localStorage.getItem(CLOUD_TOKEN_KEY)||'';
-let cloudTimer=null,cloudBusy=false,lastCloudSavedAt=null,suppressCloud=false;
+let cloudTimer=null,cloudBusy=false,cloudQueued=false,lastCloudSavedAt=null,suppressCloud=false,studyTimerSavedSignature='';
 const DAY=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
 const LEGACY_REWARD_PRICES={special:1000,gaming:1500,friends:1750,shield:2000};
 const REWARDS={special:{name:'Special',price:1500,coupon:false},gaming:{name:'🎮 Tam oyun gecesi',price:2200,coupon:true},friends:{name:'🧑‍🤝‍🧑 Arkadaşlarla uzun akşam',price:2600,coupon:true},shield:{name:'🛡️ Streak Koruyucu',price:3000,coupon:false}};
@@ -906,21 +908,46 @@ function migrateLegacyAnalysis(){
   delete state.checks[key];
  }
 }
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){state=normalizeRemoteState(x);clearPlanNoteDrafts();migrateLegacyAnalysis();if(!COACH_MODE&&(vaultHasLegacyDifficulty(x.questionVault)||vaultHasExcludedRecords(x)||sourceNeedsMigration(x.questionVault)))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){alert('Kayıt okunamadı. JSON yedeğini geri yükleyebilirsin.')}}
-function save(){if(COACH_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='Son yerel kayıt: '+new Date().toLocaleString('tr-TR');if(!COACH_MODE&&!suppressCloud&&ownerToken)scheduleCloudSave()}catch(e){alert('Tarayıcı kayıt yapamadı. JSON yedeği indir.')}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){state=normalizeRemoteState(x);studyTimerSavedSignature=studyTimerSignature(state.studyTimer);clearPlanNoteDrafts();migrateLegacyAnalysis();if(!COACH_MODE&&(vaultHasLegacyDifficulty(x.questionVault)||vaultHasExcludedRecords(x)||sourceNeedsMigration(x.questionVault)))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){alert('Kayıt okunamadı. JSON yedeğini geri yükleyebilirsin.')}}
+function save(){if(COACH_MODE)return;try{stampStudyTimerChange();localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='Son yerel kayıt: '+new Date().toLocaleString('tr-TR');if(!COACH_MODE&&!suppressCloud&&ownerToken)scheduleCloudSave()}catch(e){alert('Tarayıcı kayıt yapamadı. JSON yedeği indir.')}}
 function setCloudStatus(txt,detail){if($('cloudStatus'))$('cloudStatus').textContent=txt;if(detail&&$('cloudDetail'))$('cloudDetail').textContent=detail}
-function scheduleCloudSave(){clearTimeout(cloudTimer);setCloudStatus('Bekliyor');cloudTimer=setTimeout(()=>syncToCloud(false),500)}
+function scheduleCloudSave(){clearTimeout(cloudTimer);cloudQueued=true;setCloudStatus('Bekliyor');cloudTimer=setTimeout(()=>syncToCloud(false),500)}
 async function syncToCloud(showAlert=true){
- if(COACH_MODE||!ownerToken||cloudBusy)return false;
- cloudBusy=true;setCloudStatus('Kaydediliyor…');
+ if(COACH_MODE||!ownerToken)return false;if(cloudBusy){cloudQueued=true;return false}
+ cloudBusy=true;cloudQueued=false;clearTimeout(cloudTimer);setCloudStatus('Kaydediliyor…');
  try{
-   const {data,error}=await sb.rpc('save_yks_rpg_state',{raw_owner_token:ownerToken,new_state:state});
+   const {data,error}=await sb.rpc('save_yks_rpg_state',{raw_owner_token:ownerToken,new_state:JSON.parse(JSON.stringify(state))});
    if(error)throw error;
    lastCloudSavedAt=data;setCloudStatus('Kaydedildi',`Son bulut kaydı: ${new Date(data).toLocaleString('tr-TR')}`);
    if(showAlert)alert('☁️ Bulut senkronizasyonu tamamlandı.');
    return true;
  }catch(e){setCloudStatus('Hata',`Bulut kaydı başarısız: ${e.message}`);if(showAlert)alert('Bulut senkronizasyonu başarısız: '+e.message);return false}
- finally{cloudBusy=false}
+ finally{cloudBusy=false;if(cloudQueued)scheduleCloudSave()}
+}
+function studyTimerSignature(timer){const {updatedAt,...rest}=timer||{};return JSON.stringify(rest)}
+function stampStudyTimerChange(){
+ const timer=state.studyTimer;if(!timer)return;const signature=studyTimerSignature(timer);
+ if(!studyTimerSavedSignature){studyTimerSavedSignature=signature;return}
+ if(signature!==studyTimerSavedSignature){timer.updatedAt=new Date(Math.max(Date.now(),(Date.parse(timer.updatedAt)||0)+1)).toISOString();studyTimerSavedSignature=signature}
+}
+function chooseStudyTimer(local,remote){
+ if(!local)return remote;if(!remote)return local;
+ const lt=Date.parse(local.updatedAt)||0,rt=Date.parse(remote.updatedAt)||0;
+ if(lt||rt){if(lt>rt)return local;if(rt>lt)return remote;return remote}
+ // Legacy records: a confirmed completed session takes precedence over its old live copy.
+ const ended=(timer,run)=>!!run&&timer.sessions.some(x=>x.day===run.day&&x.startedAt===run.startedAt&&!x.manual);
+ if(ended(remote,local.running))return remote;
+ if(ended(local,remote.running))return local;
+ if(local.running&&!remote.running||local.breakRunning&&!remote.breakRunning){
+ const union=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
+ return {...local,sessions:union(remote.sessions,local.sessions),breaks:union(remote.breaks,local.breaks)};
+ }
+ if(local.running&&remote.running&&local.running.startedAt===remote.running.startedAt){
+ const l=local.running,r=remote.running;
+ if(l.pausedAt&&!r.pausedAt&&(Date.parse(l.pausedAt)||0)>(Date.parse(r.startedAt)||0)&&l.pausedSeconds>=r.pausedSeconds)return local;
+ if(l.pausedSeconds>r.pausedSeconds)return local;
+ }
+ return remote;
 }
 function normalizeStudyTimer(raw){
  const src=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
@@ -931,7 +958,7 @@ function normalizeStudyTimer(raw){
  const seen=new Set(),breaks=[];
  for(const b of Array.isArray(src.breaks)?src.breaks:[]){const v=normalizeBreak(b);if(!v||seen.has(v.id)||!Number.isFinite(Date.parse(b.endedAt))||!Number.isFinite(Number(b.seconds))||Number(b.seconds)<0)continue;seen.add(v.id);const seconds=Math.round(Number(b.seconds));breaks.push({...v,endedAt:b.endedAt,seconds,overrunSeconds:v.plannedSeconds?Math.max(0,seconds-v.plannedSeconds):0})}
  const breakRunning=normalizeBreak(src.breakRunning);
- return {running,sessions,breaks,breakRunning:breakRunning&&!seen.has(breakRunning.id)?breakRunning:null};
+ return {running,sessions,breaks,breakRunning:breakRunning&&!seen.has(breakRunning.id)?breakRunning:null,updatedAt:Number.isFinite(Date.parse(src.updatedAt))?src.updatedAt:''};
 }
 
 function normalizeLockIn(raw){
@@ -976,7 +1003,7 @@ async function pullOwnerCloud(){
    if(error)throw error;
    const row=Array.isArray(data)?data[0]:data;
    if(row&&row.state&&Object.keys(row.state).length){
-     const remote=normalizeRemoteState(row.state);if(remote){suppressCloud=true;state=remote;clearPlanNoteDrafts();localStorage.setItem(KEY,JSON.stringify(state));suppressCloud=false;lastCloudSavedAt=row.updated_at;finalizePendingXpReset();if(vaultHasLegacyDifficulty(row.state.questionVault)||vaultHasExcludedRecords(row.state)||sourceNeedsMigration(row.state.questionVault))scheduleCloudSave();}
+     const remote=normalizeRemoteState(row.state);if(remote){const localTimer=state.studyTimer,chosen=chooseStudyTimer(localTimer,remote.studyTimer),keptLocal=studyTimerSignature(chosen)!==studyTimerSignature(remote.studyTimer);remote.studyTimer=chosen;if(keptLocal&&!chosen.updatedAt)chosen.updatedAt=new Date().toISOString();suppressCloud=true;state=remote;studyTimerSavedSignature=studyTimerSignature(state.studyTimer);clearPlanNoteDrafts();localStorage.setItem(KEY,JSON.stringify(state));suppressCloud=false;lastCloudSavedAt=row.updated_at;finalizePendingXpReset();if(keptLocal||vaultHasLegacyDifficulty(row.state.questionVault)||vaultHasExcludedRecords(row.state)||sourceNeedsMigration(row.state.questionVault))scheduleCloudSave();}
    }
    setCloudStatus('Bağlı',row?.updated_at?`Buluttaki son kayıt: ${new Date(row.updated_at).toLocaleString('tr-TR')}`:'Bulut hesabı bağlı.');
    return true;
@@ -1194,6 +1221,7 @@ function render(){
  renderCountdown();
  const active=document.querySelector('.tab.active')?.id||'daily';
  renderVisibleView(active,w,t,st);
+ if(active!=='daily')renderStudyTimerClock();
  cloudUi();
  if(COACH_MODE)setTimeout(enforceCoachReadOnly,0);
 }
@@ -1222,9 +1250,9 @@ function endStudyBreak(){if(COACH_MODE||!finishStudyBreak())return;save();render
 function renderStudyBreakClock(){
  const br=studyBreakRunning(),run=studyRunning();let text='Mola hazır · Süre aşılırsa sayaç devam eder; sesli uyarı yok.';
  if(br){const seconds=studyBreakElapsed(br),limit=br.plannedSeconds;const rest=limit-seconds;text=STUDY_BREAK_TYPES[br.type].name+' · '+(limit?(rest>=0?'Kalan '+formatStudyClock(rest):'Aşım +'+formatStudyClock(-rest)):'Geçen '+formatStudyClock(seconds))+' · Toplam '+formatStudyClock(seconds)}
- $('studyBreakStatus').textContent=text;if($('lockBreakStatus')){$('lockBreakStatus').textContent=text;$('lockBreakEnd').disabled=COACH_MODE||!br&&!run?.pausedAt}$('studyBreakStatus').classList.toggle('breakOverrun',!!br&&!!br.plannedSeconds&&studyBreakElapsed(br)>br.plannedSeconds);
- $('studyDayBreakTotal').textContent=formatStudyDuration(studyBreakSeconds(selected));
- $('studyWeekBreakTotal').textContent=formatStudyDuration(datesBetween(monday(selected),add(monday(selected),6)).reduce((n,d)=>n+studyBreakSeconds(d),0));
+ timerText($('studyBreakStatus'),text);if($('lockBreakStatus')){timerText($('lockBreakStatus'),text);$('lockBreakEnd').disabled=COACH_MODE||!br&&!run?.pausedAt}$('studyBreakStatus').classList.toggle('breakOverrun',!!br&&!!br.plannedSeconds&&studyBreakElapsed(br)>br.plannedSeconds);
+ timerText($('studyDayBreakTotal'),formatStudyDuration(studyBreakSeconds(selected)));
+ timerText($('studyWeekBreakTotal'),formatStudyDuration(datesBetween(monday(selected),add(monday(selected),6)).reduce((n,d)=>n+studyBreakSeconds(d),0)));
  for(const b of document.querySelectorAll('[data-study-break]'))b.disabled=COACH_MODE||selected!==today()||!!br||!!run?.pausedAt||!!run&&run.day!==selected;
  $('studyBreakEnd').disabled=COACH_MODE||!br&&!run?.pausedAt;
 }
@@ -1258,8 +1286,11 @@ function studySubjectSummary(day){
  return [...rows.values()].sort((a,b)=>b.weekSeconds-a.weekSeconds||a.label.localeCompare(b.label,'tr'));
 }
 function renderStudySubjectTimes(){
- const body=$('studySubjectTimes');if(!body)return;body.replaceChildren();
- const rows=studySubjectSummary(selected);
+ const body=$('studySubjectTimes');if(!body)return;
+ const rows=studySubjectSummary(selected),labels=JSON.stringify(rows.map(x=>x.label));
+ if(body.dataset.timerLabels===labels&&rows.length&&body.children.length===rows.length){rows.forEach((item,i)=>{const cells=body.children[i].children;timerText(cells[1],formatStudyClock(item.daySeconds));timerText(cells[2],formatStudyClock(item.weekSeconds))});return}
+ if(body.dataset.timerLabels===labels&&!rows.length&&body.children.length===1)return;
+ body.dataset.timerLabels=labels;body.replaceChildren();
  if(!rows.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=3;cell.textContent='Bu hafta için kayıtlı çalışma süresi yok.';row.append(cell);body.append(row);return}
  for(const item of rows){const row=document.createElement('tr');for(const value of [item.label,formatStudyClock(item.daySeconds),formatStudyClock(item.weekSeconds)]){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}body.append(row)}
 }
@@ -1338,7 +1369,18 @@ function saveStudySessionEdit(event){
 }
 
 function deleteStudySession(id){if(COACH_MODE)return;const session=state.studyTimer?.sessions?.find(x=>x.id===id);if(!session)return;if(!confirm(formatStudyDuration(session.seconds)+' süreli bu çalışma oturumu silinsin mi?'))return;state.studyTimer.sessions=state.studyTimer.sessions.filter(x=>x.id!==id);save();render()}
-function renderStudyTimerClock(){if(!$('studyTimerClock'))return;const run=studyRunning(),selectedTotal=studyDaySeconds(selected,true);$('studyTimerClock').textContent=run?formatStudyClock(runningStudySeconds()):'00:00:00';$('studyDayTotal').textContent=formatStudyDuration(selectedTotal);if($('dayStudyPill'))$('dayStudyPill').textContent='⏱ '+formatStudyDuration(selectedTotal);if(run){const card=document.querySelector('.weeklyTimeCard[data-study-day="'+run.day+'"] .weeklyTimeValue');if(card)card.textContent=formatStudyDuration(studyDaySeconds(run.day,true));const weekGrid=$('weeklyTimeGrid');if(weekGrid&&$('weeklyStudyTotal')){let weekly=0;for(const el of weekGrid.querySelectorAll('.weeklyTimeCard'))weekly+=studyDaySeconds(el.dataset.studyDay,true);$('weeklyStudyTotal').textContent=formatStudyDuration(weekly)}}if($('studyTimerStatus')){$('studyTimerStatus').classList.remove('studyTimerRunning','studyTimerPaused');if(run?.pausedAt){$('studyTimerStatus').textContent='⏸ Molada';$('studyTimerStatus').classList.add('studyTimerPaused')}else if(run){$('studyTimerStatus').textContent='● Çalışıyor';$('studyTimerStatus').classList.add('studyTimerRunning')}else $('studyTimerStatus').textContent='Hazır'}renderExtraStudyTimers();if($('studySubjectSummary').open)renderStudySubjectTimes();renderStudyBreakClock()}
+function timerText(el,value){if(el&&el.textContent!==String(value))el.textContent=String(value)}
+function timerClass(el,name,on){if(el&&el.classList.contains(name)!==!!on)el.classList.toggle(name,!!on)}
+function renderStudyTimerClock(){
+ const clock=$('studyTimerClock');if(!clock)return;const run=studyRunning(),seconds=runningStudySeconds(),selectedTotal=studyDaySeconds(selected,true);
+ timerText(clock,run?formatStudyClock(seconds):'00:00:00');timerText($('studyDayTotal'),formatStudyDuration(selectedTotal));timerText($('dayStudyPill'),'⏱ '+formatStudyDuration(selectedTotal));
+ const status=$('studyTimerStatus');timerText(status,run?.pausedAt?'⏸ Molada':run?'● Çalışıyor':'Hazır');timerClass(status,'studyTimerRunning',!!run&&!run.pausedAt);timerClass(status,'studyTimerPaused',!!run?.pausedAt);
+ if(run){const card=document.querySelector('.weeklyTimeCard[data-study-day="'+run.day+'"] .weeklyTimeValue');timerText(card,formatStudyDuration(studyDaySeconds(run.day,true)));const grid=$('weeklyTimeGrid');if(grid){let weekly=0;for(const el of grid.querySelectorAll('.weeklyTimeCard'))weekly+=studyDaySeconds(el.dataset.studyDay,true);timerText($('weeklyStudyTotal'),formatStudyDuration(weekly))}}
+ const mini=$('studyTimerMini'),active=document.querySelector('.tab.active')?.id;
+ if(mini){const visible=!!(run||studyBreakRunning())&&active!=='daily';if(mini.hidden===visible)mini.hidden=!visible;if(visible){timerText($('studyTimerMiniClock'),run?formatStudyClock(seconds):formatStudyClock(studyBreakElapsed()));timerText($('studyTimerMiniLabel'),run?(run.pausedAt?'⏸ Molada':'● '+(run.label||'Çalışıyor')):'☕ Mola')}}
+ if(active==='daily'){renderExtraStudyTimers();if($('studySubjectSummary')?.open)renderStudySubjectTimes()}
+ renderStudyBreakClock()
+}
 function renderStudyTimer(){if(!$('studyTimerPanel'))return;renderStudyBreakHistory();const run=studyRunning(),sessions=[...studySessions(selected)].sort((a,b)=>String(b.startedAt).localeCompare(String(a.startedAt)));$('studyTimerStart').disabled=COACH_MODE||!!run||!!studyBreakRunning()||selected!==today();$('studyTimerStop').disabled=COACH_MODE||!run;$('studyTimerPause').disabled=COACH_MODE||!run;$('studyTimerPause').textContent=run?.pausedAt?'▶ Devam':'⏸ Mola';$('studySessionCount').textContent=String(sessions.length);$('addStudySession').disabled=COACH_MODE||selected>today()||selected<START;let notice='Net çalışma için Başlat; kısa tuvalet/su molalarında ⏸ Mola kullan. ■ Durdur oturumu tamamen bitirir.';if(selected!==today()&&!run)notice='Geçmiş gün görünümü · Kayıtlı süreleri düzenleyebilir veya eksik süre ekleyebilirsin; canlı kronometre yalnızca bugün başlatılır.';if(run?.pausedAt)notice='⏸ '+(run.label||'Oturum')+' molada. Mola süresi net çalışmaya eklenmiyor; dönünce ▶ Devam’a bas.';else if(run){const age=runningStudySeconds();notice='📚 '+(run.label||'Odak oturumu')+' çalışıyorsun. Kısa ara için ⏸ Mola; dersi bitirirken görev kutusu veya ■ Durdur kullan.'+(age>=4*3600?' ⚠️ Bu oturum 4 saat net çalışmayı geçti; kronometreyi açık unutmadığını kontrol et.':'')}$('studyTimerNotice').textContent=notice;const list=$('studySessionList');list.replaceChildren();if(!sessions.length){const empty=document.createElement('div');empty.className='vaultEmpty';empty.textContent='Bu gün için kaydedilmiş çalışma oturumu yok.';list.append(empty)}else for(const s of sessions){const row=document.createElement('div');row.className='studySessionRow';row.dataset.sessionId=s.id;const info=document.createElement('div');const title=document.createElement('strong');title.textContent=s.label||'Odak oturumu';const meta=document.createElement('small');const a=new Date(s.startedAt),b=new Date(s.endedAt);meta.textContent=s.manual?'Manuel süre kaydı':(isNaN(a.getTime())?'':a.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}))+' – '+(isNaN(b.getTime())?'':b.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));info.append(title,meta);const right=document.createElement('div');right.className='studySessionActions';const duration=document.createElement('span');duration.className='studySessionDuration';duration.textContent=formatStudyDuration(s.seconds);right.append(duration);if(!COACH_MODE){const edit=document.createElement('button');edit.type='button';edit.textContent='Düzenle';edit.onclick=()=>openStudySessionEditor(s.id);right.append(edit);const del=document.createElement('button');del.type='button';del.textContent='Sil';del.onclick=()=>deleteStudySession(s.id);right.append(del)}row.append(info,right);list.append(row)}renderStudyTimerClock()}
 function renderStudyWeekTimes(w){
  const grid=$('weeklyTimeGrid');if(!grid)return;grid.replaceChildren();let total=0;
@@ -1476,10 +1518,10 @@ function renderExtraStudyTimers(){
  const run=studyRunning();
  for(const row of document.querySelectorAll('.extraStudy[data-study-extra]')){
   const key=row.dataset.studyExtra,active=!!run&&run.day===selected&&run.taskKey===extraKey(key);
-  row.classList.toggle('timerActive',active);row.querySelector('.extraStudyTime').textContent='⏱ Toplam '+formatStudyClock(studyTaskSeconds(selected,extraKey(key)))+(active?(run.pausedAt?' · Molada':' · Çalışıyor'):'');
+  row.classList.toggle('timerActive',active);timerText(row.querySelector('.extraStudyTime'),'⏱ Toplam '+formatStudyClock(studyTaskSeconds(selected,extraKey(key)))+(active?(run.pausedAt?' · Molada':' · Çalışıyor'):''));
   const start=row.querySelector('[data-extra-timer-action="start"]'),pause=row.querySelector('[data-extra-timer-action="pause"]'),stop=row.querySelector('[data-extra-timer-action="stop"]');
   start.hidden=active;start.disabled=COACH_MODE||selected!==today()||!!run||!!studyBreakRunning();
-  pause.hidden=!active;pause.disabled=COACH_MODE||!active;pause.textContent=run?.pausedAt?'▶ Devam Et':'⏸ Duraklat';pause.setAttribute('aria-label',EXTRA_NAMES[key]+' ek çalışma · '+pause.textContent);
+  pause.hidden=!active;pause.disabled=COACH_MODE||!active;timerText(pause,run?.pausedAt?'▶ Devam Et':'⏸ Duraklat');const aria=EXTRA_NAMES[key]+' ek çalışma · '+pause.textContent;if(pause.getAttribute('aria-label')!==aria)pause.setAttribute('aria-label',aria);
   stop.hidden=!active;stop.disabled=COACH_MODE||!active;
  }
 }
@@ -3171,7 +3213,7 @@ function initSleepTracking(){
 }
 
 async function init(){
- renderTabs();load();initSleepTracking();$('listPlanBackups').onclick=showPlanBackups;initV32();initV33();initLockInV334();initQuestionVault();initTeacherQuestions();selected=today()<START?START:today();setCheckinButtons();cloudUi();$('studySubjectSummary').ontoggle=renderStudySubjectTimes;$('addStudySession').onclick=()=>openStudySessionEditor();$('closeStudySessionEditor').onclick=closeStudySessionEditor;$('studySessionForm').onsubmit=saveStudySessionEdit;$('studySessionEditor').onclick=e=>{if(e.target===$('studySessionEditor'))closeStudySessionEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStudySessionEditor()});$('studyTimerStart').onclick=openStudyTimerTaskPicker;$('studyTimerPause').onclick=toggleStudyTimerPause;$('studyTimerStop').onclick=stopStudyTimer;$('closeStudyTimerTaskModal').onclick=closeStudyTimerTaskPicker;$('studyTimerTaskModal').onclick=e=>{if(e.target===$('studyTimerTaskModal'))closeStudyTimerTaskPicker()};render();let lastCalendarDay=calendarToday(),lastStudyDay=today();setInterval(()=>{const calendar=calendarToday();if(calendar!==lastCalendarDay){const previous=lastCalendarDay;lastCalendarDay=calendar;$('sleepWakeDate').max=calendar;if($('sleepWakeDate').value===previous){$('sleepWakeDate').value=calendar;sleepEditorFill()}if(document.querySelector('.tab.active')?.id==='sleepTab')renderSleepTracking()}const current=today();if(current!==lastStudyDay){const previous=lastStudyDay;lastStudyDay=current;if(selected===previous)selected=current;render()}renderStudyTimerClock();updateMathFinishClocks()},1000);
+ renderTabs();load();studyTimerSavedSignature=studyTimerSignature(state.studyTimer);$('studyTimerMiniOpen').onclick=()=>{showTab('daily');$('studyTimerPanel').scrollIntoView({block:'start'})};initSleepTracking();$('listPlanBackups').onclick=showPlanBackups;initV32();initV33();initLockInV334();initQuestionVault();initTeacherQuestions();selected=today()<START?START:today();setCheckinButtons();cloudUi();$('studySubjectSummary').ontoggle=renderStudySubjectTimes;$('addStudySession').onclick=()=>openStudySessionEditor();$('closeStudySessionEditor').onclick=closeStudySessionEditor;$('studySessionForm').onsubmit=saveStudySessionEdit;$('studySessionEditor').onclick=e=>{if(e.target===$('studySessionEditor'))closeStudySessionEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStudySessionEditor()});$('studyTimerStart').onclick=openStudyTimerTaskPicker;$('studyTimerPause').onclick=toggleStudyTimerPause;$('studyTimerStop').onclick=stopStudyTimer;$('closeStudyTimerTaskModal').onclick=closeStudyTimerTaskPicker;$('studyTimerTaskModal').onclick=e=>{if(e.target===$('studyTimerTaskModal'))closeStudyTimerTaskPicker()};suppressCloud=!!ownerToken&&!COACH_MODE;render();suppressCloud=false;let lastCalendarDay=calendarToday(),lastStudyDay=today();setInterval(()=>{const calendar=calendarToday();if(calendar!==lastCalendarDay){const previous=lastCalendarDay;lastCalendarDay=calendar;$('sleepWakeDate').max=calendar;if($('sleepWakeDate').value===previous){$('sleepWakeDate').value=calendar;sleepEditorFill()}if(document.querySelector('.tab.active')?.id==='sleepTab')renderSleepTracking()}const current=today();if(current!==lastStudyDay){const previous=lastStudyDay;lastStudyDay=current;if(selected===previous)selected=current;render()}renderStudyTimerClock();updateMathFinishClocks()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderStudyTimerClock()});window.addEventListener('pageshow',renderStudyTimerClock);
  if(COACH_MODE){await loadCoachCloud();setInterval(loadCoachCloud,30000)}
  else if(ownerToken){await pullOwnerCloud();render()}
 }
