@@ -243,6 +243,33 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Select today's review questions (V3.89)
+
+Each question under **Bugün yapılacaklar** has a selection checkbox. Select the
+questions to review and use **Seçilenleri çöz** to start only those questions.
+**Tümünü seç**, **Seçimi temizle** and the existing **Tümünü çöz** action are also
+available. The existing subject grouping, due priority, difficulty filter and
+active analysis phase apply to the selected batch.
+
+Today's selection is independent of the free-pool selection. It is temporary
+UI state: checking a box never saves a review, changes XP or modifies a question.
+Hidden, removed or no-longer-due questions are removed from the selection.
+Recording a result uses the existing review/session functions, updates only the
+reviewed question and credits its existing analysis goal rules. Questions left
+unselected keep their records and remain due. Review dates, mastery celebration,
+source progress, JSON backups and Coach Sync retain their current behavior.
+Coach mode can see the due list but cannot select or start reviews.
+
+Run the focused browser tests with Python Playwright and Chromium:
+
+```sh
+python tests/test_vault_due_selection.py
+```
+
+Use `--supabase-js /path/to/supabase-browser.js` for a local TLS-verified library.
+Tests use synthetic records, mocked cloud RPCs, deterministic study dates and
+360px viewports.
+
 ## Fully learned question celebration
 
 The question-vault review schedule stays unchanged: the first independent check

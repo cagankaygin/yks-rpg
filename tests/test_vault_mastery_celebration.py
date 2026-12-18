@@ -50,6 +50,10 @@ def set_day(page,day):
 def summary(page):return page.locator('#vaultSummary .stat').filter(has_text='TOPLAM ÖĞRENİLEN').locator('b')
 def getq(page,key):return page.evaluate('(id)=>vaultQuestions().find(q=>q.id===id)',key)
 def no_overflow(page):assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+def expect_mastered_stats(page,count):
+ page.evaluate('showTab("statsTab")')
+ expect(page.locator('#vaultMasteredTotal')).to_have_text(str(count))
+ page.evaluate('showTab("vaultTab")')
 
 try:
  with sync_playwright() as p:
@@ -82,7 +86,7 @@ try:
   assert overlay.locator('.vaultMasteryConfetti i').count()==24
   learned=getq(page,key);assert learned['mastered'] and learned['successStage']==3 and learned['nextDueAt']==''
   assert len(learned['history'])==3 and learned['masteryCelebratedAt']
-  expect(summary(page)).to_have_text('2');expect(page.locator('#vaultMasteredTotal')).to_have_text('2')
+  expect(summary(page)).to_have_text('2');expect_mastered_stats(page,2)
   assert page.evaluate('totals()')==initial_xp
   no_overflow(page);page.screenshot(path='/tmp/yks-mastery-celebration-360.png',animations='disabled')
   page.clock.run_for(3400);expect(overlay).to_be_visible();page.clock.run_for(100);expect(overlay).to_be_hidden()
