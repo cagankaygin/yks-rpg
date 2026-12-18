@@ -243,6 +243,21 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Yorum question difficulty (V3.90)
+
+**🟤 Yorum** appears directly above **B · Zor**, below **A · Sağlam**, in every
+question entry form, the active review editor, card selectors and the filter.
+It is stored as `yorum` and has its own question/attempt/success statistics.
+Existing difficulty assignments and historical attempts are not rewritten.
+Yorum questions follow the normal review schedule and count toward applicable
+analysis goals. Like the separate review category, no new quota is imposed;
+the existing D/C/B/A/S mix weights and XP rules stay unchanged.
+JSON backups and the existing cloud state carry the new category and history.
+
+Run `python tests/test_vault_yorum.py` with Python Playwright and Chromium.
+The optional `--supabase-js` argument accepts a local TLS-verified library;
+tests use synthetic data, mocked cloud RPCs and a 360px viewport.
+
 ## Select today's review questions (V3.89)
 
 Each question under **Bugün yapılacaklar** has a selection checkbox. Select the
