@@ -1,4 +1,4 @@
-"""UI journeys for source roadmaps and page recovery at a 360px viewport."""
+"""UI journeys for classic source modes and page recovery at a 360px viewport."""
 import argparse, functools, http.server, json, shutil, threading, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -34,32 +34,17 @@ try:
         page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',accept)
         page.clock.install(time=NOW);page.clock.pause_at(NOW+timedelta(seconds=1));page.goto(url,wait_until='networkidle')
         page.locator('[data-tab="planTab"]').click()
-        panel=page.locator('#studyRoadmapPanel');expect(panel).to_contain_text('Bölüm planları')
+        expect(page.locator('#studyRoadmapPanel')).to_have_count(0)
         source=page.locator(f'.planCard[data-date="{DAY}"] .sourcePlanAdd')
         source.get_by_role('button',name='＋ Kaynak tanımla',exact=True).click()
-        expect(page.locator('dialog[open] select').nth(1).locator('option[value="section"]')).to_have_count(1)
+        expect(page.locator('dialog[open] select').nth(1).locator('option[value="section"]')).to_have_count(0)
         check_width(page);page.locator('dialog[open]').get_by_role('button',name='Vazgeç',exact=True).click()
         source.get_by_label('Kaynak seç',exact=True).select_option('pages')
-        source.get_by_role('button',name='Sayfa / adet',exact=True).click()
+        source.get_by_role('button',name='Sayfa',exact=True).click()
         expect(source.get_by_label('Hedef adet',exact=True)).to_be_visible()
         source.get_by_role('button',name='Normal',exact=True).click()
         expect(source.get_by_label('Hedef adet',exact=True)).to_be_hidden()
-        panel.get_by_role('button',name='＋ Kaynaklı bölüm',exact=True).click()
-        modal=page.locator('dialog[open]');modal.get_by_label('Konu adı',exact=True).fill('Fonksiyonlar')
-        modal.get_by_label('Kaynak',exact=True).select_option('lesson')
-        modal.get_by_label('Test kaynağı (isteğe bağlı)',exact=True).select_option('test')
-        modal.get_by_label('Bölüm sayısı',exact=True).fill('2')
-        modal.get_by_label('1. bölüm konu sayfaları',exact=True).fill('12–17')
-        modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('-1')
-        before=page.evaluate('JSON.stringify(state)');modal.get_by_role('button',name='Planı oluştur',exact=True).click()
-        assert page.evaluate('JSON.stringify(state)')==before
-        expect(modal.get_by_role('alert')).to_contain_text('0–10000 arasında');assert not dialogs
-        modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('2')
-        check_width(page);modal.get_by_role('button',name='Planı oluştur',exact=True).click()
-        expect(page.locator('dialog[open]')).to_have_count(0)
-        expect(panel).to_contain_text('Fonksiyonlar');expect(panel).to_contain_text('12–17')
-        assert page.evaluate('Object.values(state.sourcePlans).filter(p=>p.study).length')==4
-        print('PASS: 360px Plan/source selectors include Bölüm; actual roadmap modal rejects negative test pages without mutation, creates two paired sections and preserves optional page ranges.')
+        check_width(page)
         # Use the original overdue independent page task through its recovery panel.
         page.locator('[data-tab="daily"]').click();hub=page.locator('#recoveryHub');hub.locator('summary').first.click()
         independent=hub.locator('.recoveryItem').filter(has=page.get_by_text('Bağımsız Kaynak · 4 sayfa',exact=True))
@@ -104,13 +89,6 @@ try:
         allocation.get_by_role('button',name='−1',exact=True).click();expect(allocation).to_contain_text('Bugünün payı 0/1 sayfa')
         check_width(page)
         print('PASS: recovery dialog shows intensive/medium/light weekly shares and 4 pages across 6 days with Wednesday/Thursday empty; cancel is exact, confirm renders daily share, +1 / −1 controls enforce quota, no 360px overflow.')
-        # Linked roadmap distribution remains one section/test pair per day.
-        page.locator('[data-tab="planTab"]').click();panel.locator('summary').click();panel.get_by_role('button',name='Kalanı dağıt',exact=True).click()
-        modal=page.locator('dialog[open]');check_width(page)
-        expect(modal).to_contain_text('Bölüm → test → sonraki bölüm sırası korunur')
-        assert sum('Konu anlatımı' in t and 'Çözüm testi' in t for t in modal.locator('.distributionDay').all_text_contents())==2
-        modal.get_by_role('button',name='Vazgeç',exact=True).click()
         assert not errors,errors
-        print('PASS: linked roadmap recovery previews each lesson/test pair in sequence; dialogs and daily/Plan cards fit 360px, no JavaScript errors.')
         browser.close()
 finally:server.shutdown()

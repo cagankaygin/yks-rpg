@@ -69,7 +69,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture)
-        expect(page).to_have_title('YKS RPG V3.97')
+        expect(page).to_have_title('YKS RPG V3.98')
         assert page.evaluate('today()')==DAY
         assert page.locator('#vaultDueList input[type="checkbox"]').count()==4
         assert due_box(page,'ayt-due').count()==0 # Existing TYT-only phase is respected.

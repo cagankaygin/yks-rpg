@@ -533,3 +533,22 @@ the previous app. Separate 17 October checks exercise all new task kinds, dated
 XP, grouped options, notes, weighted Rank, Swap, Extras and normal/branch Skills. Checks include note CRUD, task/Swap display,
 lesson removal, resets, JSON round trips, reload, existing state sync, second
 student device, coach read-only behavior, XSS safety and mobile overflow.
+
+## V3.98 — Klasik çalışma biçimleri
+
+V3.98, önceki sürümlerdeki bölüm planı oluşturma ve konu takip panelini kaldırır.
+Plan'da kaynaklı ve serbest çalışma için yalnızca **Normal**, **Sayfa** ve **Test**
+modları vardır. Normal çalışma tek işaretle, diğerleri adetle tamamlanır. Kaynağın
+takip birimiyle eşleşen sayfa/test hedefleri kitap ilerlemesine yansır; diğerleri
+yalnız görevde takip edilir. Konu/bölüm adını isteğe bağlı plan notuna yazabilirsin.
+
+V3.97 ve önceki kayıtlar yüklenirken bölüm anlatımları normal, çözümler eski
+sayfa/test hedefleri olarak görünür. Tarih ve görev kimliği, tamamlanan adetler,
+XP payı, mevcut kaynak birimi/ilerlemesi, dağıtım geçmişi ve kronometre kayıtları
+korunur. Eski bölüm bilgisi plan notuna eklenir ve `legacyStudy` alanında
+saklanır; aktif önkoşullar kaldırılır. Dönüşüm yerel, bulut, JSON ve manuel
+program yedeklerinde tekrarlanabilir; ikinci yükleme yeniden not eklemez.
+
+Önceki sürüm başlıkları tarihsel sürüm notlarıdır. Bölüm oluşturma testlerinin
+yerini klasik mod, eski bölüm verisi dönüşümü ve mevcut kurtarma regresyonları
+almıştır.
