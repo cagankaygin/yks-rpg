@@ -213,7 +213,7 @@ try:
 
         linked=context(browser,fixture)
         before=snapshot(linked)
-        invalid=copy.deepcopy(roadmap);invalid['sections'][0]['tests']=0
+        invalid=copy.deepcopy(roadmap);invalid['sections'][0]['tests']=-1
         assert linked.evaluate('p=>createStudyRoadmap(p)',invalid) is False
         assert snapshot(linked)==before
         assert linked.evaluate('p=>createStudyRoadmap(p)',roadmap) is True
@@ -248,7 +248,7 @@ try:
         linked_saved=snapshot(linked);linked.reload(wait_until='networkidle');assert snapshot(linked)==linked_saved
         restore_json(linked,linked_saved)
         no_overflow(linked)
-        print('PASS: section roadmaps retain optional page ranges, minimum one test page, lesson/test/next section order; dependency undo blocked, correct source progress and persistence.')
+        print('PASS: section roadmaps retain optional page ranges, valid nonnegative test target, lesson/test/next section order; dependency undo blocked, correct source progress and persistence.')
 
         six=context(browser,fixture)
         six_plan=copy.deepcopy(roadmap);six_plan['sections']=[{'pages':'','tests':1} for _ in range(6)]

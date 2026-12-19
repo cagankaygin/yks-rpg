@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.96</title>
+<title>YKS RPG V3.97</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -138,11 +138,19 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 dialog.studyDialog{width:min(520px,calc(100% - 24px));max-height:min(86dvh,760px);padding:20px;border-radius:18px;overflow:auto;color:var(--text);background:var(--surface);border-color:var(--border)}.studyDialog h3{margin:0 0 15px;font-size:19px}.studyFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.studyFields .studyWide{grid-column:1/-1}.studyDialog input,.studyDialog select{width:100%;min-width:0;min-height:44px}.studySections{margin:15px 0;display:grid;gap:8px}.studySection{padding:11px;border:1px solid var(--border);background:var(--surface-soft);border-radius:11px}.studySection>strong{display:block;font-size:13px;margin-bottom:8px}.studySectionFields{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9px}.studySectionFields label{justify-content:space-between}.studyDialogActions{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:sticky;bottom:-20px;padding:12px 0 0;background:var(--surface);margin-top:10px}.studyError{padding:9px 10px;border-radius:9px;background:#ef9c9d13;border:1px solid #ef9c9d55;color:var(--danger);font-size:12px;margin:10px 0 0}
 @media(max-width:380px){dialog.studyDialog{padding:15px}.studyDialogActions{bottom:-15px}.studySectionFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.studyFields{gap:8px}}
 
+
+/* Completed sections are descriptive history, not new planned/earned work. */
+.studySectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.studySectionHead strong{font-size:13px;flex:none}
+.studyDialog .studyDoneChoice{flex-direction:row;align-items:center;gap:6px;font-size:11px;line-height:1.3;color:var(--text);min-height:28px}
+.studyDialog .studyDoneChoice input{width:17px;height:17px;min-height:17px;flex:none;margin:0;accent-color:var(--accent)}
+.studySectionStatus{font-size:11px;line-height:1.4;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+.studySectionFinished{border-color:#84cbb855;background:#84cbb809}.studySectionFinished .studySectionStatus,.studyPriorDone{color:var(--accent)}.studyPriorDone small{color:var(--muted)}
+
 </style>
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.96</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.97</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -629,7 +637,7 @@ function normalizeSourcePlans(raw){
  const out={};for(const [key,v] of Object.entries(raw||{})){const ref=recoveryRef(key);if(!ref||!v||!(v.free===true||typeof v.bookId==='string'&&v.bookId)||!Number.isInteger(v.target)||v.target<1||v.target>10000)continue;
  const days={};let n=0;for(const [d,x] of Object.entries(v.days||{}).sort((a,b)=>a[0].localeCompare(b[0])))if(validDay(d)&&d>=ref.day&&d<=today()&&Number.isInteger(x)&&x>0&&n+x<=v.target){days[d]=x;n+=x}
  out[key]={bookId:v.free===true?'':v.bookId,bookName:String(v.bookName||(v.free===true?'Serbest çalışma':'Kaynak')).slice(0,160),unit:v.unit==='task'&&(v.untracked===true||v.free===true)&&v.target===1?'task':sourceNormalizeUnit(v.unit),target:v.target,days};if(v.free===true)out[key].free=true;if(v.untracked===true)out[key].untracked=true;
- const m=v.study;if(m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&Number.isInteger(m.section)&&m.section>0&&m.section<=100&&Number.isInteger(m.sections)&&m.sections>=m.section&&m.sections<=100&&['lesson','test'].includes(m.role))out[key].study={id:m.id.slice(0,100),title:m.title.slice(0,120),section:m.section,sections:m.sections,role:m.role,pages:String(m.pages||'').slice(0,100),prerequisite:recoveryRef(m.prerequisite)?m.prerequisite:''};if(out[key].study&&out[key].free&&m.reused===true&&m.role==='lesson'&&m.section===1)out[key].study.reused=true;
+ const m=v.study;if(m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&Number.isInteger(m.section)&&m.section>0&&m.section<=100&&Number.isInteger(m.sections)&&m.sections>=m.section&&m.sections<=100&&['lesson','test'].includes(m.role))out[key].study={id:m.id.slice(0,100),title:m.title.slice(0,120),section:m.section,sections:m.sections,role:m.role,pages:String(m.pages||'').slice(0,100),prerequisite:recoveryRef(m.prerequisite)?m.prerequisite:''};if(out[key].study){const prior=Array.isArray(m.priorSections)?[...new Set(m.priorSections.filter(i=>Number.isInteger(i)&&i>=1&&i<=m.sections&&i!==m.section))].sort((a,b)=>a-b):[];if(prior.length)out[key].study.priorSections=prior;if(m.topicDone===true&&m.role==='test')out[key].study.topicDone=true;if(out[key].free&&m.reused===true)out[key].study.reused=true;}
  }return out
 }
 function normalizeSourceXPBudgets(raw){
@@ -865,7 +873,9 @@ function createStudyRoadmap(config){
  if(config&&!config.independent&&Object.hasOwn(config,'primaryBookId')&&!vaultBook(config.primaryBookId))return fail('Önce bir kaynak seç.');
  const {title,lessonBookId,testBookId,start,sections}=config||{},independent=config?.independent===true,primary=vaultBook(config?.primaryBookId),legacy=!independent&&!config?.primaryBookId,lesson=legacy?vaultBook(lessonBookId):primary,test=vaultBook(testBookId)||(!legacy?primary:null),base=independent?config.subject:lesson?.subject,convert=independent&&typeof config.slot==='string'&&config.slot;
  if(typeof title!=='string'||!title.trim()||title.trim().length>120||!validDay(start)||!PLAN_KEYS.includes(base)||!Array.isArray(sections)||!sections.length||sections.length>30)return fail('Konu adını, dersi, tarihi ve bölüm sayısını kontrol et.');
- if(sections.some(x=>!x||!Number.isInteger(x.tests)||x.tests<1||x.tests>10000||String(x.pages||'').length>100))return fail('Her bölümde en az 1 çözüm hedefi olmalı.');
+ if(sections.some(x=>!x||!Number.isInteger(x.tests)||x.tests<0||x.tests>10000||String(x.pages||'').length>100))return fail('Çözüm hedefi 0–10000 arasında bir tam sayı olmalı.');
+ const numbered=sections.map((x,i)=>({...x,section:i+1,topicDone:x.topicDone===true})),priorSections=numbered.filter(x=>x.topicDone&&x.tests===0).map(x=>x.section),pendingSections=numbered.filter(x=>!priorSections.includes(x.section));
+ if(!pendingSections.length)return fail('Tüm bölümler zaten tamamlanmış. Yeni görev oluşturulmasına gerek yok.');
  if(config.slot&&!convert||!convert&&start<today()||convert&&planSlotBase(convert)!==base)return fail('Bu görev veya başlangıç tarihi uygun değil.');
  if(convert){const reason=freeStudyBindingReason(start,convert);if(reason)return fail(reason)}
  if(config.note!==undefined&&(typeof config.note!=='string'||config.note.trim().length>PLAN_NOTE_LIMIT))return fail('Plan notu çok uzun.');
@@ -874,10 +884,10 @@ function createStudyRoadmap(config){
  if(legacy&&(!lesson||!test||lesson.id===test.id||lesson.subject!==test.subject||lesson.progressUnit!=='section'||test.progressUnit!=='page'))return fail('Aynı dersten bölüm ve sayfa birimli iki kaynak seç.');
  if(!independent&&(!lesson||!test||lesson.subject!==test.subject))return fail('Aynı dersten bir kaynak seç.');
  const lessonTracked=!independent&&lesson.progressUnit==='section'&&!!lesson.totalUnits,testTracked=!independent&&test.progressUnit===testUnit&&!!test.totalUnits;
- if(lessonTracked&&lesson.totalUnits-lesson.completedUnits-sourcePlanReserved(lesson.id)<sections.length)return fail('Konu kaynağının kalan bölüm kapasitesi yetersiz.');
+ if(lessonTracked&&lesson.totalUnits-lesson.completedUnits-sourcePlanReserved(lesson.id)<pendingSections.filter(x=>!x.topicDone).length)return fail('Konu kaynağının kalan bölüm kapasitesi yetersiz.');
  if(testTracked&&test.totalUnits-test.completedUnits-sourcePlanReserved(test.id)<testCount)return fail('Test kaynağının kalan '+sourceUnitLabel(test)+' kapasitesi yetersiz.');
  const dates=[];let cursor=start;
- for(let i=0;i<sections.length;i++){
+ for(let i=0;i<pendingSections.length;i++){
   while(isRest(cursor)&&cursor<=add(start,59))cursor=add(cursor,1);
   if(cursor>add(start,59))return fail('60 gün içinde uygun gün bulunamadı.');
   const converting=!!convert&&i===0,reason=structuredAddReason(cursor,converting);
@@ -886,18 +896,25 @@ function createStudyRoadmap(config){
   dates.push({...group,slotXP:converting?taskXP(cursor,convert):0});cursor=add(cursor,1);
  }
  const frozenDays=dates.filter((x,i)=>x.frozen&&!(convert&&i===0)).map(x=>fmt(x.day));
- if(!confirm(title.trim()+' · '+sections.length+' bölüm + '+testCount+' '+sourceUnitLabel({progressUnit:testUnit})+' eklensin mi?\nHer bölümün testi konu tamamlanınca açılır.'+(convert?' Mevcut görev ilk bölüm olarak kullanılır; notu ve süreleri korunur.':' Mevcut görevler korunur.')+(frozenDays.length?'\n'+frozenDays.join(', ')+' günlerinde dersin XP payı sabit: yeni adımlar 0 XP olacak.':' XP, dersin mevcut toplam payından dağıtılır.')+(independent?' Kitap ilerlemesi değişmez.':'')))return false;
+ if(!confirm(title.trim()+' · '+pendingSections.length+' kalan bölüm + '+testCount+' '+sourceUnitLabel({progressUnit:testUnit})+' eklensin mi?'+(priorSections.length?'\n'+priorSections.length+' bölüm önceden tamamlanmış olarak gösterilecek; bu bölümler plan günlerini, XP veya kaynak adedini etkilemez.':'')+'\nYalnız kalan adımlar planlanacak.'+(convert?' Mevcut görev ilk kalan adım olarak kullanılır; notu ve süreleri korunur.':' Mevcut görevler korunur.')+(frozenDays.length?'\n'+frozenDays.join(', ')+' günlerinde dersin XP payı sabit: yeni adımlar 0 XP olacak.':' XP, dersin mevcut toplam payından dağıtılır.')+(independent?' Kitap ilerlemesi değişmez.':'')))return false;
  for(const w of new Set(dates.map(x=>monday(x.day))))state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(w)],state.manualPlanBackups);
  const id=vaultId('study');let prerequisite='';
- for(let i=0;i<sections.length;i++){
-  const group=dates[i],{day,keys}=group,created=[],newSlots=[];
-  for(const [role,book,target,unit,tracked] of [['lesson',lesson,1,'section',lessonTracked],['test',test,sections[i].tests,testUnit,testTracked]]){
-   const slot=convert&&i===0&&role==='lesson'?convert:nextPlanSlot(base,keys),key=recoveryKey(day,slot);if(!keys.includes(slot)){keys.push(slot);newSlots.push(slot)}created.push(key);
-   state.sourcePlans[key]={bookId:independent?'':book.id,bookName:independent?'Serbest çalışma':book.name,unit,target,days:{},...(independent?{free:true}:!tracked?{untracked:true}:{}),study:{id,title:title.trim(),section:i+1,sections:sections.length,role,pages:String(sections[i].pages||'').trim(),prerequisite,...(convert&&i===0&&role==='lesson'?{reused:true}:{})}};prerequisite=key;
+
+ for(let i=0;i<pendingSections.length;i++){
+  const section=pendingSections[i],group=dates[i],{day,keys}=group,created=[],newSlots=[];
+  const steps=[];
+  if(!section.topicDone)steps.push(['lesson',lesson,1,'section',lessonTracked]);
+  if(section.tests>0)steps.push(['test',test,section.tests,testUnit,testTracked]);
+  for(const [role,book,target,unit,tracked] of steps){
+   const reuse=convert&&i===0&&created.length===0,slot=reuse?convert:nextPlanSlot(base,keys),key=recoveryKey(day,slot);
+   if(!keys.includes(slot)){keys.push(slot);newSlots.push(slot)}created.push(key);
+   state.sourcePlans[key]={bookId:independent?'':book.id,bookName:independent?'Serbest çalışma':book.name,unit,target,days:{},...(independent?{free:true}:!tracked?{untracked:true}:{}),study:{id,title:title.trim(),section:section.section,sections:sections.length,role,pages:String(section.pages||'').trim(),prerequisite,...(priorSections.length?{priorSections:[...priorSections]}:{}),...(section.topicDone&&role==='test'?{topicDone:true}:{}),...(reuse?{reused:true}:{})}};
+   prerequisite=key;
   }
   if(convert&&i===0){
    state.weekPlans[monday(day)]??={};state.weekPlans[monday(day)][day]=keys;
-   for(const [key,xp] of group.budgets)state.sourceXPBudgets[key]=xp;const xp=group.slotXP;state.sourceXPBudgets[created[0]]=Math.round(xp/2);state.sourceXPBudgets[created[1]]=xp-Math.round(xp/2);
+   for(const [key,xp] of group.budgets)state.sourceXPBudgets[key]=xp;
+   for(let j=0;j<created.length;j++)state.sourceXPBudgets[created[j]]=Math.round(group.slotXP*(j+1)/created.length)-Math.round(group.slotXP*j/created.length);
   }else writeStructuredDay(day,base,keys,group,newSlots);
   if(!convert&&i===0&&typeof config.note==='string')writePlanNote(day,recoveryRef(created[0]).slot,config.note.trim());
  }
@@ -990,10 +1007,19 @@ function renderStudyRoadmapPanel(){
  if(!COACH_MODE){const actions=document.createElement('div');actions.className='studyOverviewActions';for(const [label,handler] of [['＋ Kaynaklı bölüm',()=>openStudyRoadmapCreate({})],['＋ Kaynaksız bölüm → test',()=>openStudyRoadmapCreate({independent:true})]]){const b=document.createElement('button');b.textContent=label;b.onclick=handler;actions.append(b)}card.append(actions)}
  if(!active.length){const empty=document.createElement('p');empty.className='studyHint';empty.textContent='Henüz bölüm planı yok. İstersen günlük planlardan da ekleyebilirsin.';card.append(empty)}
  for(const {id,title,items} of active){
-  const done=items.filter(x=>isDone(x.day,x.slot)).length,detail=document.createElement('details');detail.dataset.study=id;detail.className='studyTopic';detail.open=openIds.has(id);const sum=document.createElement('summary');const name=document.createElement('strong');name.textContent=title;const meta=document.createElement('small');meta.textContent=done+'/'+items.length+' adım';sum.append(name,meta);detail.append(sum);
+  const prior=[...new Set(items.flatMap(x=>x.plan.study.priorSections||[]))].sort((a,b)=>a-b),done=items.filter(x=>isDone(x.day,x.slot)).length,detail=document.createElement('details');detail.dataset.study=id;detail.className='studyTopic';detail.open=openIds.has(id);const sum=document.createElement('summary');const name=document.createElement('strong');name.textContent=title;const meta=document.createElement('small');meta.textContent=done+'/'+items.length+' adım'+(prior.length?' · '+prior.length+' bölüm önceden bitti':'');sum.append(name,meta);detail.append(sum);
   const bar=document.createElement('div');bar.className='studyTopicBar';const fill=document.createElement('span');fill.style.width=(100*done/items.length)+'%';bar.append(fill);detail.append(bar);
   const body=document.createElement('div');body.className='studyTopicBody';
-  for(const x of items){const row=document.createElement('div');row.className='studyTopicStep';const a=document.createElement('span');a.textContent=(isDone(x.day,x.slot)?'✓ ':'')+x.plan.study.section+'. '+(x.plan.study.role==='lesson'?'Bölüm'+(x.plan.study.pages?' · s. '+x.plan.study.pages:''):'Test · '+sourcePlanCount(x.plan)+'/'+x.plan.target+' '+sourcePlanUnit(x.plan));const day=document.createElement('small');day.textContent=fmt(x.day);row.append(a,day);body.append(row)}
+
+  const step=(text,info,priorDone=false)=>{const row=document.createElement('div');row.className='studyTopicStep'+(priorDone?' studyPriorDone':'');const a=document.createElement('span');a.textContent=text;const day=document.createElement('small');day.textContent=info;row.append(a,day);body.append(row)};
+  const sectionNumbers=[...new Set([...prior,...items.map(x=>x.plan.study.section)])].sort((a,b)=>a-b);
+  for(const n of sectionNumbers){
+   const current=items.filter(x=>x.plan.study.section===n);
+   if(!current.length){step('✓ '+n+'. bölüm','Önceden tamamlandı',true);continue}
+   if(current.some(x=>x.plan.study.topicDone))step('✓ '+n+'. bölüm · konu','Önceden tamamlandı',true);
+   for(const x of current)step((isDone(x.day,x.slot)?'✓ ':'')+n+'. '+(x.plan.study.role==='lesson'?'Bölüm'+(x.plan.study.pages?' · s. '+x.plan.study.pages:''):'Test · '+sourcePlanCount(x.plan)+'/'+x.plan.target+' '+sourcePlanUnit(x.plan)),fmt(x.day));
+   if(!current.some(x=>x.plan.study.role==='test'))step(n+'. bölüm · çözüm','Test hedefi yok',true);
+  }
   if(!COACH_MODE){const actions=document.createElement('div');actions.className='actions';if(done<items.length){const b=document.createElement('button');b.textContent='Kalanı dağıt';b.onclick=()=>openSourceDistribution(items.filter(x=>!isDone(x.day,x.slot)).map(x=>x.key));actions.append(b)}if(items.every(x=>!sourcePlanCount(x.plan))){const remove=document.createElement('button');remove.textContent='Planı kaldır';remove.className='ghost';remove.onclick=()=>removeStudyRoadmap(id);actions.append(remove)}body.append(actions)}detail.append(body);card.append(detail);
  }wrap.append(card);
 }
@@ -1018,15 +1044,27 @@ function openStudyRoadmapCreate(options={}){
  }
  label(form,'Çözüm birimi',testUnit);
  const rows=document.createElement('div');rows.className='studySections';const inputs=[];const testIsPage=()=>testUnit.value==='page';
+
  const updateLabels=()=>inputs.forEach((x,i)=>{x.unitText.textContent=testIsPage()?'Çözüm sayfası':'Çözüm testi';x.tests.setAttribute('aria-label',(i+1)+'. bölüm '+(testIsPage()?'çözüm testi sayfası':'test sayısı'))});
- const build=()=>{const wanted=Math.max(1,Math.min(30,Number(count.value)||1));if(wanted===inputs.length)return;const previous=inputs.map(x=>({pages:x.pages.value,tests:x.tests.value}));inputs.length=0;rows.replaceChildren();
-  for(let i=0;i<wanted;i++){const row=document.createElement('div');row.className='studySection';const name=document.createElement('strong');name.textContent=(i+1)+'. bölüm';const fields=document.createElement('div');fields.className='studySectionFields';const pages=document.createElement('input');pages.type='text';pages.placeholder='Örn. 12–17';pages.maxLength=100;pages.value=previous[i]?.pages||'';const tests=document.createElement('input');tests.type='number';tests.min='1';tests.max='10000';tests.value=previous[i]?.tests||'1';label(fields,'Konu sayfaları (opsiyonel)',pages);pages.setAttribute('aria-label',(i+1)+'. bölüm konu sayfaları');const lab=document.createElement('label'),unitText=document.createElement('span');lab.append(unitText,tests);fields.append(lab);row.append(name,fields);rows.append(row);inputs.push({pages,tests,unitText})}updateLabels();
+ const build=()=>{
+  const wanted=Math.max(1,Math.min(30,Number(count.value)||1));if(wanted===inputs.length)return;
+  const previous=inputs.map(x=>({pages:x.pages.value,tests:x.tests.value,topicDone:x.topicDone.checked}));inputs.length=0;rows.replaceChildren();
+  for(let i=0;i<wanted;i++){
+   const row=document.createElement('div');row.className='studySection';const header=document.createElement('div');header.className='studySectionHead';const name=document.createElement('strong');name.textContent=(i+1)+'. bölüm';
+   const doneLabel=document.createElement('label');doneLabel.className='studyDoneChoice';const topicDone=document.createElement('input');topicDone.type='checkbox';topicDone.checked=previous[i]?.topicDone||false;topicDone.setAttribute('aria-label',(i+1)+'. bölüm konusu önceden tamamlandı');doneLabel.append(topicDone,document.createTextNode('Konu bitti'));header.append(name,doneLabel);
+   const fields=document.createElement('div');fields.className='studySectionFields';const pages=document.createElement('input');pages.type='text';pages.placeholder='Örn. 12–17';pages.maxLength=100;pages.value=previous[i]?.pages??'';
+   const tests=document.createElement('input');tests.type='number';tests.min='0';tests.max='10000';tests.value=previous[i]?.tests??'1';label(fields,'Konu sayfaları (opsiyonel)',pages);pages.setAttribute('aria-label',(i+1)+'. bölüm konu sayfaları');
+   const lab=document.createElement('label'),unitText=document.createElement('span');lab.append(unitText,tests);fields.append(lab);
+   const status=document.createElement('p');status.className='studySectionStatus';status.setAttribute('role','status');
+   const refresh=()=>{const zero=tests.value!==''&&Number(tests.value)===0;pages.disabled=topicDone.checked;row.classList.toggle('studySectionFinished',topicDone.checked&&zero);status.textContent=topicDone.checked?(zero?'✓ Önceden tamamlandı · görev ve XP yok.':'Konu atlanır, yalnız çözüm görevi eklenir.'):zero?'Sadece konu görevi eklenir.':'0 yazarsan çözüm görevi eklenmez.'};
+   topicDone.onchange=tests.oninput=refresh;row.append(header,fields,status);rows.append(row);inputs.push({pages,tests,unitText,topicDone});refresh();
+  }updateLabels();
  };count.oninput=count.onchange=build;testUnit.onchange=updateLabels;build();
- const hint=document.createElement('p');hint.className='studyHint';hint.textContent='Bölüm → çözüm → sonraki bölüm. '+(independent?'Kaynak ilerlemesi yok.':'Sadece kaynak birimiyle eşleşen hedefler kitap ilerlemesini artırır.');
+ const hint=document.createElement('p');hint.className='studyHint';hint.textContent='Bitirdiğin bölümde Konu bitti seçeneğini işaretle. Testler de bittiyse 0 yaz; bölüm tekrar planlanmaz. '+(independent?'Kaynak ilerlemesi yok.':'Sadece kalan ve kaynak birimiyle eşleşen hedefler kitap ilerlemesini artırır.');
  const error=document.createElement('p');error.className='studyError';error.setAttribute('role','alert');error.hidden=true;const fail=message=>{error.hidden=false;error.textContent=message;error.scrollIntoView({block:'nearest'})};
  const actions=document.createElement('div');actions.className='studyDialogActions';const cancel=document.createElement('button'),ok=document.createElement('button');cancel.textContent='Vazgeç';cancel.onclick=()=>dialog.close();ok.textContent='Planı oluştur';ok.className='primary';
  ok.onclick=()=>{error.hidden=true;if(Number(count.value)!==inputs.length){fail('Bölüm sayısı 1–30 arasında olmalı.');return}
-  const config={title:title.value,start:start.value,sections:inputs.map(x=>({pages:x.pages.value,tests:Number(x.tests.value)})),testUnit:testUnit.value,onError:fail,onSuccess:options.onSuccess,...(typeof options.note==='string'?{note:options.note}:{}),...(independent?{independent:true,subject:subject.value,...(convert?{slot:convert}:{})}:{primaryBookId:lesson.value,testBookId:test.value})};
+  const config={title:title.value,start:start.value,sections:inputs.map(x=>({pages:x.pages.value,tests:x.tests.value.trim()===''?NaN:Number(x.tests.value),topicDone:x.topicDone.checked})),testUnit:testUnit.value,onError:fail,onSuccess:options.onSuccess,...(typeof options.note==='string'?{note:options.note}:{}),...(independent?{independent:true,subject:subject.value,...(convert?{slot:convert}:{})}:{primaryBookId:lesson.value,testBookId:test.value})};
   if(createStudyRoadmap(config))dialog.close();
  };actions.append(cancel,ok);dialog.append(h,form,rows,hint,error,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
 }
@@ -1141,7 +1179,7 @@ function removeStudyRoadmap(id){
  if(COACH_MODE)return false;const items=studyRoadmapItems(id);if(!items.length||items.some(x=>sourcePlanCount(x.plan)>0||outgoingTransfer(x.day,x.slot))){alert('Başlanmış konular korunur. Tamamlanmamış yükü dağıtabilirsin.');return false}
  if(items.some(x=>{const sc=sourceSchedule(x.day,x.slot);return sc&&(Object.keys(sc.history||{}).length||Object.keys(sc.days).some(d=>d<today()))})){alert('Geçmiş dağıtım kotaları korunur. Kalan yükü yeniden dağıtabilirsin.');return false}
  const run=studyRunning();if(run&&items.some(x=>run.day===x.day||run.taskKey==='source:'+x.key)){alert('Önce açık kronometreyi durdur.');return false}
- const restored=new Map(items.filter(x=>x.plan.study.reused).map(x=>[x.key,items.filter(y=>y.day===x.day&&y.plan.study.section===1).reduce((n,y)=>n+taskXP(y.day,y.slot),0)]));
+ const restored=new Map(items.filter(x=>x.plan.study.reused).map(x=>[x.key,items.filter(y=>y.day===x.day&&y.plan.study.section===x.plan.study.section).reduce((n,y)=>n+taskXP(y.day,y.slot),0)]));
  if(!confirm(items[0].plan.study.title+' konusunun '+items.length+' başlanmamış bölüm/test adımı kaldırılsın mı? '+(restored.size?'Dönüştürülen asıl ders görevi ve notu geri korunacak. ':'')+'Kaynaklar ve kayıtlı süreler korunur; plan yedeği alınır.'))return false;
  for(const w of new Set(items.map(x=>monday(x.day))))state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(w)],state.manualPlanBackups);
  const unstarted=new Map();for(const x of items){const base=planSlotBase(x.slot);if(!sourcePlanGroupStarted(x.day,base)&&!items.some(y=>restored.has(y.key)&&y.day===x.day&&planSlotBase(y.slot)===base))unstarted.set(x.day+'|'+base,{day:x.day,base,pool:sourcePlanGroup(x.day,base).reduce((n,k)=>n+taskXP(x.day,k),0)})}
