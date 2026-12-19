@@ -243,6 +243,48 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Kaynaksız serbest bölüm / test planı (V3.95)
+
+Kitap kaydı oluşturmadan aynı bölüm/test akışı kullanılabilir:
+
+- **Plan → Serbest çalışma alanı → Bölüm → test olarak ekle:** Dersi ve
+  notunu seç; konu, bölüm sayısı ve her bölümün test hedefini gir.
+- **Mevcut ders satırı → Bölüm / test:** Başlanmamış serbest dersi ilk bölüm
+  olarak kullanır. Orijinal görev kimliği, plan notu ve kronometre kayıtları
+  korunur. Diğer günlerin mevcut dersleri silinmez.
+- **Üst panel → Kaynaksız bölüm → test:** Kaynak gerekmeden yeni konu planı
+  oluşturur. Test hedefi `test sayısı` veya `sayfa` olabilir; konu sayfaları
+  isteğe bağlıdır. Birim değişince girilen hedefler kaybolmaz.
+
+Bölüm tamamlanmadan testi, test tamamlanmadan sonraki bölümü kaydedemezsin.
+Kısmen bile test çözülmüşse önceki bölümün tamamlanması geri alınamaz.
+Günlükte adet ilerlemesi ve kısmi XP, mevcut görev/kronometre altyapısını
+kullanır. Kaynaksız çalışma kitap rezervasyonu, kitap ilerlemesi veya kaynak
+milestone ödülü oluşturmaz. Dersin günlük XP toplamı korunur; mevcut görev
+bölünürken yalnız o görevin XP payı bölüm/test arasında paylaşılır. Aynı dersin
+diğer başlanmış görevlerinin XP payları ve kazanılmış XP'si değişmez.
+
+Kalan adımlar Kurtarma’dan mevcut 3:2:1 haftalık yoğunluk oranıyla dağıtılır;
+ön koşullar, günlük paylar ve geçmiş kotalar korunur. Tamamlanmış veya
+bağlantılı mevcut görevler dönüştürülmez. Başlanmamış dönüşüm topluca
+kaldırılırsa orijinal serbest görev ve notu geri kalır; geçmiş dağıtım kotaları
+olan plan silinmez. Her yapısal işlemden önce haftalık yedek alınır.
+
+Yeni kayıtlar mevcut `sourcePlans` içinde isteğe bağlı `free: true` bayrağı ve
+boş `bookId` ile taşınır; sahte kitap oluşturulmaz. `study.reused` ilk bölümün
+mevcut görevden dönüştürüldüğünü belirtir. Eski kaynak kayıtları ve geçmiş
+veri dönüştürülmez. LocalStorage anahtarı ve Supabase schema/RPC'leri değişmez.
+Tam JSON, haftalık yedek ve mevcut state sync hedef/ilerleme/bağımlılıkları
+korur; koç hepsini görür fakat değiştiremez.
+
+```sh
+python tests/test_free_study.py --supabase-js /path/to/supabase-browser.js
+```
+
+Sentetik veriler ve mocked cloud ile kitap olmadan oluşturma, serbest görev
+dönüşümü, XP payları, bağımlılıklar, geri alma, haftalık dağıtım, kronometre,
+JSON/reload, koç modu ve 360px/masaüstü görünümü test edilir.
+
 ## Mevcut göreve kaynak / bölüm bağlama (V3.94)
 
 Plan’da ders satırındaki **📚 Kaynak / bölüm bağla** düğmesiyle aynı dersten
