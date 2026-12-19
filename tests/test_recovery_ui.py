@@ -61,8 +61,17 @@ try:
         independent=hub.locator('.recoveryItem').filter(has=page.get_by_text('Bağımsız Kaynak · 4 sayfa',exact=True))
         independent.get_by_role('button',name='Kalan yükü dağıt',exact=True).click();modal=page.locator('dialog[open]')
         expect(modal.locator('.distributionDay')).to_have_count(6)
+        expect(modal).to_contain_text('Salı, Cuma, Cumartesi, Pazar 3')
+        expect(modal).to_contain_text('Pazartesi 2')
+        expect(modal).to_contain_text('Çarşamba, Perşembe 1')
+        expect(modal.locator('.distributionDay').nth(0)).to_contain_text('Yoğun gün · 3 yük payı')
+        expect(modal.locator('.distributionDay').nth(1)).to_contain_text('Hafif gün · 1 yük payı')
+        expect(modal.locator('.distributionDay').nth(2)).to_contain_text('Hafif gün · 1 yük payı')
+        expect(modal.locator('.distributionDay').nth(1)).to_contain_text('Yeni pay yok')
+        expect(modal.locator('.distributionDay').nth(2)).to_contain_text('Yeni pay yok')
         expect(modal.get_by_text('Yeni pay yok',exact=True)).to_have_count(2)
         assert sum(1 for t in modal.locator('.distributionDay').all_text_contents() if '→ 1 sayfa' in t)==4
+        assert modal.locator('.actions').evaluate('(el)=>{const r=el.getBoundingClientRect(),d=el.parentElement.getBoundingClientRect();return r.top>=d.top&&r.bottom<=d.bottom&&r.bottom<=innerHeight}')
         check_width(page);before=page.evaluate('JSON.stringify(state)')
         modal.get_by_role('button',name='Vazgeç',exact=True).click();assert page.evaluate('JSON.stringify(state)')==before
         independent.get_by_role('button',name='Kalan yükü dağıt',exact=True).click();modal=page.locator('dialog[open]')
@@ -90,7 +99,7 @@ try:
         expect(allocation.get_by_role('button',name='+1',exact=True)).to_be_disabled()
         allocation.get_by_role('button',name='−1',exact=True).click();expect(allocation).to_contain_text('Bugünün payı 0/1 sayfa')
         check_width(page)
-        print('PASS: recovery dialog displays 4 pages across 6 days with 2 zero days; cancel is exact, confirm renders daily share, +1 / −1 controls enforce quota, no 360px overflow.')
+        print('PASS: recovery dialog shows intensive/medium/light weekly shares and 4 pages across 6 days with Wednesday/Thursday empty; cancel is exact, confirm renders daily share, +1 / −1 controls enforce quota, no 360px overflow.')
         # Linked roadmap distribution remains one section/test pair per day.
         page.locator('[data-tab="planTab"]').click();panel.get_by_role('button',name='Kalan bölümleri dağıt',exact=True).click()
         modal=page.locator('dialog[open]');check_width(page)

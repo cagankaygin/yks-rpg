@@ -84,6 +84,34 @@ try:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture);initial=snapshot(page);base=page.evaluate('baseEarned()');budget=page.evaluate('taskXP("2026-12-13","geo")')
         assert initial['sourceSchedules']=={}
+        # Whole page counts follow the user's weekly capacity, never an XP multiplier.
+        weighted=distribute(page,[ORIGIN+'|geo'],NEXT,'2026-12-20')
+        assert {e['day']:e['amount'] for e in weighted['entries']}=={
+            '2026-12-15':1,'2026-12-18':1,'2026-12-19':1,'2026-12-20':1}
+        assert snapshot(page)==initial
+        weekly_fixture=copy.deepcopy(fixture);weekly_fixture['sourcePlans'][ORIGIN+'|geo']['target']=16
+        weekly=context(browser,weekly_fixture)
+        full_week=distribute(weekly,[ORIGIN+'|geo'],DAY,'2026-12-20')
+        assert [e['amount'] for e in full_week['entries']]==[2,3,1,1,3,3,3]
+        light_only=distribute(weekly,[ORIGIN+'|geo'],'2026-12-16','2026-12-17')
+        assert [e['amount'] for e in light_only['entries']]==[8,8]
+        assert sum(e['amount'] for e in full_week['entries'])==16
+        assert weekly.evaluate('baseEarned()')==base
+        rest_fixture=copy.deepcopy(fixture);rest_fixture['rests']['2026-12-18']=True
+        rest=context(browser,rest_fixture)
+        rest_preview=distribute(rest,[ORIGIN+'|geo'],NEXT,'2026-12-20')
+        assert sum(e['amount'] for e in rest_preview['entries'])==4
+        assert '2026-12-18' not in {e['day'] for e in rest_preview['entries']}
+        # Previously saved even allocations are kept verbatim until a new preview is approved.
+        old_fixture=copy.deepcopy(fixture)
+        old_fixture['sourceSchedules']={ORIGIN+'|geo':{'baseDays':{},'days':{
+            '2026-12-14':1,'2026-12-15':1,'2026-12-16':1,'2026-12-17':1},'history':{}}}
+        old=context(browser,old_fixture);old_before=snapshot(old)
+        assert old_before['sourceSchedules']==old_fixture['sourceSchedules']
+        distribute(old,[ORIGIN+'|geo'],NEXT,'2026-12-20')
+        assert snapshot(old)==old_before
+        old.reload(wait_until='networkidle');assert snapshot(old)==old_before
+        print('PASS: weekly pages use intensive/medium/light shares 3:2:1; small totals favor intensive days, light-only ranges and rest exclusions conserve counts, old saved schedules remain unchanged.')
         initial_weights=page.evaluate('Array.from({length:6},(_,i)=>rankWeights(add(today(),i)).total)')
         preview=distribute(page,[ORIGIN+'|geo'])
         assert len(preview['entries'])==4 and sum(e['amount'] for e in preview['entries'])==4
@@ -202,7 +230,7 @@ try:
         linked_preview=distribute(linked,[x['key'] for x in records],NEXT,'2026-12-18')
         assert linked_preview['linked'] and sum(x['amount'] for x in linked_preview['entries'])==5
         assert {x['day'] for x in linked_preview['entries'] if x['key'] in [lesson1['key'],test1['key']]}=={NEXT}
-        assert {x['day'] for x in linked_preview['entries'] if x['key'] in [lesson2['key'],test2['key']]}=={'2026-12-16'}
+        assert {x['day'] for x in linked_preview['entries'] if x['key'] in [lesson2['key'],test2['key']]}=={'2026-12-18'}
         assert linked.evaluate('p=>scheduleSourceDistribution(p)',linked_preview) is True
         assert len(snapshot(linked)['sourcePlans'])==len(before['sourcePlans'])+4
         go_day(linked,1)
@@ -211,16 +239,40 @@ try:
         assert source_change(linked,test1['key'],1,NEXT) is True
         assert source_change(linked,lesson1['key'],-1,NEXT) is False
         assert source_change(linked,test1['key'],1,NEXT) is True
-        go_day(linked,2)
-        assert source_change(linked,test2['key'],1,'2026-12-16') is False
-        assert source_change(linked,lesson2['key'],1,'2026-12-16') is True
-        assert source_change(linked,test2['key'],1,'2026-12-16') is True
+        go_day(linked,4)
+        assert source_change(linked,test2['key'],1,'2026-12-18') is False
+        assert source_change(linked,lesson2['key'],1,'2026-12-18') is True
+        assert source_change(linked,test2['key'],1,'2026-12-18') is True
         assert linked.evaluate('vaultBook("lesson").completedUnits')==2
         assert linked.evaluate('vaultBook("test").completedUnits')==3
         linked_saved=snapshot(linked);linked.reload(wait_until='networkidle');assert snapshot(linked)==linked_saved
         restore_json(linked,linked_saved)
         no_overflow(linked)
         print('PASS: section roadmaps retain optional page ranges, minimum one test page, lesson/test/next section order; dependency undo blocked, correct source progress and persistence.')
+
+        six=context(browser,fixture)
+        six_plan=copy.deepcopy(roadmap);six_plan['sections']=[{'pages':'','tests':1} for _ in range(6)]
+        assert six.evaluate('p=>createStudyRoadmap(p)',six_plan) is True
+        six_keys=six.evaluate('Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key)')
+        six_preview=distribute(six,six_keys,NEXT,'2026-12-20')
+        lesson_days={}
+        for entry in six_preview['entries']:
+            plan=six.evaluate('key=>state.sourcePlans[key]',entry['key'])
+            if plan['study']['role']=='lesson':lesson_days[entry['day']]=lesson_days.get(entry['day'],0)+1
+            assert entry['day']>=entry['key'].split('|')[0]
+        assert lesson_days=={'2026-12-15':2,'2026-12-18':2,'2026-12-19':1,'2026-12-20':1}
+        for section in range(1,7):
+            dates={e['day'] for e in six_preview['entries'] if six.evaluate('key=>state.sourcePlans[key].study.section',e['key'])==section}
+            assert len(dates)==1
+        released=context(browser,fixture);six_plan['start']=NEXT
+        assert released.evaluate('p=>createStudyRoadmap(p)',six_plan) is True
+        released_keys=released.evaluate('Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key)')
+        released_preview=distribute(released,released_keys,DAY,'2026-12-20')
+        assert sum(e['amount'] for e in released_preview['entries'])==12
+        assert all(e['day']>=e['key'].split('|')[0] for e in released_preview['entries'])
+        assert not {'2026-12-14','2026-12-16','2026-12-17'}.intersection(e['day'] for e in released_preview['entries'])
+        assert released.evaluate('sourceDistributionPreview(Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key),today(),today()).error')
+        print('PASS: linked section/test pairs favor intensive days without splitting pairs, breaking order or scheduling before original dates; unused early capacity moves later and impossible ranges fail safely.')
 
         mixed_fixture=copy.deepcopy(fixture);mixed_fixture['weekPlans'][DAY][DAY]=['geo']
         mixed=context(browser,mixed_fixture)

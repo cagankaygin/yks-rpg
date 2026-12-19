@@ -243,7 +243,7 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
-## Bölüm / sayfa kurtarma merkezi (V3.92)
+## Bölüm / sayfa kurtarma merkezi (V3.93)
 
 Plan → **Bölüm ve sayfa planı** iki çalışma türünü destekler:
 
@@ -260,10 +260,25 @@ Plan → **Bölüm ve sayfa planı** iki çalışma türünü destekler:
 Günlük → **Kurtarma merkezi** bağlantılı konuları, bağımsız sayfaları,
 önceki aktarım/zincirleri ve hocaya bırakılanları ayrı gösterir. **Kalan yükü
 dağıt** ile tarih aralığını seç, gün gün yükü incele ve onayla. Varsayılan aralık
-önümüzdeki 6 gündür; en fazla 60 gün seçilebilir. 4 sayfa / 6 uygun gün,
-1+1+1+1+0+0 olarak dağıtılır. Bağlantılı konular bölüm/test sırasıyla, her
-bölüm ve testi aynı güne yerleşecek şekilde dağıtılır. Sığmazsa aralık uzatılır;
-biletli günler atlanır. Yeni miktar dağıtımı eski perşembe zincir sınırına bağlı değildir.
+önümüzdeki 6 gündür; en fazla 60 gün seçilebilir. Haftalık ritim:
+
+| Gün | Yük payı |
+| --- | --- |
+| Salı, Cuma, Cumartesi, Pazar | Yoğun · 3 |
+| Pazartesi | Orta · 2 |
+| Çarşamba, Perşembe | Hafif · 1 |
+
+Bu paylar çalışma miktarını dağıtır; XP çarpanı değildir. Bağımsız sayfalar
+orantılı tam adetlere ayrılır; az sayfada yoğun günler önceliklidir. Örneğin
+Salı–Pazar aralığında 4 sayfa **1+0+0+1+1+1** olur. Pazartesi–Pazar aralığında
+16 sayfa **2+3+1+1+3+3+3** olur. Eşit öncelikte erken tarih seçilir.
+Bağlantılı konularda bölüm/test çifti bölünmez; yoğun günlere daha fazla
+ardışık çift yerleşebilir. Bölüm sırası, asıl görev tarihi ve biletli günler
+korunur. Tam sayıya yuvarlama ve ön koşullar nedeniyle küçük yüklerde oran
+yaklaşık olur. Önizleme her günün yoğunluğunu, payını ve mevcut yükünü gösterir.
+Sığmazsa aralık uzatılır; biletli günler atlanır. Kayıtlı dağıtımlar ve geçmiş
+sonuçlar kendiliğinden değişmez; yeni ritim yalnızca onaylanan yeni/yeniden
+dağıtımda uygulanır. Yeni miktar dağıtımı eski perşembe zincir sınırına bağlı değildir.
 
 Günlükte **Bugüne dağıtılan çalışmalar** üzerinden yalnız o günün payı
 kaydedilir. Toplam kaynak hedefi, tamamlanan miktarlar, kitap rezervasyonu,

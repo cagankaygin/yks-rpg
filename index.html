@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.92</title>
+<title>YKS RPG V3.93</title>
 <style>
+.quantityDistribution>.actions{position:sticky;bottom:0;z-index:1;padding:10px 0;background:var(--surface)}
 .recoveryHub{border:1px solid #84cbb844;border-radius:16px;padding:16px;margin:16px 0;background:var(--surface-soft)}.recoveryItem,.distributionDay,.sectionBuilder{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.recoveryItem.complete{border-color:var(--accent)}.recoveryItem .sourcePlanControls{margin:8px 0 0}.recoveryHub .actions{flex-wrap:wrap}.distributionDialog{width:600px;max-height:88dvh;overflow-y:auto}.distributionDialog input,.distributionDialog select{min-width:0;width:100%;box-sizing:border-box}.distributionDialog .formGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.distributionPreview{max-height:40dvh;overflow:auto;margin:12px 0}.distributionDay small{display:block;color:var(--muted);margin-top:5px}.distributionDay p,.recoveryItem p{font-size:12px;margin:7px 0}.sectionBuilder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.sectionBuilder>strong{grid-column:1/-1}.sectionBuilder label{font-size:11px;color:var(--muted)}@media(max-width:480px){.distributionDialog .formGrid,.sectionBuilder{grid-template-columns:minmax(0,1fr)}.recoveryHub{padding:12px}.recoveryItem .actions{display:grid;grid-template-columns:minmax(0,1fr)}}
 
 :root{
@@ -124,7 +125,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.92</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.93</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -747,6 +748,27 @@ function createStudyRoadmap(config){
  }
  save();render();return true;
 }
+// Weekly recovery capacity: Mon medium; Tue/Fri/Sat/Sun intensive; Wed/Thu light.
+// These are workload shares, never XP multipliers. Saved schedules stay unchanged.
+const RECOVERY_DAY_LOAD=[2,3,1,1,3,3,3];
+function recoveryDayLoad(day){const weight=RECOVERY_DAY_LOAD[idx(day)];return {weight,label:weight===3?'Yoğun':weight===2?'Orta':'Hafif'}}
+function sourceWeightedShares(total,days){
+ const shares=days.map(()=>0);if(!days.length||!Number.isInteger(total)||total<1)return shares;
+ const weights=days.map(d=>recoveryDayLoad(d).weight);
+ // Allocate whole units to the highest remaining weighted share; earlier dates break ties.
+ for(let n=0;n<total;n++){let best=0;for(let i=1;i<days.length;i++)if(weights[i]*(shares[best]+1)>weights[best]*(shares[i]+1))best=i;shares[best]++}
+ return shares;
+}
+function sourceWeightedSections(items,available){
+ const groups=[];for(const item of items){let group=groups.at(-1);if(group?.section!==item.plan.study.section){group={section:item.plan.study.section,items:[],earliest:item.day};groups.push(group)}group.items.push(item);if(item.day>group.earliest)group.earliest=item.day}
+ const days=available.filter(d=>d>=groups[0].earliest),entries=[];let next=0,shares=sourceWeightedShares(groups.length,days);
+ for(let i=0;i<days.length&&next<groups.length;i++){
+  let used=0;while(used<shares[i]&&next<groups.length&&groups[next].earliest<=days[i]){for(const item of groups[next].items)entries.push({key:item.key,day:days[i],amount:item.plan.target-sourcePlanCount(item.plan)});next++;used++}
+  // A future original slot cannot be brought forward; redistribute its unused share later.
+  if(used<shares[i]&&next<groups.length){const remainingDays=days.slice(i+1).filter(d=>d>=groups[next].earliest),remainingShares=sourceWeightedShares(groups.length-next,remainingDays);for(let j=i+1;j<days.length;j++)shares[j]=remainingShares[remainingDays.indexOf(days[j])]||0}
+ }
+ return next===groups.length?{entries}:{error:'Kalan bölümler bu aralığa sığmıyor. Bitiş tarihini uzat.'};
+}
 function sourceDistributionPreview(keys,start,end){
  if(!Array.isArray(keys)||!keys.length||new Set(keys).size!==keys.length||!validDay(start)||!validDay(end)||start<today()||end<start||end>add(start,59))return {error:'Bugünden başlayan en fazla 60 günlük bir aralık seç.'};
  let items=keys.map(key=>{const r=recoveryRef(key);return r&&{key,...r,plan:sourcePlan(r.day,r.slot)}});
@@ -755,16 +777,13 @@ function sourceDistributionPreview(keys,start,end){
  const ids=new Set(items.map(x=>x.plan.study?.id||''));if(ids.size>1)return {error:'Her konu grubu veya bağımsız görev ayrı dağıtılmalı.'};
  const linked=!!items[0].plan.study;if(linked){const all=studyRoadmapItems(items[0].plan.study.id).filter(x=>!isDone(x.day,x.slot));if(all.some(x=>!keys.includes(x.key)))return {error:'Sırayı korumak için konunun kalan tüm adımlarını birlikte dağıt.'};items=all}
  const run=studyRunning();if(run&&items.some(x=>run.day===x.day||run.taskKey==='source:'+x.key||run.taskKey==='transfer:'+x.key))return {error:'Önce bu çalışmanın açık kronometresini durdur.'};
- const available=datesBetween(start,end).filter(d=>!isRest(d)),entries=[],snapshots={};let cursor=start,section=0;
+ const available=datesBetween(start,end).filter(d=>!isRest(d)),entries=[],snapshots={};
+ if(linked){const result=sourceWeightedSections(items,available);if(result.error)return result;entries.push(...result.entries)}
  for(const item of items){
   const remaining=item.plan.target-sourcePlanCount(item.plan);snapshots[item.key]=JSON.stringify({plan:item.plan,schedule:sourceSchedule(item.day,item.slot),xp:taskXP(item.day,item.slot)});
-  if(linked){
-   if(section&&section!==item.plan.study.section)cursor=add(cursor,1);section=item.plan.study.section;
-   if(cursor<item.day)cursor=item.day;while(cursor<=end&&isRest(cursor))cursor=add(cursor,1);
-   if(cursor>end)return {error:'Kalan bölümler bu aralığa sığmıyor. Bitiş tarihini uzat.'};entries.push({key:item.key,day:cursor,amount:remaining});
-  }else{
+  if(!linked){
    const days=available.filter(d=>d>=item.day);if(!days.length)return {error:'Kaynak gününden önce dağıtım yapılamaz veya uygun gün yok.'};
-   const q=Math.floor(remaining/days.length),r=remaining%days.length;days.forEach((day,i)=>{const amount=q+(i<r?1:0);if(amount)entries.push({key:item.key,day,amount})});
+   const shares=sourceWeightedShares(remaining,days);days.forEach((day,i)=>{if(shares[i])entries.push({key:item.key,day,amount:shares[i]})});
   }
  }
  const targets=new Map(items.map(x=>[x.key,entries.filter(e=>e.key===x.key).map(e=>e.day)]));
@@ -790,13 +809,14 @@ function scheduleSourceDistribution(preview){
 function openSourceDistribution(keys){
  if(COACH_MODE)return;const first=state.sourcePlans[keys[0]];
  if(first?.study)keys=studyRoadmapItems(first.study.id).filter(x=>!isDone(x.day,x.slot)).map(x=>x.key);
- const dialog=document.createElement('dialog');dialog.className='transferDialog distributionDialog';const h=document.createElement('h3');h.textContent='🧩 '+(first?.study?.title||sourcePlanName(first))+' · Kalan yükü dağıt';
+ const dialog=document.createElement('dialog');dialog.className='transferDialog distributionDialog quantityDistribution';const h=document.createElement('h3');h.textContent='🧩 '+(first?.study?.title||sourcePlanName(first))+' · Kalan yükü dağıt';
  const fields=document.createElement('div');fields.className='formGrid';const start=document.createElement('input'),end=document.createElement('input');start.type=end.type='date';start.value=add(today(),1);end.value=add(today(),6);start.min=end.min=today();
  const label=(name,input)=>{const l=document.createElement('label');l.textContent=name;l.append(input);fields.append(l)};label('Başlangıç',start);label('Bitiş (dahil)',end);
- const note=document.createElement('p');note.className='notice';note.textContent=first?.study?'Bölüm → test → sonraki bölüm sırası korunur. Her bölüm ve testi aynı güne yerleşir.':'Kalan sayfalar günlere dengeli paylaştırılır. Az sayfa varsa ilk günlere birer sayfa düşer. Biletli günler atlanır.';
+ const note=document.createElement('p');note.className='notice';note.textContent=first?.study?'Bölüm → test → sonraki bölüm sırası korunur. Her bölüm ve testi aynı güne yerleşir; yoğun günlere daha fazla çift düşebilir.':'Kalan sayfalar haftalık yoğunluğa göre tam adetlerle paylaştırılır. Az sayfa varsa yoğun günler önceliklidir.';
+ const rhythm=document.createElement('p');rhythm.className='notice';rhythm.textContent='Yük payı: Salı, Cuma, Cumartesi, Pazar 3 · Pazartesi 2 · Çarşamba, Perşembe 1. Biletli günler atlanır; tam adetler nedeniyle oran yuvarlanır.';
  const box=document.createElement('div');box.className='distributionPreview';const actions=document.createElement('div');actions.className='actions';const cancel=document.createElement('button'),ok=document.createElement('button');cancel.textContent='Vazgeç';ok.textContent='Dağılımı onayla';ok.className='primary';cancel.onclick=()=>dialog.close();
- let preview;const refresh=()=>{preview=sourceDistributionPreview(keys,start.value,end.value);box.replaceChildren();ok.disabled=!!preview.error;if(preview.error){box.textContent=preview.error;return}for(const day of datesBetween(start.value,end.value)){const row=document.createElement('div');row.className='distributionDay';const title=document.createElement('strong');title.textContent=DAY[idx(day)]+' · '+fmt(day);row.append(title);const load=document.createElement('small');load.textContent='Mevcut yük: '+plannedTasks(day).length+' ana görev · '+sourceIncomingAllocations(day).filter(x=>!x.historic).length+' dağıtılmış pay · '+formatStudyDuration(studyDaySeconds(day));row.append(load);const entries=preview.entries.filter(x=>x.day===day);if(!entries.length){const p=document.createElement('p');p.className='notice';p.textContent=isRest(day)?'🎟️ Biletli gün · dağıtım yok':'Yeni pay yok';row.append(p)}for(const e of entries){const p=document.createElement('p'),plan=state.sourcePlans[e.key];p.textContent=sourcePlanName(plan)+' → '+e.amount+' '+sourcePlanUnit(plan);row.append(p)}box.append(row)}};
- start.onchange=end.onchange=refresh;ok.onclick=()=>{if(scheduleSourceDistribution(preview))dialog.close()};actions.append(cancel,ok);dialog.append(h,note,fields,box,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});refresh();dialog.showModal();
+ let preview;const refresh=()=>{preview=sourceDistributionPreview(keys,start.value,end.value);box.replaceChildren();ok.disabled=!!preview.error;if(preview.error){box.textContent=preview.error;return}for(const day of datesBetween(start.value,end.value)){const row=document.createElement('div');row.className='distributionDay';const title=document.createElement('strong');title.textContent=DAY[idx(day)]+' · '+fmt(day);row.append(title);const capacity=document.createElement('small'),profile=recoveryDayLoad(day);capacity.textContent=profile.label+' gün · '+profile.weight+' yük payı';row.append(capacity);const load=document.createElement('small');load.textContent='Mevcut yük: '+plannedTasks(day).length+' ana görev · '+sourceIncomingAllocations(day).filter(x=>!x.historic).length+' dağıtılmış pay · '+formatStudyDuration(studyDaySeconds(day));row.append(load);const entries=preview.entries.filter(x=>x.day===day);if(!entries.length){const p=document.createElement('p');p.className='notice';p.textContent=isRest(day)?'🎟️ Biletli gün · dağıtım yok':'Yeni pay yok';row.append(p)}for(const e of entries){const p=document.createElement('p'),plan=state.sourcePlans[e.key];p.textContent=sourcePlanName(plan)+' → '+e.amount+' '+sourcePlanUnit(plan);row.append(p)}box.append(row)}};
+ start.onchange=end.onchange=refresh;ok.onclick=()=>{if(scheduleSourceDistribution(preview))dialog.close()};actions.append(cancel,ok);dialog.append(h,note,rhythm,fields,box,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});refresh();dialog.showModal();
 }
 function renderSourceAllocations(day,wrap){
  const items=sourceIncomingAllocations(day);if(!items.length)return;
