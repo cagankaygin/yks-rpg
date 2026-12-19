@@ -51,7 +51,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture);before=state(page);before_game=game(page)
-        expect(page).to_have_title('YKS RPG V3.95');row(page).get_by_role('button',name='📚 Kaynak / bölüm bağla',exact=True).click()
+        expect(page).to_have_title('YKS RPG V3.96');row(page).get_by_role('button',name='📚 Kaynak / bölüm bağla',exact=True).click()
         modal=page.locator('dialog[open]');expect(modal).to_contain_text('Göreve kaynak / bölüm bağla')
         assert modal.get_by_label('Kaynak',exact=True).locator('option[value="other"]').count()==0
         modal.get_by_label('Kaynak',exact=True).select_option('pages');expect(modal.get_by_label('Hedef sayfa',exact=True)).to_have_value('1')
@@ -108,8 +108,8 @@ try:
         modal.get_by_label('Bölüm sayısı',exact=True).fill('2');modal.get_by_role('button',name='Kaynağı göreve bağla',exact=True).click()
         assert creation.evaluate('sourcePlan(today(),"geo").bookId')==new_id
         source_form=creation.locator(f'.planCard[data-date="{NEXT}"] .sourcePlanAdd')
-        source_form.locator('select').select_option('lesson');expect(source_form.get_by_label('Bölüm sayısı',exact=True)).to_have_value('1')
-        source_form.get_by_label('Bölüm sayısı',exact=True).fill('2');source_form.get_by_role('button',name='Kaynak görevini ekle',exact=True).click()
+        source_form.get_by_label('Kaynak seç',exact=True).select_option('lesson');source_form.get_by_role('button',name='Sayfa / adet',exact=True).click();source_form.get_by_label('Hedef birimi',exact=True).select_option('section');expect(source_form.get_by_label('Hedef adet',exact=True)).to_have_value('1')
+        source_form.get_by_label('Hedef adet',exact=True).fill('2');source_form.get_by_role('button',name='Kaynak görevini ekle',exact=True).click()
         assert creation.evaluate('sourcePlan("2026-12-15","geo~2").unit')=='section'
         no_overflow(creation);creation.set_viewport_size({'width':1280,'height':900});no_overflow(creation)
         print('PASS: new-section-source shortcut preselects subject/unit and returns to binding; standalone source form exposes Bölüm sayısı; 360px and desktop fit.')

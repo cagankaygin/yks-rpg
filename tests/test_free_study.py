@@ -67,7 +67,7 @@ try:
         page=context(browser,fixture);before=state(page);before_game=game(page)
         row(page).get_by_role('button',name='🧩 Bölüm / test',exact=True).click();modal=page.locator('dialog[open]')
         expect(modal).to_contain_text('Kaynaksız bölüm → test');expect(modal.get_by_label('Ders',exact=True)).to_be_disabled()
-        expect(modal.get_by_label('İlk gün',exact=True)).to_be_disabled();expect(modal.get_by_label('Test birimi',exact=True)).to_have_value('test')
+        expect(modal.get_by_label('İlk gün',exact=True)).to_be_disabled();expect(modal.get_by_label('Çözüm birimi',exact=True)).to_have_value('page');modal.get_by_label('Çözüm birimi',exact=True).select_option('test')
         assert modal.get_by_label('Konu anlatımı kitabı',exact=True).count()==0
         modal.get_by_label('Konu adı',exact=True).fill('Fonksiyonlar');modal.get_by_label('Bölüm sayısı',exact=True).fill('2')
         modal.get_by_label('1. bölüm konu sayfaları',exact=True).fill('12–17');modal.get_by_label('1. bölüm test sayısı',exact=True).fill('0')
@@ -104,12 +104,12 @@ try:
 
         fresh_fixture=copy.deepcopy(fixture);fresh_fixture['weekPlans'][DAY][DAY]=[]
         fresh=context(browser,fresh_fixture);card=fresh.locator(f'.planCard[data-date="{DAY}"] .freePlanAdd')
-        card.locator('select').select_option('geo');card.locator('textarea').fill('Serbest plan notu')
-        card.get_by_role('button',name='🧩 Bölüm → test olarak ekle',exact=True).click();modal=fresh.locator('dialog[open]')
+        card.get_by_label(DAY+' eklenecek ders',exact=True).select_option('geo');card.locator('textarea').fill('Serbest plan notu')
+        card.get_by_role('button',name='Bölüm / test',exact=True).click();card.get_by_role('button',name='Bölüm planını aç',exact=True).click();modal=fresh.locator('dialog[open]');modal.get_by_label('Çözüm birimi',exact=True).select_option('test')
         modal.get_by_label('Konu adı',exact=True).fill('Üçgenler');modal.get_by_label('1. bölüm test sayısı',exact=True).fill('3')
-        modal.get_by_label('Test birimi',exact=True).select_option('page');expect(modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True)).to_have_value('3')
-        modal.get_by_label('Test birimi',exact=True).select_option('test');expect(modal.get_by_label('1. bölüm test sayısı',exact=True)).to_have_value('3')
-        modal.get_by_label('Test birimi',exact=True).select_option('page');modal.get_by_role('button',name='Planı oluştur',exact=True).click()
+        modal.get_by_label('Çözüm birimi',exact=True).select_option('page');expect(modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True)).to_have_value('3')
+        modal.get_by_label('Çözüm birimi',exact=True).select_option('test');expect(modal.get_by_label('1. bölüm test sayısı',exact=True)).to_have_value('3')
+        modal.get_by_label('Çözüm birimi',exact=True).select_option('page');modal.get_by_role('button',name='Planı oluştur',exact=True).click()
         assert fresh.evaluate('state.planNotes[today()].geo')=='Serbest plan notu'
         assert fresh.evaluate('sourcePlan(today(),"geo~2").unit')=='page'
         assert fresh.evaluate('state.questionVault.books.length')==0

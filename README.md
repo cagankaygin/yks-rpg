@@ -243,6 +243,35 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## İsteğe bağlı çalışma türleri (V3.96)
+
+Plan'da hem **Kaynak çalışması** hem **Serbest çalışma** üç bağımsız tür sunar:
+
+- **Normal:** tek tamamlanma işareti. Kaynaklı görev kitapla ilişkili kalır ancak
+  kitap adedi veya kaynak ödülleri değişmez.
+- **Sayfa / adet:** sayfa, test veya soru hedefi (kaynak bölüm biriminde ise
+  bağımsız bölüm adedi de seçilebilir). Kaynaksız hedeflerin kendi ilerlemesi
+  vardır; kaynaklı hedef, sadece kayıtlı takip birimi ile eşleştiğinde ve toplamı
+  tanımlandığında kitabın ilerlemesini artırır. Aksi halde yalnız görev ilerler.
+- **Bölüm / test:** isteğe bağlı zincir; her bölüm tamamlandıktan sonra çözüm
+  hedefi açılır. Sayfa tabanlı kaynak kullanılabilir, ikinci kitap zorunlu
+  değildir. Bölüm birimiyle tanımlanmış kaynaklarda bölüm, uygun birimle
+  tanımlanmış test kaynaklarında çözüm ilerlemesi kaydedilir. Diğer adımlar
+  kitabın geçmişine dokunmadan görev düzeyinde izlenir.
+
+Plan'daki bölüm başlıkları açılıp kapanır; oluşturma penceresi tek bir açıklayıcı
+satır içi hata gösterir. Başka görevlerin tamamlanması veya aktarılması yeni
+bölüm/adet görevlerinin eklenmesini engellemez. Aynı dersin XP payları işlem
+görmüşse eski paylar aynen saklanır; yeni adımlar 0 XP ile eklenmeden önce bu
+durum açıkça onaylanır. Bilet/koruyucu günleri ve var olan çalışılmış görevler
+korunur. Eski planlar, kitap kayıtları, JSON/Cloud Sync ve kronometre kayıtları
+otomatik dönüştürülmez. Takipsiz kaynak ilişkisi mevcut plan kaydında
+`untracked:true`, tek işaretli görev ise `unit:"task"` olarak kaydedilir.
+
+```sh
+python tests/test_flexible_study_modes.py --supabase-js /path/to/supabase-browser.js
+```
+
 ## Kaynaksız serbest bölüm / test planı (V3.95)
 
 Kitap kaydı oluşturmadan aynı bölüm/test akışı kullanılabilir:
