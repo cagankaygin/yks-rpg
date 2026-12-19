@@ -243,6 +243,37 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Mevcut göreve kaynak / bölüm bağlama (V3.94)
+
+Plan’da ders satırındaki **📚 Kaynak / bölüm bağla** düğmesiyle aynı dersten
+kaynağı seç ve bölüm/sayfa hedefini gir. `Bölüm` birimli kaynak seçildiğinde
+alan açıkça **Bölüm sayısı** olarak görünür. **＋ Bölüm kaynağı tanımla**
+kısayolu ders ve birimi hazır seçer; kaynak kaydedilince aynı bağlama ekranına
+geri döner. Mevcut kitapların birimi veya ilerlemesi otomatik değiştirilmez.
+Günün ayrı kaynak görevi ekleme alanında da hedef birimi açıkça gösterilir.
+
+Bağlama yeni plan satırı oluşturmaz; aynı `day|slot` kaydını kullanır. Hem bu
+görevin hem aynı dersin diğer görevlerinin mevcut XP payları sabitlenir.
+Plan notları, tamamlanmış çalışma, kaynak ilerlemesi, süreler ve ödüller
+korunur; işlemden önce haftalık yedek alınır. Başlanmamış bağımsız kaynak
+hedefi **Kaynağı ayır** ile görev silinmeden geri alınabilir. Başlanmış,
+tamamlanmış, swap/aktarım/dağıtım veya bölüm-test bağlantısı olan görevler
+korunur. Geçmişteki modern, tamamlanmamış görev de bağlanabilir; kalan hedef
+Kurtarma’dan günlere dağıtılır. 14 Ekim 2026 öncesi kayıtlar değiştirilmez.
+
+Bu tek göreve kaynak hedefi bağlar. Bağlantılı konu/test sırası oluşturmak
+istersen mevcut **Bölüm → test planı** akışını kullan. LocalStorage anahtarı,
+state şeması ve Supabase RPC'leri değişmez; mevcut JSON/state sync kullanılır.
+Koç bağlanan kaynak/hedefi görür, değiştiremez.
+
+```sh
+python tests/test_source_binding.py --supabase-js /path/to/supabase-browser.js
+```
+
+Testler sentetik verilerle gerçek bağlama/ayırma UI'sını, bölüm kaynağı
+oluşturma kısayolunu, karma XP paylarını, ilerleme ve geçmiş korumasını,
+JSON/reload, mocked cloud/koç modunu ve mobil/masaüstü görünümü doğrular.
+
 ## Bölüm / sayfa kurtarma merkezi (V3.93)
 
 Plan → **Bölüm ve sayfa planı** iki çalışma türünü destekler:
