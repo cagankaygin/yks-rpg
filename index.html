@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.91</title>
+<title>YKS RPG V3.92</title>
 <style>
+.recoveryHub{border:1px solid #84cbb844;border-radius:16px;padding:16px;margin:16px 0;background:var(--surface-soft)}.recoveryItem,.distributionDay,.sectionBuilder{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.recoveryItem.complete{border-color:var(--accent)}.recoveryItem .sourcePlanControls{margin:8px 0 0}.recoveryHub .actions{flex-wrap:wrap}.distributionDialog{width:600px;max-height:88dvh;overflow-y:auto}.distributionDialog input,.distributionDialog select{min-width:0;width:100%;box-sizing:border-box}.distributionDialog .formGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.distributionPreview{max-height:40dvh;overflow:auto;margin:12px 0}.distributionDay small{display:block;color:var(--muted);margin-top:5px}.distributionDay p,.recoveryItem p{font-size:12px;margin:7px 0}.sectionBuilder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.sectionBuilder>strong{grid-column:1/-1}.sectionBuilder label{font-size:11px;color:var(--muted)}@media(max-width:480px){.distributionDialog .formGrid,.sectionBuilder{grid-template-columns:minmax(0,1fr)}.recoveryHub{padding:12px}.recoveryItem .actions{display:grid;grid-template-columns:minmax(0,1fr)}}
+
 :root{
  color-scheme:dark;--bg:#0c1019;--surface:#141b28;--surface-raised:#1b2535;--surface-soft:#101722;--border:#2a3547;--text:#edf2fa;--muted:#98a7bc;--accent:#84cbb8;--success:#84cbb8;--warning:#e9be76;--danger:#ef9c9d;--gold:#e9be76;--violet:#b5a1e5;
  --panel:var(--surface);--panel2:var(--surface-soft);--line:var(--border);--green:var(--success);--blue:#91b5e2;--red:var(--danger);--radius:20px;--shadow:0 12px 32px #00000018;
@@ -122,7 +124,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.91</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.92</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -188,7 +190,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 <section class="panel" hidden style="display:none"><h2>🧩 Günün periyotları</h2><p class="notice">Önce periyot ekle, sonra planındaki dersleri istediğin sayıda ve sırada gruplara ata. Ders tamamlanmaları Günlük ekranından takip edilir. Periyot oluşturmak planı veya XP'yi değiştirmez.</p><div class="actions"><button id="addLockPeriod">➕ Periyot ekle</button><button id="lockDailyLink" class="viewControl">Günlük görevleri aç</button></div><div class="formGrid" id="lockPeriodAssignments"></div><label>Yemek molası<select id="lockMealAfter"></select></label><div class="actions"><button id="lockTimerLink" class="viewControl">⏱️ Kronometreyi aç</button><button id="lockBreakEnd">▶ Molayı bitir / Devam et</button></div><p class="notice" id="lockBreakStatus" aria-live="off"></p><div id="lockPeriods"></div><p class="notice">Molaları buradan veya Kronometre'den başlatabilirsin. Periyot tamamlanması, içindeki bütün plan görevlerinin işaretlenmesine bağlıdır.</p></section>
 <section class="panel"><h2>XP işlem geçmişi · Seçili gün</h2><div id="lockInHistory"></div></section></div>
 <div id="planTab" class="tab" role="tabpanel" aria-labelledby="nav-planTab"><div class="sectionIntro"><span class="overline">HAFTANA YÖN VER</span><h2>🗓️ Haftalık plan</h2><p>Günlük ekranın tamamen bu plana bağlı. Kaynak hedeflerini veya serbest çalışmalarını ekle. Kaynak bazlı görevlerde aynı dersten birden fazla kaynak kullanabilirsin.</p></div>
-<section class="panel"><div class="top"><h2>🗓️ Haftalık plan</h2><label>Hafta <input id="planWeek" class="viewControl" type="date"></label></div><div class="actions"><button id="planPrev" class="viewControl">← Önceki hafta</button><button id="planCurrent" class="viewControl">Bu hafta</button><button id="planNext" class="viewControl">Sonraki hafta →</button><button id="resetPlanWeek">Haftanın planını temizle</button></div><p class="notice">5 Kasım 2026'dan itibaren otomatik/standart ders yoktur. Türkçe, TYT Matematik, Geometri, Fizik, Kimya, Biyoloji, Paragraf, Problem, deneme ve diğer tüm çalışmalar yalnızca Plan’a eklendiğinde Günlükte görünür ve Rank ağırlığı kazanır. Geçmiş günlerin planını da düzenleyebilirsin. Tamamlanan dersleri kaldırmak XP, Rank ve streak hesaplarını günceller; kayıtlı süreler ve alınmış sandık/ödüller korunur. Bugün ve gelecekte çalışma / swap / bilet / koruyucu kaydı olan planlar kilitlidir. İkinci oturum için Ek Çalışma veya günlük Swap kullan. TYT ve AYT dersleri gruplandırılmıştır; ders bazlı soru analizi yerine tek “Analiz” seçeneği bulunur, deneme analizi ayrıdır.</p><div class="vaultGoalCard" id="manualPlanPanel"><strong>🔐 Güvenli kayıt</strong><div class="manualPlanStatus"><span>Yerel kayıt <b id="manualPlanLocal">—</b></span><span>Bulut kaydı <b id="manualPlanCloud">—</b></span><span>Son yedek <b id="manualPlanLast">—</b></span></div><div class="actions"><button type="button" class="primary" id="manualPlanSave">💾 Programı güvenli kaydet</button><button type="button" id="manualPlanImport">Plan JSON yükle</button><input type="file" id="manualPlanImportFile" accept=".json,application/json" hidden></div><details><summary>Son 10 manuel program yedeği</summary><div id="manualPlanBackupList"></div></details><p class="notice">Manuel kayıt seçili haftanın programını, notlarını ve kaynak hedeflerini yedekler. Geçmiş ve çalışılmış günler geri yüklemede korunur.</p></div><div class="stats" id="planSummary"></div><div class="plannerGrid" id="planDays"></div></section>
+<section class="panel"><div class="top"><h2>🗓️ Haftalık plan</h2><label>Hafta <input id="planWeek" class="viewControl" type="date"></label></div><div class="actions"><button id="planPrev" class="viewControl">← Önceki hafta</button><button id="planCurrent" class="viewControl">Bu hafta</button><button id="planNext" class="viewControl">Sonraki hafta →</button><button id="resetPlanWeek">Haftanın planını temizle</button></div><p class="notice">5 Kasım 2026'dan itibaren otomatik/standart ders yoktur. Türkçe, TYT Matematik, Geometri, Fizik, Kimya, Biyoloji, Paragraf, Problem, deneme ve diğer tüm çalışmalar yalnızca Plan’a eklendiğinde Günlükte görünür ve Rank ağırlığı kazanır. Geçmiş günlerin planını da düzenleyebilirsin. Başlanmamış dersleri kaldırmak plan uyumunu günceller; kazanılmış XP korunur; kayıtlı süreler ve alınmış sandık/ödüller korunur. Bugün ve gelecekte çalışma / swap / bilet / koruyucu kaydı olan planlar kilitlidir. İkinci oturum için Ek Çalışma veya günlük Swap kullan. TYT ve AYT dersleri gruplandırılmıştır; ders bazlı soru analizi yerine tek “Analiz” seçeneği bulunur, deneme analizi ayrıdır.</p><div class="vaultGoalCard" id="manualPlanPanel"><strong>🔐 Güvenli kayıt</strong><div class="manualPlanStatus"><span>Yerel kayıt <b id="manualPlanLocal">—</b></span><span>Bulut kaydı <b id="manualPlanCloud">—</b></span><span>Son yedek <b id="manualPlanLast">—</b></span></div><div class="actions"><button type="button" class="primary" id="manualPlanSave">💾 Programı güvenli kaydet</button><button type="button" id="manualPlanImport">Plan JSON yükle</button><input type="file" id="manualPlanImportFile" accept=".json,application/json" hidden></div><details><summary>Son 10 manuel program yedeği</summary><div id="manualPlanBackupList"></div></details><p class="notice">Manuel kayıt seçili haftanın programını, notlarını ve kaynak hedeflerini yedekler. Geçmiş ve çalışılmış günler geri yüklemede korunur.</p></div><div id="studyRoadmapPanel"></div><div class="stats" id="planSummary"></div><div class="plannerGrid" id="planDays"></div></section>
 </div>
 
 <div id="vaultTab" class="tab" role="tabpanel" aria-labelledby="nav-vaultTab">
@@ -258,7 +260,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
       <div class="formGrid">
         <label>Ders<select id="vaultBookSubject" required></select></label>
         <label>Kitap / soru bankası adı<input id="vaultBookName" maxlength="160" placeholder="Örn. 345 TYT Geometri" required></label>
-        <label>Takip birimi<select id="vaultBookProgressUnit"><option value="test">Test</option><option value="page">Sayfa</option><option value="question">Soru</option></select></label>
+        <label>Takip birimi<select id="vaultBookProgressUnit"><option value="test">Test</option><option value="page">Sayfa</option><option value="question">Soru</option><option value="section">Bölüm</option></select></label>
         <label>Toplam adet<input id="vaultBookTotal" type="number" min="1" max="10000" step="1" placeholder="İsteğe bağlı"></label>
       </div>
       <div class="actions"><button type="submit">Kitabı ekle</button></div>
@@ -572,7 +574,7 @@ function taskDisplayName(day,slot){const occ=planSlotOccurrence(day,slot),name=t
 // Keep the historical plan and task IDs intact; the new plan applies only from FLOW_START.
 const STUDY_PLAN=PLAN.map(keys=>keys.filter(k=>k!=='tyt'&&k!=='r1'&&k!=='r2'&&!ANALYSIS_KEYS.includes(k)));
 const SKILLS={geo:{name:'📐 Geometri',sources:{geo:120,anGeo:60,aytGeo:125}},physics:{name:'⚛️ Fizik',sources:{physics:110,anPhysics:60,aytPhysics:115}},chem:{name:'🧪 Kimya',sources:{chem:100,anChem:60,aytChem:100}},bio:{name:'🧬 Biyoloji',sources:{bio:90,anBio:60,aytBio:90}},problem:{name:'🧩 Problem',sources:{r1:60,r2:60,anProblem:60,problem:60}},paragraph:{name:'📖 Paragraf',sources:{paragraph:40}},mat:{name:'🔢 Matematik',sources:{mat:120,anMath:90,mathStudy:100,aytMath:120}},tr:{name:'📝 Türkçe',sources:{tr:80,turkishStudy:85}},grammar:{name:'✍️ Dil Bilgisi',sources:{grammar:90,anGrammar:40}},geoTYT:{name:'🌍 TYT Coğrafya',sources:{geoTYT:80,anGeoTYT:40}},hist:{name:'📜 TYT Tarih',sources:{hist:80,anHist:40}}};
-function emptyState(){return {manualPlanBackups:[],sourcePlans:{},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
+function emptyState(){return {manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
 let state=emptyState();
 let selected=START,week=START,checkinLoad=0,checkinSat=0,modalLoad=0,modalSat=0;
 const $=id=>document.getElementById(id);
@@ -609,6 +611,7 @@ function normalizeSourcePlans(raw){
  const out={};for(const [key,v] of Object.entries(raw||{})){const ref=recoveryRef(key);if(!ref||!v||typeof v.bookId!=='string'||!v.bookId||!Number.isInteger(v.target)||v.target<1||v.target>10000)continue;
  const days={};let n=0;for(const [d,x] of Object.entries(v.days||{}).sort((a,b)=>a[0].localeCompare(b[0])))if(validDay(d)&&d>=ref.day&&d<=today()&&Number.isInteger(x)&&x>0&&n+x<=v.target){days[d]=x;n+=x}
  out[key]={bookId:v.bookId,bookName:String(v.bookName||'Kaynak').slice(0,160),unit:sourceNormalizeUnit(v.unit),target:v.target,days};
+ const m=v.study;if(m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&Number.isInteger(m.section)&&m.section>0&&m.section<=100&&Number.isInteger(m.sections)&&m.sections>=m.section&&m.sections<=100&&['lesson','test'].includes(m.role))out[key].study={id:m.id.slice(0,100),title:m.title.slice(0,120),section:m.section,sections:m.sections,role:m.role,pages:String(m.pages||'').slice(0,100),prerequisite:recoveryRef(m.prerequisite)?m.prerequisite:''};
  }return out
 }
 function normalizeSourceXPBudgets(raw){
@@ -617,12 +620,12 @@ function normalizeSourceXPBudgets(raw){
 function sourcePlan(day,slot){return state.sourcePlans?.[recoveryKey(day,slot)]||null}
 function sourcePlanCount(p){return p?Object.values(p.days||{}).reduce((a,b)=>a+b,0):0}
 function sourcePlanUnit(p){return sourceUnitLabel({progressUnit:p.unit})}
-function sourcePlanName(p){return (vaultBook(p.bookId)?.name||p.bookName)+' · '+p.target+' '+sourcePlanUnit(p)}
+function sourcePlanName(p){const book=vaultBook(p.bookId)?.name||p.bookName;return p.study?p.study.title+' · '+p.study.section+'. bölüm · '+(p.study.role==='lesson'?'Konu anlatımı'+(p.study.pages?' · s. '+p.study.pages:''):'Çözüm testi · '+p.target+' sayfa')+' · '+book:book+' · '+p.target+' '+sourcePlanUnit(p)}
 function sourcePlanLinked(bookId){return Object.entries(state.sourcePlans||{}).some(([key,p])=>p.bookId===bookId&&(()=>{const r=recoveryRef(key);return r&&plannedTasks(r.day).includes(r.slot)})())}
 function sourcePlanLogged(bookId){return Object.values(state.sourcePlans||{}).filter(p=>p.bookId===bookId).reduce((n,p)=>n+sourcePlanCount(p),0)}
 function sourcePlanReserved(bookId){return Object.entries(state.sourcePlans||{}).reduce((n,[key,p])=>{const r=recoveryRef(key);return n+(p.bookId===bookId&&r&&plannedTasks(r.day).includes(r.slot)&&!isRest(r.day)?p.target-sourcePlanCount(p):0)},0)}
 function sourcePlanGroup(day,base,keys=plannedTasks(day)){return keys.filter(k=>planSlotBase(k)===base)}
-function sourcePlanGroupStarted(day,base){return sourcePlanGroup(day,base).some(k=>isDone(day,k)||sourcePlanCount(sourcePlan(day,k))>0||outgoingTransfer(day,k))}
+function sourcePlanGroupStarted(day,base){return sourcePlanGroup(day,base).some(k=>isDone(day,k)||sourcePlanCount(sourcePlan(day,k))>0||outgoingTransfer(day,k)||sourceSchedule(day,k))}
 function sourcePlanBudget(day,slot){
  const fixed=state.sourceXPBudgets?.[recoveryKey(day,slot)];if(Number.isInteger(fixed)&&fixed>=0)return fixed;
  const base=planSlotBase(slot),group=sourcePlanGroup(day,base);
@@ -637,18 +640,18 @@ function sourcePlanBudget(day,slot){
 function taskEarnedXP(day,slot){const p=sourcePlan(day,slot);return p?Math.floor(taskXP(day,slot)*sourcePlanCount(p)/p.target):isDone(day,slot)?taskXP(day,slot):0}
 function taskCompletionFraction(day,slot){const p=sourcePlan(day,slot);return p?sourcePlanCount(p)/p.target:isDone(day,slot)?1:0}
 function sourcePlanChange(day,slot,delta,workDay=selected){
- const p=sourcePlan(day,slot),tr=outgoingTransfer(day,slot),target=tr?.to||day;
- if(COACH_MODE||!p||!plannedTasks(day).includes(slot)||workDay!==target||workDay>today()||isRest(workDay)||isRest(day)||!Number.isInteger(delta)||!delta)return false;
+ const p=sourcePlan(day,slot),tr=outgoingTransfer(day,slot),target=tr?.to||day,sc=sourceSchedule(day,slot),allocation=sourceAllocation(day,slot,workDay);
+ if(COACH_MODE||!p||!plannedTasks(day).includes(slot)||(sc?!allocation:workDay!==target)||workDay>today()||isRest(workDay)||isRest(day)||!Number.isInteger(delta)||!delta)return false;
  const count=sourcePlanCount(p),next=count+delta,book=vaultBook(p.bookId);
- if(next<0||next>p.target||!book||book.progressUnit!==p.unit||!book.totalUnits)return false;
- if(delta>0&&!recoveryCompletionAllowed(day,slot,true))return false;
- if(delta<0&&!recoveryCompletionAllowed(day,slot,false))return false;
+ if(next<0||next>p.target||!book||book.progressUnit!==p.unit||!book.totalUnits||allocation&&(allocation.done+delta<0||allocation.done+delta>allocation.target))return false;
+ if(delta>0&&!recoveryCompletionAllowed(day,slot,true,workDay))return false;
+ if(delta<0&&!recoveryCompletionAllowed(day,slot,false,workDay))return false;
  const changes={...p.days},snapshot={completedUnits:book.completedUnits,sourceTrack:JSON.parse(JSON.stringify(sourceTrack(book))),progressUpdatedAt:book.progressUpdatedAt};
  const ops=[];
- if(delta>0)ops.push([workDay,delta]);
+ if(delta>0||sc)ops.push([workDay,delta]);
  else{let left=-delta;for(const [d,n] of Object.entries(changes).sort((a,b)=>b[0].localeCompare(a[0]))){const take=Math.min(left,n);if(take)ops.push([d,-take]);left-=take;if(!left)break}}
  for(const [d,n] of ops){if(!sourceDelta(book,d,n)){Object.assign(book,snapshot);return false}changes[d]=(changes[d]||0)+n;if(!changes[d])delete changes[d]}
- if(delta>0&&next===p.target&&!confirmStopStudyTimerForTask(workDay,taskDisplayName(day,slot),tr?'transfer:'+day+'|'+slot:slot)){Object.assign(book,snapshot);return false}
+ if(delta>0&&(next===p.target||allocation&&allocation.done+delta===allocation.target)&&!confirmStopStudyTimerForTask(workDay,taskDisplayName(day,slot),sc?'source:'+day+'|'+slot:tr?'transfer:'+day+'|'+slot:slot)){Object.assign(book,snapshot);return false}
  p.days=changes;if(next===p.target)state.checks[checkKey(day,slot)]=true;else delete state.checks[checkKey(day,slot)];
  save();render();return true
 }
@@ -656,8 +659,10 @@ function sourcePlanControls(day,slot,workDay){
  const p=sourcePlan(day,slot),count=sourcePlanCount(p),box=document.createElement('div');box.className='sourcePlanControls';
  const label=document.createElement('strong');label.textContent=count+'/'+p.target+' '+sourcePlanUnit(p)+' · '+taskEarnedXP(day,slot)+'/'+taskXP(day,slot)+' XP';
  const bar=document.createElement('div'),fill=document.createElement('span');bar.className='sourceProgressBar';fill.style.width=(100*count/p.target)+'%';bar.append(fill);box.append(label,bar);
- const tr=outgoingTransfer(day,slot),editable=!COACH_MODE&&workDay===(tr?.to||day)&&workDay<=today()&&!isRest(workDay)&&!isRest(day);
- if(editable){const actions=document.createElement('div');actions.className='actions';for(const [txt,n] of [['−1',-1],['+1',1],['+3',3],['Bitir',p.target-count]]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.disabled=!n||count+n<0||count+n>p.target;b.onclick=e=>{e.preventDefault();e.stopPropagation();sourcePlanChange(day,slot,n,workDay)};actions.append(b)}box.append(actions)}
+ const tr=outgoingTransfer(day,slot),sc=sourceSchedule(day,slot),allocation=sourceAllocation(day,slot,workDay),editable=!COACH_MODE&&(sc?!!allocation:workDay===(tr?.to||day))&&workDay<=today()&&!isRest(workDay)&&!isRest(day);
+ if(sc){const note=document.createElement('p');note.className='notice';note.textContent=sc.history?.[workDay]?'Bu günün dağıtımı geçmiş kaydı olarak korundu. Kalan ilerlemeyi yeni hedef gününden kaydet.':allocation?'Bugünün payı: '+allocation.done+'/'+allocation.target+' '+sourcePlanUnit(p):'Kalan yük günlere dağıtıldı. İlerlemeyi hedef günün kartından kaydet.';box.append(note)}
+ if(p.study?.prerequisite){const r=recoveryRef(p.study.prerequisite),note=document.createElement('p');note.className='notice';note.textContent=r&&isDone(r.day,r.slot)?'🔓 Önceki adım tamamlandı':'🔒 Önce '+(r?taskDisplayName(r.day,r.slot):'bağlı bölüm')+' tamamlanmalı';box.append(note)}
+ if(editable){const actions=document.createElement('div');actions.className='actions';for(const [txt,n] of [['−1',-1],['+1',1],['+3',3],['Bitir',allocation?allocation.target-allocation.done:p.target-count]]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.disabled=!n||count+n<0||count+n>p.target||!!allocation&&(allocation.done+n<0||allocation.done+n>allocation.target);b.onclick=e=>{e.preventDefault();e.stopPropagation();sourcePlanChange(day,slot,n,workDay)};actions.append(b)}box.append(actions)}
  if(tr&&workDay!==tr.to){const t=document.createElement('small');t.textContent='Kalan '+(p.target-count)+' '+sourcePlanUnit(p)+' → '+fmt(tr.to);box.append(t)}
  return box
 }
@@ -687,11 +692,130 @@ function renderSourcePlanAdd(day,editable){
 function openPlanSourceCreate(){
  if(COACH_MODE)return;const dialog=document.createElement('dialog');dialog.className='transferDialog';const h=document.createElement('h3');h.textContent='Yeni kaynak';
  const subject=document.createElement('select');for(const k of PLAN_KEYS.filter(k=>Object.hasOwn(VAULT_SUBJECTS,k)||k==='paragraph'))subject.add(new Option(EXTRA_NAMES[k]||VAULT_SUBJECTS[k],k));
- const name=document.createElement('input');name.placeholder='Kaynak adı';const unit=document.createElement('select');for(const [k,v] of [['test','Test'],['page','Sayfa'],['question','Soru']])unit.add(new Option(v,k));const total=document.createElement('input');total.type='number';total.min='1';total.placeholder='Toplam adet';const done=document.createElement('input');done.type='number';done.min='0';done.value='0';done.placeholder='Tamamlanan adet';
+ const name=document.createElement('input');name.placeholder='Kaynak adı';const unit=document.createElement('select');for(const [k,v] of [['test','Test'],['page','Sayfa'],['question','Soru'],['section','Bölüm']])unit.add(new Option(v,k));const total=document.createElement('input');total.type='number';total.min='1';total.placeholder='Toplam adet';const done=document.createElement('input');done.type='number';done.min='0';done.value='0';done.placeholder='Tamamlanan adet';
  const label=(txt,el)=>{const l=document.createElement('label');l.textContent=txt;l.append(el);return l};
  const ok=document.createElement('button');ok.type='button';ok.textContent='Kaynağı kaydet';ok.onclick=()=>{const n=Number(total.value),c=Number(done.value),title=cleanVaultBookName(name.value),sub=subject.value;if(!title||title.length>160||vaultBookNameExists(title)||!Number.isInteger(n)||n<1||n>10000||!Number.isInteger(c)||c<0||c>n){alert('Kaynak adı, toplam ve tamamlanan adedi kontrol et.');return}
  state.questionVault.books.push({id:vaultId('book'),name:title,subject:sub,planOnly:!vaultAllowedSubject(sub),createdAt:today(),progressUnit:unit.value,totalUnits:n,completedUnits:c,progressUpdatedAt:today(),sourceTrack:normalizeSourceTrack(null,c,n)});dialog.close();save();render()};
  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Vazgeç';cancel.onclick=()=>dialog.close();dialog.append(h,label('Ders',subject),label('Kaynak adı',name),label('Birim',unit),label('Toplam',total),label('Önceden tamamlanan',done),ok,cancel);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal()
+}
+
+// Quantity recovery keeps the original plan slot, source reservation and XP owner.
+function normalizeSourceSchedules(raw,plans){
+ const out={};for(const [key,v] of Object.entries(raw&&typeof raw==='object'?raw:{})){
+  const ref=recoveryRef(key),p=plans[key];if(!ref||!p||!v||typeof v!=='object')continue;
+  const baseDays={},days={},history={};let base=0,total=0;
+  for(const [d,n] of Object.entries(v.baseDays||{}))if(validDay(d)&&d>=ref.day&&d<=today()&&Number.isInteger(n)&&n>0&&n<=(p.days[d]||0)){baseDays[d]=n;base+=n}
+  for(const [d,n] of Object.entries(v.days||{}).sort(([a],[b])=>a.localeCompare(b)))if(validDay(d)&&d>=ref.day&&Number.isInteger(n)&&n>0&&n<=p.target){days[d]=n;total+=n}
+  for(const [d,h] of Object.entries(v.history||{}))if(validDay(d)&&d>=ref.day&&d<=today()&&h&&Number.isInteger(h.target)&&h.target>0&&h.target<=p.target&&Number.isInteger(h.done)&&h.done>=0&&h.done<=h.target&&h.done<=(p.days[d]||0)&&Number.isInteger(h.weight)&&h.weight>=0&&h.weight<=10000&&Number.isInteger(h.earned)&&h.earned>=0&&h.earned<=h.weight)history[d]={target:h.target,done:h.done,weight:h.weight,earned:h.earned};
+  if(total&&base+total===p.target&&Object.entries(p.days).every(([d,n])=>n<=(baseDays[d]||0)+(days[d]||0)))out[key]={baseDays,days,history};
+ }return out;
+}
+function sourceSchedule(day,slot){return state.sourceSchedules?.[recoveryKey(day,slot)]||null}
+function sourceAllocation(day,slot,workDay){
+ const sc=sourceSchedule(day,slot),p=sourcePlan(day,slot);return sc&&sc.days[workDay]?{target:sc.days[workDay],done:Math.max(0,(p?.days[workDay]||0)-(sc.baseDays[workDay]||0))}:null;
+}
+function sourceIncomingAllocations(day){return Object.entries(state.sourceSchedules||{}).flatMap(([key,sc])=>{
+ const ref=recoveryRef(key),plan=ref&&sourcePlan(ref.day,ref.slot);if(!plan||!plannedTasks(ref.day).includes(ref.slot))return [];
+ if(sc.days[day])return [{key,...ref,plan,allocation:sourceAllocation(ref.day,ref.slot,day)}];
+ return sc.history?.[day]?[{key,...ref,plan,allocation:sc.history[day],historic:true}]:[];
+})}
+function sourceAllocationWeight(item,done=false){
+ if(item.historic)return done?item.allocation.earned:item.allocation.weight;
+ const sc=sourceSchedule(item.day,item.slot),xp=taskXP(item.day,item.slot),p=item.plan;
+ const day=item.workDay,base=Object.values(sc.baseDays).reduce((a,b)=>a+b,0)+Object.entries(sc.days).filter(([d])=>d<day).reduce((a,[,n])=>a+n,0),n=done?item.allocation.done:item.allocation.target;
+ return Math.floor(xp*(base+n)/p.target)-Math.floor(xp*base/p.target);
+}
+function studyRemovalBlocked(day,slots){if(slots.some(k=>sourcePlan(day,k)?.study))return true;const removed=new Set(slots.map(k=>recoveryKey(day,k)));return Object.entries(state.sourcePlans||{}).some(([key,p])=>!removed.has(key)&&removed.has(p.study?.prerequisite))}
+function studyRoadmapItems(id){return Object.entries(state.sourcePlans||{}).filter(([,p])=>p.study?.id===id).map(([key,plan])=>({key,...recoveryRef(key),plan})).filter(x=>plannedTasks(x.day).includes(x.slot)).sort((a,b)=>a.plan.study.section-b.plan.study.section||(a.plan.study.role==='lesson'?-1:1))}
+function createStudyRoadmap(config){
+ if(COACH_MODE)return false;
+ const {title,lessonBookId,testBookId,start,sections}=config||{},lesson=vaultBook(lessonBookId),test=vaultBook(testBookId);
+ if(typeof title!=='string'||!title.trim()||title.trim().length>120||!validDay(start)||start<today()||!Array.isArray(sections)||!sections.length||sections.length>30||!lesson||!test||lesson.id===test.id||lesson.subject!==test.subject||!PLAN_KEYS.includes(lesson.subject)||lesson.progressUnit!=='section'||test.progressUnit!=='page'||sections.some(x=>!Number.isInteger(x.tests)||x.tests<1||x.tests>10000||String(x.pages||'').length>100))return false;
+ const pageCount=sections.reduce((n,x)=>n+x.tests,0);
+ if(lesson.totalUnits-lesson.completedUnits-sourcePlanReserved(lesson.id)<sections.length||test.totalUnits-test.completedUnits-sourcePlanReserved(test.id)<pageCount){alert('Kaynakların boş kapasitesi yetersiz. Bölüm / sayfa toplamlarını Kaynaklar’dan kontrol et.');return false}
+ const dates=[];let cursor=start;for(let i=0;i<sections.length;i++){while(isRest(cursor))cursor=add(cursor,1);if(!canEditPlan(cursor)||currentSwap(cursor)||dayHasTransfer(cursor)||sourcePlanGroupStarted(cursor,lesson.subject)){alert('Hedef gün çalışılmış veya kilitli: '+fmt(cursor)+'. Başka bir başlangıç seç.');return false}dates.push(cursor);cursor=add(cursor,1)}
+ if(!confirm(title.trim()+' · '+sections.length+' bölüm + '+pageCount+' sayfa test eklensin mi?\nHer bölümün testi konu tamamlanınca açılır. Bölümler sırayla ilerler; günde bir bölüm ve testi planlanır. Mevcut dersler silinmez, XP dersin mevcut payından dağıtılır.'))return false;
+ for(const w of new Set(dates.map(monday)))state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(w)],state.manualPlanBackups);
+ const id=vaultId('study'),base=lesson.subject;let prerequisite='';
+ for(let i=0;i<sections.length;i++){
+  const day=dates[i],keys=[...plannedTasks(day)];
+  for(const [role,book,target] of [['lesson',lesson,1],['test',test,sections[i].tests]]){
+   const slot=nextPlanSlot(base,keys),key=recoveryKey(day,slot);keys.push(slot);
+   state.sourcePlans[key]={bookId:book.id,bookName:book.name,unit:book.progressUnit,target,days:{},study:{id,title:title.trim(),section:i+1,sections:sections.length,role,pages:String(sections[i].pages||'').trim(),prerequisite}};prerequisite=key;
+  }
+  state.weekPlans[monday(day)]??={};state.weekPlans[monday(day)][day]=keys;
+ }
+ save();render();return true;
+}
+function sourceDistributionPreview(keys,start,end){
+ if(!Array.isArray(keys)||!keys.length||new Set(keys).size!==keys.length||!validDay(start)||!validDay(end)||start<today()||end<start||end>add(start,59))return {error:'Bugünden başlayan en fazla 60 günlük bir aralık seç.'};
+ let items=keys.map(key=>{const r=recoveryRef(key);return r&&{key,...r,plan:sourcePlan(r.day,r.slot)}});
+ if(items.some(x=>!x?.plan||!recoveryPending(x.key)))return {error:'Görev değişti veya tamamlandı. Paneli yeniden aç.'};
+ if(items.some(x=>outgoingTransfer(x.day,x.slot)))return {error:'Bu görevde eski aktarım kaydı var. Eski aktarım/zincir akışını kullan; kayıtlar korunuyor.'};
+ const ids=new Set(items.map(x=>x.plan.study?.id||''));if(ids.size>1)return {error:'Her konu grubu veya bağımsız görev ayrı dağıtılmalı.'};
+ const linked=!!items[0].plan.study;if(linked){const all=studyRoadmapItems(items[0].plan.study.id).filter(x=>!isDone(x.day,x.slot));if(all.some(x=>!keys.includes(x.key)))return {error:'Sırayı korumak için konunun kalan tüm adımlarını birlikte dağıt.'};items=all}
+ const run=studyRunning();if(run&&items.some(x=>run.day===x.day||run.taskKey==='source:'+x.key||run.taskKey==='transfer:'+x.key))return {error:'Önce bu çalışmanın açık kronometresini durdur.'};
+ const available=datesBetween(start,end).filter(d=>!isRest(d)),entries=[],snapshots={};let cursor=start,section=0;
+ for(const item of items){
+  const remaining=item.plan.target-sourcePlanCount(item.plan);snapshots[item.key]=JSON.stringify({plan:item.plan,schedule:sourceSchedule(item.day,item.slot),xp:taskXP(item.day,item.slot)});
+  if(linked){
+   if(section&&section!==item.plan.study.section)cursor=add(cursor,1);section=item.plan.study.section;
+   if(cursor<item.day)cursor=item.day;while(cursor<=end&&isRest(cursor))cursor=add(cursor,1);
+   if(cursor>end)return {error:'Kalan bölümler bu aralığa sığmıyor. Bitiş tarihini uzat.'};entries.push({key:item.key,day:cursor,amount:remaining});
+  }else{
+   const days=available.filter(d=>d>=item.day);if(!days.length)return {error:'Kaynak gününden önce dağıtım yapılamaz veya uygun gün yok.'};
+   const q=Math.floor(remaining/days.length),r=remaining%days.length;days.forEach((day,i)=>{const amount=q+(i<r?1:0);if(amount)entries.push({key:item.key,day,amount})});
+  }
+ }
+ const targets=new Map(items.map(x=>[x.key,entries.filter(e=>e.key===x.key).map(e=>e.day)]));
+ for(const item of items){const previous=recoveryPredecessors(item.key);for(const key of previous){const ref=recoveryRef(key);if(!ref||!plannedTasks(ref.day).includes(ref.slot))return {error:'Bağlantılı önceki görev bulunamıyor; planı kontrol et.'};const p=sourcePlan(ref.day,ref.slot),dates=targets.get(key)||Object.keys(sourceSchedule(ref.day,ref.slot)?.days||{}),last=isDone(ref.day,ref.slot)?Object.keys(p?.days||{}).sort().at(-1):dates.sort().at(-1)||recoveryEffective(ref.day,ref.slot);if(last>targets.get(item.key)[0])return {error:'Önceki bölüm/test bitmeden sonraki adım planlanamaz.'}}}
+ return {keys:items.map(x=>x.key),start,end,entries,snapshots,linked,total:entries.reduce((n,x)=>n+x.amount,0)};
+}
+function scheduleSourceDistribution(preview){
+ if(COACH_MODE||preview?.error||!preview?.keys)return false;
+ const fresh=sourceDistributionPreview(preview.keys,preview.start,preview.end);
+ if(fresh.error||JSON.stringify(fresh)!==JSON.stringify(preview)){alert(fresh.error||'Plan değişti. Önizlemeyi yenile.');return false}
+ if(preview.start<=today()&&preview.keys.some(key=>{const r=recoveryRef(key);return sourceAllocation(r.day,r.slot,today())?.done>0||!!sourceSchedule(r.day,r.slot)?.history?.[today()]})){alert('Bugünün payına başlanmış. Kalan yükü yarından itibaren dağıt; bugünün kotası ve ilerlemesi korunur.');return false}
+ if(!confirm('Gösterilen kalan yük '+fmt(preview.start)+' – '+fmt(preview.end)+' arasına dağıtılsın mı?\nTamamlanan adetler, asıl görev XP payı, geçmiş günlük kotalar ve süre kayıtları korunur. Günlük pay yeni XP oluşturmaz; XP kaynak güne yazılır. Öncesinde plan yedeği alınır.'))return false;
+ for(const w of new Set(preview.keys.map(k=>monday(recoveryRef(k).day))))state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(w)],state.manualPlanBackups);
+ state.sourceSchedules??={};for(const key of preview.keys){const ref=recoveryRef(key),p=sourcePlan(ref.day,ref.slot),old=sourceSchedule(ref.day,ref.slot),history={...(old?.history||{})};
+  for(const d of Object.keys(old?.days||{})){
+   const allocation=sourceAllocation(ref.day,ref.slot,d);if(d<today()||d===today()&&allocation.done>0){const item={...ref,plan:p,allocation,workDay:d};history[d]={target:allocation.target,done:allocation.done,weight:sourceAllocationWeight(item),earned:sourceAllocationWeight(item,true)}}
+  }
+  state.sourceSchedules[key]={baseDays:{...p.days},days:Object.fromEntries(preview.entries.filter(x=>x.key===key).map(x=>[x.day,x.amount])),history};delete state.recoveryCoach[key];
+  for(const k of sourcePlanGroup(ref.day,planSlotBase(ref.slot)))state.sourceXPBudgets[recoveryKey(ref.day,k)]=taskXP(ref.day,k);
+ }
+ save();render();return true;
+}
+function openSourceDistribution(keys){
+ if(COACH_MODE)return;const first=state.sourcePlans[keys[0]];
+ if(first?.study)keys=studyRoadmapItems(first.study.id).filter(x=>!isDone(x.day,x.slot)).map(x=>x.key);
+ const dialog=document.createElement('dialog');dialog.className='transferDialog distributionDialog';const h=document.createElement('h3');h.textContent='🧩 '+(first?.study?.title||sourcePlanName(first))+' · Kalan yükü dağıt';
+ const fields=document.createElement('div');fields.className='formGrid';const start=document.createElement('input'),end=document.createElement('input');start.type=end.type='date';start.value=add(today(),1);end.value=add(today(),6);start.min=end.min=today();
+ const label=(name,input)=>{const l=document.createElement('label');l.textContent=name;l.append(input);fields.append(l)};label('Başlangıç',start);label('Bitiş (dahil)',end);
+ const note=document.createElement('p');note.className='notice';note.textContent=first?.study?'Bölüm → test → sonraki bölüm sırası korunur. Her bölüm ve testi aynı güne yerleşir.':'Kalan sayfalar günlere dengeli paylaştırılır. Az sayfa varsa ilk günlere birer sayfa düşer. Biletli günler atlanır.';
+ const box=document.createElement('div');box.className='distributionPreview';const actions=document.createElement('div');actions.className='actions';const cancel=document.createElement('button'),ok=document.createElement('button');cancel.textContent='Vazgeç';ok.textContent='Dağılımı onayla';ok.className='primary';cancel.onclick=()=>dialog.close();
+ let preview;const refresh=()=>{preview=sourceDistributionPreview(keys,start.value,end.value);box.replaceChildren();ok.disabled=!!preview.error;if(preview.error){box.textContent=preview.error;return}for(const day of datesBetween(start.value,end.value)){const row=document.createElement('div');row.className='distributionDay';const title=document.createElement('strong');title.textContent=DAY[idx(day)]+' · '+fmt(day);row.append(title);const load=document.createElement('small');load.textContent='Mevcut yük: '+plannedTasks(day).length+' ana görev · '+sourceIncomingAllocations(day).filter(x=>!x.historic).length+' dağıtılmış pay · '+formatStudyDuration(studyDaySeconds(day));row.append(load);const entries=preview.entries.filter(x=>x.day===day);if(!entries.length){const p=document.createElement('p');p.className='notice';p.textContent=isRest(day)?'🎟️ Biletli gün · dağıtım yok':'Yeni pay yok';row.append(p)}for(const e of entries){const p=document.createElement('p'),plan=state.sourcePlans[e.key];p.textContent=sourcePlanName(plan)+' → '+e.amount+' '+sourcePlanUnit(plan);row.append(p)}box.append(row)}};
+ start.onchange=end.onchange=refresh;ok.onclick=()=>{if(scheduleSourceDistribution(preview))dialog.close()};actions.append(cancel,ok);dialog.append(h,note,fields,box,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});refresh();dialog.showModal();
+}
+function renderSourceAllocations(day,wrap){
+ const items=sourceIncomingAllocations(day);if(!items.length)return;
+ const title=document.createElement('h3');title.textContent='🧩 Bugüne dağıtılan çalışmalar';wrap.append(title);
+ for(const item of items){const card=document.createElement('div');card.className='recoveryItem'+(item.allocation.done===item.allocation.target?' complete':'');const h=document.createElement('strong');h.textContent=sourcePlanName(item.plan);const note=document.createElement('p');note.className='notice';note.textContent=(item.historic?'Geçmiş dağıtım · ':'')+'Bugünün payı '+item.allocation.done+'/'+item.allocation.target+' '+sourcePlanUnit(item.plan)+' · Asıl görev '+fmt(item.day)+' · XP kaynak güne yazılır';card.append(h,note,sourcePlanControls(item.day,item.slot,day));const planNote=planNoteViewer(item.day,item.slot);if(planNote)card.append(planNote);wrap.append(card)}
+}
+function renderStudyRoadmapPanel(){
+ const wrap=$('studyRoadmapPanel');if(!wrap)return;wrap.replaceChildren();const card=document.createElement('div');card.className='recoveryHub';const h=document.createElement('h3');h.textContent='🧩 Bölüm ve sayfa planı';const info=document.createElement('p');info.className='notice';info.textContent='Bağlantılı: konu anlatımı bölümü → en az 1 sayfa çözüm testi. Bağımsız: yalnız sayfa/adet hedefi. Günlük Kurtarma panelinden kalan yükü bölerek dağıtabilirsin.';card.append(h,info);
+ if(!COACH_MODE){const actions=document.createElement('div');actions.className='actions';const add=document.createElement('button');add.textContent='＋ Bölüm → test planı';add.onclick=openStudyRoadmapCreate;const book=document.createElement('button');book.textContent='＋ Kaynak tanımla';book.onclick=openPlanSourceCreate;const pages=document.createElement('button');pages.textContent='＋ Bağımsız sayfa görevi';pages.onclick=openIndependentPagePlan;actions.append(add,pages,book);card.append(actions)}
+ const groups=new Map();for(const p of Object.values(state.sourcePlans||{}))if(p.study)groups.set(p.study.id,p.study.title);
+ for(const [id,title] of groups){const items=studyRoadmapItems(id);if(!items.length)continue;const row=document.createElement('div');row.className='recoveryItem';const heading=document.createElement('strong');heading.textContent=title;row.append(heading);const progress=document.createElement('p');progress.className='notice';progress.textContent=items.filter(x=>isDone(x.day,x.slot)).length+'/'+items.length+' adım tamamlandı';row.append(progress);for(const x of items){const p=document.createElement('p');p.textContent=(isDone(x.day,x.slot)?'✓ ':'')+sourcePlanName(x.plan)+' · '+sourcePlanCount(x.plan)+'/'+x.plan.target+' · '+fmt(x.day);row.append(p)}if(!COACH_MODE&&items.some(x=>!isDone(x.day,x.slot))){const b=document.createElement('button');b.textContent='Kalan bölümleri dağıt';b.onclick=()=>openSourceDistribution(items.filter(x=>!isDone(x.day,x.slot)).map(x=>x.key));row.append(b)}if(!COACH_MODE&&items.every(x=>!sourcePlanCount(x.plan))){const remove=document.createElement('button');remove.textContent='Konuyu ve testlerini kaldır';remove.onclick=()=>removeStudyRoadmap(id);row.append(remove)}card.append(row)}wrap.append(card);
+}
+function openStudyRoadmapCreate(){
+ if(COACH_MODE)return;const dialog=document.createElement('dialog');dialog.className='transferDialog distributionDialog';const h=document.createElement('h3');h.textContent='📘 Bölüm → çözüm testi';const info=document.createElement('p');info.className='notice';info.textContent='Konu kitabı “Bölüm”, soru bankası “Sayfa” biriminde ve aynı dersten olmalı. Gerekirse Plan’dan önce kaynak tanımla. Her bölümün testini bitirince sonraki bölüm açılır.';
+ const form=document.createElement('div');form.className='formGrid';const title=document.createElement('input'),lesson=document.createElement('select'),test=document.createElement('select'),count=document.createElement('input'),start=document.createElement('input');title.maxLength=120;title.placeholder='Örn. Fonksiyonlar';count.type='number';count.min='1';count.max='30';count.value='6';start.type='date';start.min=today();start.value=today();
+ lesson.add(new Option('Konu kitabı seç',''));test.add(new Option('Soru bankası seç',''));for(const b of sortedVaultBooks())if(PLAN_KEYS.includes(b.subject)&&b.totalUnits){if(b.progressUnit==='section')lesson.add(new Option(vaultSubjectLabel(b.subject)+' · '+b.name,b.id));if(b.progressUnit==='page')test.add(new Option(vaultSubjectLabel(b.subject)+' · '+b.name,b.id))}
+ const label=(name,el)=>{const l=document.createElement('label');l.textContent=name;l.append(el);form.append(l)};label('Konu adı',title);label('İlk gün',start);label('Konu anlatımı kitabı',lesson);label('Soru bankası',test);label('Bölüm sayısı',count);
+ const rows=document.createElement('div'),inputs=[];const build=()=>{const wanted=Math.max(1,Math.min(30,Number(count.value)||1));if(wanted===inputs.length)return;const previous=inputs.map(x=>({pages:x.pages.value,tests:x.tests.value}));inputs.length=0;rows.replaceChildren();for(let i=0;i<Math.max(1,Math.min(30,Number(count.value)||1));i++){const row=document.createElement('div');row.className='sectionBuilder';const text=document.createElement('strong');text.textContent=(i+1)+'. bölüm';const pages=document.createElement('input');pages.placeholder='Konu sayfaları (opsiyonel: 12–17)';pages.maxLength=100;pages.value=previous[i]?.pages||'';pages.setAttribute('aria-label',(i+1)+'. bölüm konu sayfaları');const tests=document.createElement('input');tests.type='number';tests.min='1';tests.max='10000';tests.value=previous[i]?.tests||'1';tests.setAttribute('aria-label',(i+1)+'. bölüm çözüm testi sayfası');const l=document.createElement('label');l.textContent='Çözüm testi (sayfa)';l.append(tests);row.append(text,pages,l);rows.append(row);inputs.push({pages,tests})}};count.oninput=count.onchange=build;build();
+ const actions=document.createElement('div');actions.className='actions';const cancel=document.createElement('button'),ok=document.createElement('button');cancel.textContent='Vazgeç';cancel.onclick=()=>dialog.close();ok.textContent='Planı oluştur';ok.className='primary';ok.onclick=()=>{if(Number(count.value)!==inputs.length){alert('Bölüm sayısını kontrol et.');return}if(createStudyRoadmap({title:title.value,lessonBookId:lesson.value,testBookId:test.value,start:start.value,sections:inputs.map(x=>({pages:x.pages.value,tests:Number(x.tests.value)}))}))dialog.close();else alert('Konu adı, kaynak birimleri, aynı ders seçimi ve en az 1 test sayfasını kontrol et.')};actions.append(cancel,ok);dialog.append(h,info,form,rows,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
 }
 
 function normalizeRecoveryDays(raw){const out={};for(const [day,v] of Object.entries(raw||{}))if(validDay(day)&&day>=RECOVERY_START&&v===true)out[day]=true;return out}
@@ -701,12 +825,12 @@ function recoveryDeadline(day){return add(day,(3-idx(day)+7)%7)}
 function recoveryEffective(day,slot){return outgoingTransfer(day,slot)?.to||day}
 function recoveryPending(key){const ref=recoveryRef(key);return !!ref&&plannedTasks(ref.day).includes(ref.slot)&&!isDone(ref.day,ref.slot)&&!isRest(ref.day)}
 function recoveryPredecessors(key,chains=state.recoveryChains||[]){
- return [...new Set(chains.flatMap(chain=>{const i=chain.indexOf(key);return i>0?chain.slice(0,i):[]}))]
+ const direct=state.sourcePlans?.[key]?.study?.prerequisite;return [...new Set([...(direct?[direct]:[]),...chains.flatMap(chain=>{const i=chain.indexOf(key);return i>0?chain.slice(0,i):[]})])];
 }
-function recoveryCompletionAllowed(day,slot,checking){
+function recoveryCompletionAllowed(day,slot,checking,workDay=selected){
  const key=recoveryKey(day,slot);
- if(checking){const pending=recoveryPredecessors(key).find(recoveryPending);if(pending){const ref=recoveryRef(pending);alert('Önce bağlantılı görev tamamlanmalı: '+fmt(ref.day)+' · '+taskDisplayName(ref.day,ref.slot));return false}}
- else{const dependent=(state.recoveryChains||[]).flatMap(chain=>{const i=chain.indexOf(key);return i<0?[]:chain.slice(i+1)}).map(recoveryRef).find(ref=>ref&&plannedTasks(ref.day).includes(ref.slot)&&isDone(ref.day,ref.slot));if(dependent){alert('Önce tamamlanmış sonraki zincir görevini geri al.');return false}}
+ if(checking){const pending=recoveryPredecessors(key).find(k=>{const r=recoveryRef(k);return !r||!plannedTasks(r.day).includes(r.slot)||!isDone(r.day,r.slot)||Object.keys(sourcePlan(r.day,r.slot)?.days||{}).some(d=>d>workDay)});if(pending){const ref=recoveryRef(pending);alert('Önce bağlantılı görev tamamlanmalı: '+fmt(ref.day)+' · '+taskDisplayName(ref.day,ref.slot));return false}}
+ else{const child=Object.entries(state.sourcePlans||{}).find(([k,p])=>p.study?.prerequisite===key&&sourcePlanCount(p)>0);if(child){alert('Önce bu bölüme bağlı test / sonraki bölüm ilerlemesini geri al.');return false}const dependent=(state.recoveryChains||[]).flatMap(chain=>{const i=chain.indexOf(key);return i<0?[]:chain.slice(i+1)}).map(recoveryRef).find(ref=>ref&&plannedTasks(ref.day).includes(ref.slot)&&isDone(ref.day,ref.slot));if(dependent){alert('Önce tamamlanmış sonraki zincir görevini geri al.');return false}}
  return true;
 }
 function recoveryCycle(chains){
@@ -720,13 +844,13 @@ function recoveryItems(start,end){
 }
 function recoveryCandidates(seed){
  const end=recoveryDeadline(seed.effective),start=add(end,-6);
- return recoveryItems(start,end).filter(x=>x.key!==seed.key&&x.subject===seed.subject&&x.effective>seed.effective&&x.effective<=end&&!state.recoveryCoach?.[x.key]).sort((a,b)=>a.effective.localeCompare(b.effective)||a.day.localeCompare(b.day)||a.slot.localeCompare(b.slot))
+ return recoveryItems(start,end).filter(x=>x.key!==seed.key&&!sourceSchedule(x.day,x.slot)&&!sourcePlan(x.day,x.slot)?.study&&x.subject===seed.subject&&x.effective>seed.effective&&x.effective<=end&&!state.recoveryCoach?.[x.key]).sort((a,b)=>a.effective.localeCompare(b.effective)||a.day.localeCompare(b.day)||a.slot.localeCompare(b.slot))
 }
 function recoveryPreview(seed,chosen,first){
  const items=[seed,...chosen],end=recoveryDeadline(seed.effective),moves=[];let previous='';
  if(!validDay(first)||first<today()||first<=seed.effective||first>end||isRest(first))return {error:'İlk hedef gün geçersiz.'};
  for(let i=0;i<items.length;i++){
- const item=items[i];if(!recoveryPending(item.key)||recoveryEffective(item.day,item.slot)!==item.effective)return {error:'Plan değişti. Önizlemeyi yeniden aç.'};
+ const item=items[i];if(sourceSchedule(item.day,item.slot)||sourcePlan(item.day,item.slot)?.study)return {error:'Bölüm ve sayfa dağıtımlarını kendi panelinden düzenle; eski zincire eklenemez.'};if(!recoveryPending(item.key)||recoveryEffective(item.day,item.slot)!==item.effective)return {error:'Plan değişti. Önizlemeyi yeniden aç.'};
  let target=i===0?first:add(item.effective,1);
  if(i>0&&target<=previous)target=add(previous,1);
  if(target<today())target=today();
@@ -742,7 +866,7 @@ function recoveryPreview(seed,chosen,first){
 function applyRecoveryPreview(preview){
  if(COACH_MODE||preview.error||!preview.moves?.length)return false;
  const next={...state.transfers};
- for(const m of preview.moves){const old=outgoingTransfer(m.day,m.slot);if(!recoveryPending(m.key)||recoveryEffective(m.day,m.slot)!==m.effective)return false;next[m.key]={from:m.day,slot:m.slot,to:m.target,via:old?[...(old.via||[]),old.to]:[],baseline:old?.baseline??sourcePlanCount(sourcePlan(m.day,m.slot))}}
+ for(const m of preview.moves){const old=outgoingTransfer(m.day,m.slot);if(sourceSchedule(m.day,m.slot)||sourcePlan(m.day,m.slot)?.study)return false;if(!recoveryPending(m.key)||recoveryEffective(m.day,m.slot)!==m.effective)return false;next[m.key]={from:m.day,slot:m.slot,to:m.target,via:old?[...(old.via||[]),old.to]:[],baseline:old?.baseline??sourcePlanCount(sourcePlan(m.day,m.slot))}}
  state.transfers=next;if(preview.moves.length>1)state.recoveryChains=preview.chains;
  for(const m of preview.moves)delete state.recoveryCoach?.[m.key];
  save();render();return true
@@ -750,6 +874,7 @@ function applyRecoveryPreview(preview){
 function recoverySeed(day,slot){return {key:recoveryKey(day,slot),day,slot,effective:recoveryEffective(day,slot),subject:taskSubject(day,slot)}}
 function openRecoveryTransfer(day,slot){
  if(COACH_MODE||!recoveryPending(recoveryKey(day,slot)))return;
+ if(sourcePlan(day,slot)&&!outgoingTransfer(day,slot))return openSourceDistribution([recoveryKey(day,slot)]);
  const seed=recoverySeed(day,slot),end=recoveryDeadline(seed.effective),candidates=recoveryCandidates(seed),dialog=document.createElement('dialog');dialog.className='transferDialog';
  const h=document.createElement('h3');h.textContent=taskDisplayName(day,slot)+' · Kurtarma'+(sourcePlan(day,slot)?' · kalan '+(sourcePlan(day,slot).target-sourcePlanCount(sourcePlan(day,slot)))+' '+sourcePlanUnit(sourcePlan(day,slot)):'');
  const note=document.createElement('p');note.className='notice';note.textContent='Sadece gerçekten bağlantılı görevleri seç. Seçmediklerin değişmez. Zincir '+fmt(end)+' gününü aşmaz.';
@@ -782,21 +907,35 @@ function recoverySetMode(day,enabled){
 }
 function renderRecoveryPanel(day,wrap){
  if(day<RECOVERY_START||day>today())return;
- const end=recoveryDeadline(day),start=add(end,-6),cut=day<today()?day:today();
- const pending=recoveryItems(RECOVERY_FIRST_CYCLE,cut).filter(x=>x.effective>=start&&x.effective<=cut&&!state.recoveryCoach?.[x.key]);
- const coach=Object.keys(state.recoveryCoach||{}).filter(recoveryPending).map(key=>{const ref=recoveryRef(key);return recoverySeed(ref.day,ref.slot)});
- const older=start>RECOVERY_FIRST_CYCLE?recoveryItems(RECOVERY_FIRST_CYCLE,add(start,-1)).filter(x=>x.effective<start&&!state.recoveryCoach?.[x.key]):[];
- const details=document.createElement('details');details.className='vaultGoalCard';details.open=!!state.recoveryDays?.[day]||idx(day)===3;
- const heading=document.createElement('summary');heading.textContent='🛠️ Kurtarma · '+pending.length+' açık görev · '+(coach.length+older.length)+' değerlendirme';details.append(heading);
- const info=document.createElement('p');info.className='notice';info.textContent='Cuma–Perşembe: tamamlanan dersler korunur. Program yalnızca onayınla değişir. Hocaya bırakılan görevler XP/Rank kazanmaz.';details.append(info);
- if(day===today()&&!isRest(day)&&!COACH_MODE){const b=document.createElement('button');b.type='button';b.textContent=state.recoveryDays?.[day]?'Normal analize dön':'Kurtarma günü · 10 analiz sorusu';b.onclick=()=>recoverySetMode(day,!state.recoveryDays?.[day]);details.append(b)}
- for(const [label,items] of [['Açık görevler',pending],['Perşembe / hocaya bırakılanlar',coach],['Önceki haftadan kalan · hocayla değerlendir',older]]){
- const h=document.createElement('strong');h.textContent=label;details.append(h);
- if(!items.length){const p=document.createElement('p');p.className='notice';p.textContent='Kayıt yok.';details.append(p)}
- for(const item of items){const row=document.createElement('div');row.className='vaultGoalCard';const t=document.createElement('strong');t.textContent=fmt(item.day)+' · '+taskDisplayName(item.day,item.slot)+(item.effective!==item.day?' → '+fmt(item.effective):'');row.append(t);
- const memo=state.recoveryCoach?.[item.key]?.note;if(memo){const p=document.createElement('p');p.textContent=memo;row.append(p)}
- if(!COACH_MODE){const actions=document.createElement('div');actions.className='actions';const transfer=document.createElement('button');transfer.type='button';transfer.textContent='Aktar / zincir';transfer.disabled=item.effective>today()||recoveryDeadline(item.effective)<today();transfer.onclick=()=>openRecoveryTransfer(item.day,item.slot);const coachBtn=document.createElement('button');coachBtn.type='button';coachBtn.textContent=state.recoveryCoach?.[item.key]?'Listeden çıkar':'Hocaya bırak';coachBtn.onclick=()=>recoveryCoachToggle(item);actions.append(transfer,coachBtn);row.append(actions)}details.append(row)}
- }wrap.append(details)
+ const items=recoveryItems(RECOVERY_FIRST_CYCLE,day),sources=items.filter(x=>sourcePlan(x.day,x.slot)),other=items.filter(x=>!sourcePlan(x.day,x.slot));
+ const details=document.createElement('details');details.className='recoveryHub';details.id='recoveryHub';
+ const summary=document.createElement('summary');summary.textContent='🧩 Kurtarma merkezi · '+items.length+' açık görev';details.append(summary);
+ const intro=document.createElement('p');intro.className='notice';intro.textContent='Kalan yükü gör, uygun günlere dağıt, o günün payını Günlükten tamamla. Bölüm ve test sırası korunur. Dağıtım görev kopyalamaz; XP ve kayıtlar asıl görevde kalır.';details.append(intro);
+ const heading=text=>{const h=document.createElement('h3');h.textContent=text;details.append(h)};
+ const groups=new Map();for(const item of sources){const p=sourcePlan(item.day,item.slot);if(p.study&&!state.recoveryCoach?.[item.key])groups.set(p.study.id,p.study.title)}
+ heading('📘 Bağlantılı · bölüm → test');if(!groups.size)details.append(recoveryEmpty('Açık bağlantılı konu yok. Plan’dan bölüm → test planı oluşturabilirsin.'));
+ for(const [id,title] of groups){const all=studyRoadmapItems(id),pending=all.filter(x=>!isDone(x.day,x.slot)),card=document.createElement('div');card.className='recoveryItem';const h=document.createElement('strong');h.textContent=title+' · '+(all.length-pending.length)+'/'+all.length+' adım';card.append(h);
+ for(const x of pending){const p=document.createElement('p'),sc=sourceSchedule(x.day,x.slot);p.textContent=sourcePlanName(x.plan)+' · kalan '+(x.plan.target-sourcePlanCount(x.plan))+' '+sourcePlanUnit(x.plan)+(sc?' · günlere dağıtıldı':' · '+fmt(x.day));card.append(p)}
+ if(!COACH_MODE){const b=document.createElement('button');b.textContent='Kalan bölümleri dağıt';b.onclick=()=>openSourceDistribution(pending.map(x=>x.key));card.append(b)}details.append(card)}
+ heading('📄 Bağımsız · sayfa / adet');const independent=sources.filter(x=>!sourcePlan(x.day,x.slot).study&&!state.recoveryCoach?.[x.key]);if(!independent.length)details.append(recoveryEmpty('Açık bağımsız kaynak görevi yok.'));
+ for(const item of independent){const plan=sourcePlan(item.day,item.slot),card=document.createElement('div');card.className='recoveryItem';const h=document.createElement('strong');h.textContent=sourcePlanName(plan);const p=document.createElement('p');p.textContent='Kalan '+(plan.target-sourcePlanCount(plan))+' '+sourcePlanUnit(plan)+' · Asıl gün '+fmt(item.day);card.append(h,p);const sc=sourceSchedule(item.day,item.slot);if(sc){const note=document.createElement('p');note.className='notice';note.textContent=Object.entries(sc.days).map(([d,n])=>fmt(d)+': '+n+' '+sourcePlanUnit(plan)).join(' · ');card.append(note)}
+ if(!COACH_MODE){const actions=document.createElement('div');actions.className='actions';const b=document.createElement('button');b.textContent=outgoingTransfer(item.day,item.slot)?'Eski aktarım / zincir':'Kalan yükü dağıt';b.onclick=()=>openRecoveryTransfer(item.day,item.slot);const coach=document.createElement('button');coach.textContent='Hocaya bırak';coach.onclick=()=>recoveryCoachToggle(item);actions.append(b,coach);card.append(actions)}details.append(card)}
+ const legacy=document.createElement('details');const ls=document.createElement('summary');ls.textContent='↗ Diğer dersler / eski aktarım ve zincir · '+other.length;legacy.append(ls);for(const item of other){const card=document.createElement('div');card.className='recoveryItem';const title=document.createElement('strong');title.textContent=fmt(item.day)+' · '+taskDisplayName(item.day,item.slot);card.append(title);if(!COACH_MODE){const actions=document.createElement('div');actions.className='actions';const b=document.createElement('button');b.textContent='Aktar / zincir';b.disabled=item.effective>today()||recoveryDeadline(item.effective)<today();b.onclick=()=>openRecoveryTransfer(item.day,item.slot);const coach=document.createElement('button');coach.textContent='Hocaya bırak';coach.onclick=()=>recoveryCoachToggle(item);actions.append(b,coach);card.append(actions)}legacy.append(card)}details.append(legacy);
+ const teacher=items.filter(x=>state.recoveryCoach?.[x.key]);if(teacher.length){heading('🙋 Hocaya bırakılanlar');for(const item of teacher){const card=document.createElement('div');card.className='recoveryItem';const text=document.createElement('p');text.textContent=taskDisplayName(item.day,item.slot)+' · '+(state.recoveryCoach[item.key].note||'Not yok');card.append(text);if(!COACH_MODE){const b=document.createElement('button');b.textContent='Kurtarmaya geri al';b.onclick=()=>recoveryCoachToggle(item);card.append(b)}details.append(card)}}
+ if(day===today()&&!isRest(day)&&!COACH_MODE){const settings=document.createElement('details'),s=document.createElement('summary');s.textContent='Analiz hedefi';settings.append(s);const b=document.createElement('button');b.textContent=state.recoveryDays?.[day]?'Normal analize dön':'Kurtarma günü · 10 analiz sorusu';b.onclick=()=>recoverySetMode(day,!state.recoveryDays?.[day]);settings.append(b);details.append(settings)}wrap.append(details);
+}
+function recoveryEmpty(text){const p=document.createElement('p');p.className='notice';p.textContent=text;return p}
+function removeStudyRoadmap(id){
+ if(COACH_MODE)return false;const items=studyRoadmapItems(id);if(!items.length||items.some(x=>sourcePlanCount(x.plan)>0||outgoingTransfer(x.day,x.slot))){alert('Başlanmış konular korunur. Tamamlanmamış yükü dağıtabilirsin.');return false}
+ const run=studyRunning();if(run&&items.some(x=>run.day===x.day||run.taskKey==='source:'+x.key)){alert('Önce açık kronometreyi durdur.');return false}
+ if(!confirm(items[0].plan.study.title+' konusunun '+items.length+' başlanmamış bölüm/test görevi birlikte silinsin mi? Kaynaklar ve kayıtlı süreler korunur; plan yedeği alınır.'))return false;
+ for(const w of new Set(items.map(x=>monday(x.day))))state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(w)],state.manualPlanBackups);
+ const frozen=new Map();for(const x of items)if(sourcePlanGroupStarted(x.day,planSlotBase(x.slot)))for(const k of sourcePlanGroup(x.day,planSlotBase(x.slot)))frozen.set(recoveryKey(x.day,k),taskXP(x.day,k));for(const [key,xp] of frozen)state.sourceXPBudgets[key]=xp;
+ for(const x of items){const w=monday(x.day);state.weekPlans[w]??={};state.weekPlans[w][x.day]=plannedTasks(x.day).filter(k=>k!==x.slot);delete state.sourcePlans[x.key];delete state.sourceSchedules[x.key];delete state.sourceXPBudgets[x.key];delete state.recoveryCoach[x.key];prunePlanNotes(x.day,state.weekPlans[w][x.day])}
+ save();render();return true;
+}
+function openIndependentPagePlan(){
+ if(COACH_MODE)return;const dialog=document.createElement('dialog');dialog.className='transferDialog';const h=document.createElement('h3');h.textContent='📄 Bağımsız sayfa görevi';const book=document.createElement('select');book.add(new Option('Sayfa birimli kaynak seç',''));for(const b of sortedVaultBooks())if(PLAN_KEYS.includes(b.subject)&&b.progressUnit==='page'&&b.totalUnits)book.add(new Option(vaultSubjectLabel(b.subject)+' · '+b.name,b.id));const day=document.createElement('input');day.type='date';day.min=today();day.value=today();const count=document.createElement('input');count.type='number';count.min='1';count.max='10000';count.value='4';const note=document.createElement('textarea');note.placeholder='Sayfa aralığı / not (opsiyonel)';note.maxLength=PLAN_NOTE_LIMIT;const info=document.createElement('p');info.className='notice';info.textContent='Bölüm ön koşulu yoktur. Kalan sayfaları Günlük → Kurtarma merkezinden günlere dağıtabilirsin.';const field=(txt,el)=>{const l=document.createElement('label');l.textContent=txt;l.append(el);dialog.append(l)};dialog.append(h,info);field('Kaynak',book);field('Asıl plan günü',day);field('Hedef sayfa',count);field('Plan notu',note);const actions=document.createElement('div');actions.className='actions';const cancel=document.createElement('button');cancel.textContent='Vazgeç';cancel.onclick=()=>dialog.close();const ok=document.createElement('button');ok.textContent='Sayfa görevini ekle';ok.onclick=()=>{if(addSourcePlan(day.value,book.value,Number(count.value),note.value))dialog.close();else alert('Kaynak, gün, boş kapasite ve sayfa adedini kontrol et.')};actions.append(cancel,ok);dialog.append(actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
 }
 
 function normalizeTransfers(raw){
@@ -810,12 +949,12 @@ function normalizeTransfers(raw){
 }
 function outgoingTransfer(day,slot){return state.transfers?.[day+'|'+slot]||null}
 function incomingTransfers(day){return Object.values(state.transfers||{}).filter(t=>(t.to===day||t.via?.includes(day))&&plannedTasks(t.from).includes(t.slot))}
-function dayHasTransfer(day){return Object.values(state.transfers||{}).some(t=>t.from===day||t.to===day||t.via?.includes(day))}
+function dayHasTransfer(day){if(Object.entries(state.sourceSchedules||{}).some(([k,v])=>recoveryRef(k)?.day===day||Object.hasOwn(v.days,day)||Object.hasOwn(v.history||{},day)))return true;return Object.values(state.transfers||{}).some(t=>t.from===day||t.to===day||t.via?.includes(day))}
 function transferChoices(day){const result=[];for(let d=add(day,1);d<=add(day,7);d=add(d,1))if(d>=today()&&!isRest(d))result.push(d);return result}
 function transferButton(day,slot,existing){
- const b=document.createElement('button');b.type='button';b.className='transferBtn';b.textContent=existing?'Geri al':'Aktar';
+ const b=document.createElement('button');b.type='button';b.className='transferBtn';b.textContent=existing?'Geri al':sourceSchedule(day,slot)?'Yeniden dağıt':sourcePlan(day,slot)?'Dağıt':'Aktar';
  b.disabled=COACH_MODE||day>today()||isRest(day)||isDone(day,slot)||(!existing&&!transferChoices(day).length);
- b.onclick=e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;if(existing){if(confirm('Aktarım geri alınsın mı?')){const current=outgoingTransfer(day,slot);if((state.recoveryChains||[]).some(chain=>chain.includes(recoveryKey(day,slot)))){alert('Bu görev bir kurtarma zincirine bağlı. Sırasını korumak için son hedefinden tekrar aktar.');return}if(current?.via?.length){alert('Bu ders birden fazla kez aktarıldı. Son hedef gününden tekrar aktarabilirsin.');return}delete state.transfers[day+'|'+slot];save();render()}return}
+ b.onclick=e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;if(sourcePlan(day,slot)&&!existing){openSourceDistribution([recoveryKey(day,slot)]);return}if(existing){if(confirm('Aktarım geri alınsın mı?')){const current=outgoingTransfer(day,slot);if((state.recoveryChains||[]).some(chain=>chain.includes(recoveryKey(day,slot)))){alert('Bu görev bir kurtarma zincirine bağlı. Sırasını korumak için son hedefinden tekrar aktar.');return}if(current?.via?.length){alert('Bu ders birden fazla kez aktarıldı. Son hedef gününden tekrar aktarabilirsin.');return}delete state.transfers[day+'|'+slot];save();render()}return}
  const choices=transferChoices(day);const dialog=document.createElement('dialog');dialog.className='transferDialog';const h=document.createElement('h3');h.textContent=taskDisplayName(day,slot)+' · Aktar';const p=document.createElement('p');p.textContent='Ders bitene kadar kaynak günün Rank hesabında eksik kalır.';const select=document.createElement('select');for(const d of choices)select.add(new Option(fmt(d),d));const actions=document.createElement('div');actions.className='actions';const cancel=document.createElement('button');cancel.textContent='Vazgeç';cancel.onclick=()=>dialog.close();const ok=document.createElement('button');ok.className='primary';ok.textContent='Dersi aktar';ok.onclick=()=>{if(COACH_MODE||isDone(day,slot)||outgoingTransfer(day,slot)||!plannedTasks(day).includes(slot)||!transferChoices(day).includes(select.value))return;const run=studyRunning();if(run?.day===day&&run.taskKey===slot){alert('Önce açık kronometreyi durdur.');return}state.transfers??={};state.transfers[day+'|'+slot]={from:day,to:select.value,slot,baseline:sourcePlanCount(sourcePlan(day,slot))};dialog.close();save();render()};actions.append(cancel,ok);dialog.append(h,p,select,actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
  };return b;
 }
@@ -981,7 +1120,7 @@ function completedPriorBasics(s){return s<FLOW_START||isRest(s)?[]:['paragraph',
 function completedStudies(s){return [...completedMain(s),...completedPriorBasics(s),...completedExtras(s).map(k=>({slot:extraKey(k),subject:k,xp:xpFor(s,k)}))]}
 function recordedDays(){return [...new Set([...Object.keys(state.checks).map(key=>key.split('|')[0]),...Object.keys(state.vaultGoalDays||{}),...Object.keys(state.sourcePlans||{}).filter(k=>sourcePlanCount(state.sourcePlans[k])>0).map(k=>k.split('|')[0])])].filter(s=>validDay(s)&&!beforeStart(s))}
 function transferBaselineXP(t){const p=sourcePlan(t.from,t.slot);return p?Math.floor(taskXP(t.from,t.slot)*Math.min(p.target,t.baseline||0)/p.target):0}
-function rankWeights(s){const planned=isRest(s)?tasks(s).filter(k=>planSlotBase(k)==='tyt'):tasks(s);const incoming=incomingTransfers(s);return {total:planned.reduce((n,k)=>n+taskXP(s,k),0)+incoming.reduce((n,t)=>n+taskXP(t.from,t.slot)-transferBaselineXP(t),0),done:planned.reduce((n,k)=>n+taskEarnedXP(s,k),0)+incoming.reduce((n,t)=>n+Math.max(0,taskEarnedXP(t.from,t.slot)-transferBaselineXP(t)),0)}}
+function rankWeights(s){const planned=isRest(s)?tasks(s).filter(k=>planSlotBase(k)==='tyt'):tasks(s);const incoming=incomingTransfers(s),allocations=isRest(s)?[]:sourceIncomingAllocations(s).filter(x=>x.day!==s).map(x=>({...x,workDay:s}));return {total:planned.reduce((n,k)=>n+taskXP(s,k),0)+incoming.reduce((n,t)=>n+taskXP(t.from,t.slot)-transferBaselineXP(t),0)+allocations.reduce((n,x)=>n+sourceAllocationWeight(x),0),done:planned.reduce((n,k)=>n+taskEarnedXP(s,k),0)+incoming.reduce((n,t)=>n+Math.max(0,taskEarnedXP(t.from,t.slot)-transferBaselineXP(t)),0)+allocations.reduce((n,x)=>n+sourceAllocationWeight(x,true),0)}}
 function extraTasks(s){return s>=FLOW_START?EXTRA_KEYS:[]}
 function extraKey(k){return 'extra:'+k}
 function completedExtras(s){return extraTasks(s).filter(k=>isDone(s,extraKey(k)))}
@@ -992,7 +1131,7 @@ function isDone(s,k){const p=sourcePlan(s,k);return p?sourcePlanCount(p)===p.tar
 function isRest(s){return !!state.rests[s]}
 function protectedDay(s){return !!state.shieldUses[s]}
 function taskCounts(s){let keys=tasks(s),planned=isRest(s)?keys.filter(k=>planSlotBase(k)==='tyt'):keys,done=planned.filter(k=>isDone(s,k)).length;return {done,total:planned.length}}
-function completionPct(s){let c=s>=FLOW_START?rankWeights(s):taskCounts(s);const pct=c.total?c.done/c.total*100:0;return pct>=100&&(tasks(s).some(k=>sourcePlan(s,k)&&!isDone(s,k))||incomingTransfers(s).some(t=>sourcePlan(t.from,t.slot)&&!isDone(t.from,t.slot)))?99.9:pct}
+function completionPct(s){let c=s>=FLOW_START?rankWeights(s):taskCounts(s);const pct=c.total?c.done/c.total*100:0;return pct>=100&&(tasks(s).some(k=>sourcePlan(s,k)&&!isDone(s,k))||incomingTransfers(s).some(t=>sourcePlan(t.from,t.slot)&&!isDone(t.from,t.slot))||sourceIncomingAllocations(s).some(x=>x.allocation.done<x.allocation.target))?99.9:pct}
 function dayRank(s){if(isRest(s))return 'REST';let p=completionPct(s);return p>=100?'S':p>=85?'A':p>=70?'B':p>=50?'C':'D'}
 function rankValue(r){return {D:0,C:1,B:2,A:3,S:4}[r]??-1}
 function dayAll(s){return dayRank(s)==='S'}
@@ -1075,7 +1214,7 @@ function normalizeRemoteState(st){
  if(!st||typeof st!=='object')return null;
  const cleanVault=normalizeQuestionVault(st.questionVault),cleanBookIds=new Set(cleanVault.books.map(b=>b.id)),cleanQuestionIds=new Set(cleanVault.questions.map(q=>q.id));
  return {
-  manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
+  manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceSchedules:normalizeSourceSchedules(st.sourceSchedules,normalizeSourcePlans(st.sourcePlans)),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
   spentRests:Number(st.spentRests)||0,ticketEconomy:normalizeTicketEconomy(st.ticketEconomy,Number(st.purchases)||0,Number(st.refunds)||0),rewardBuys:(st.rewardBuys||[]).map(x=>typeof x==='string'?{type:x,date:'',price:LEGACY_REWARD_PRICES[x]||0,couponUsed:false}:{...x,price:Number(x.price)||LEGACY_REWARD_PRICES[x.type]||0,couponUsed:!!x.couponUsed}),
   shieldUses:st.shieldUses||{},chestClaims:st.chestClaims||{},checkins:st.checkins||{},claimedAchievements:st.claimedAchievements||{},
   coupons:Math.min(1,Math.max(0,Number(st.coupons)||0)),streakRewardUnlocked:!!st.streakRewardUnlocked,
@@ -1402,7 +1541,8 @@ function formatStudyDurationShort(seconds){const s=Math.max(0,Math.round(Number(
 function endRunningStudySession(label='Odak oturumu',taskKey=''){const run=studyRunning();if(!run)return null;finishStudyBreak();const endedAt=new Date();if(!Number.isFinite(new Date(run.startedAt).getTime())){state.studyTimer.running=null;return null}const seconds=Math.max(1,runningStudySeconds());const session={id:'study_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),day:run.day,startedAt:run.startedAt,endedAt:endedAt.toISOString(),seconds,label:(label||'Odak oturumu').slice(0,120),taskKey:taskKey||''};state.studyTimer.sessions.push(session);state.studyTimer.running=null;return session}
 function closeStudyTimerTaskPicker(){if($('studyTimerTaskModal'))$('studyTimerTaskModal').classList.remove('show')}
 function studyTaskGroups(day){
- const planned=[...tasks(day).filter(key=>!outgoingTransfer(day,key)).map(key=>({key,label:taskDisplayName(day,key),planned:true})),...incomingTransfers(day).filter(t=>t.to===day).map(t=>({key:'transfer:'+t.from+'|'+t.slot,label:taskDisplayName(t.from,t.slot),planned:true}))];
+ const planned=[...tasks(day).filter(key=>!outgoingTransfer(day,key)&&!sourceSchedule(day,key)).map(key=>({key,label:taskDisplayName(day,key),planned:true})),...incomingTransfers(day).filter(t=>t.to===day).map(t=>({key:'transfer:'+t.from+'|'+t.slot,label:taskDisplayName(t.from,t.slot),planned:true}))];
+ planned.push(...sourceIncomingAllocations(day).filter(x=>!x.historic).map(x=>({key:'source:'+x.key,label:sourcePlanName(x.plan)+' · '+x.allocation.target+' '+sourcePlanUnit(x.plan),planned:true})));
  const item=key=>({key:extraTasks(day).includes(key)?extraKey(key):key,label:EXTRA_NAMES[key]||T[key]?.[0]||VAULT_SUBJECTS[key],extra:extraTasks(day).includes(key)});
  const subjects=Object.keys(VAULT_SUBJECTS).filter(key=>!DAILY_TASK_KEYS.includes(key));
  const groups=[{title:'ANA PLAN',items:planned},
@@ -1596,7 +1736,7 @@ function initLockInV334(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLockInEvaluation()});
 }
 
-function renderDaily(w){renderLockIn();$('date').value=selected;$('days').innerHTML='';for(let i=0;i<7;i++){let s=add(w,i),b=document.createElement('button');b.textContent=DAY[i].slice(0,3)+' '+parse(s).getDate();b.className=s===selected?'active':'';b.onclick=()=>navigateStudyDay(s);$('days').append(b)}renderStudyWeekTimes(w);$('daytitle').textContent=DAY[idx(selected)];$('daydate').textContent=fmt(selected);let r=dayRank(selected),pill=$('rankPill');pill.className='pill '+rankClass(r);pill.textContent=r==='REST'?'🎟️ Dinlenme Günü':`${r}-Rank · ${formatNumber(completionPct(selected),1)}%`;$('rankbar').style.width=Math.min(100,completionPct(selected))+'%';let keys=tasks(selected),rest=isRest(selected);$('tasks').innerHTML='';if(!keys.length&&selected>=PLAN_ONLY_START){$('tasks').append(emptyView('🗓️','Bu gün için ders planlanmadı','Plan bölümüne ders eklediğinde burada görünecek.',true))}for(let k of keys){if(k===VAULT_GOAL_KEY){$('tasks').append(vaultGoalPanel(selected));continue}if(selected>=FLOW_START&&k===keys.find(x=>x!==VAULT_GOAL_KEY)){const group=document.createElement('div');group.className='taskGroup';group.textContent='ANA DERSLER';$('tasks').append(group)}let el=document.createElement('label');el.className='task'+(isDone(selected,k)?' done':'');let inp=document.createElement('input');inp.type='checkbox';inp.checked=isDone(selected,k);const transfer=outgoingTransfer(selected,k);inp.disabled=COACH_MODE||!!sourcePlan(selected,k)||!!transfer||(rest&&planSlotBase(k)!=='tyt')||selected>today();inp.onchange=()=>{if(COACH_MODE||selected>today())return;let before=dayRank(selected);if(!recoveryCompletionAllowed(selected,k,inp.checked)){inp.checked=!inp.checked;return}if(inp.checked){const lessonName=taskDisplayName(selected,k);if(!confirmStopStudyTimerForTask(selected,lessonName,k)){inp.checked=false;return}state.checks[checkKey(selected,k)]=true}else delete state.checks[checkKey(selected,k)];save();let after=dayRank(selected);render();if(before!=='S'&&after==='S'&&selected<=today()&&!state.checkins[selected])setTimeout(()=>{celebrateRank();openCheckinModal()},80)};let n=document.createElement('span');n.className='name';let b=document.createElement('b');b.textContent=taskDisplayName(selected,k);n.append(b);const swap=currentSwap(selected);if(swap?.outKey===k){const tag=document.createElement('small');tag.className='swapTag';tag.textContent='↔ '+planSlotName(selected,k)+' yerine '+EXTRA_NAMES[swap.inKey]+' · Rank ağırlığı '+xpFor(selected,planSlotBase(k));n.append(tag)}const planNote=planNoteViewer(selected,k);if(planNote)n.append(planNote);let xp=document.createElement('span');xp.className='xp';xp.textContent='+'+taskXP(selected,k)+' XP';if(transfer){const tag=document.createElement('small');tag.className='swapTag';tag.textContent=fmt(transfer.to)+' gününe aktarıldı';n.append(tag)}el.append(inp,subjectIcon(taskSubject(selected,k)),n,xp);if(!isDone(selected,k)&&!rest&&selected>=FLOW_START)el.append(transferButton(selected,k,transfer));if(!sourcePlan(selected,k)&&!transfer&&!rest&&isDone(selected,k)){const sb=sourceQuickButton(selected,taskSubject(selected,k));if(sb)el.append(sb)}$('tasks').append(el);if(sourcePlan(selected,k))$('tasks').append(sourcePlanControls(selected,k,selected))}renderIncomingTransfers(selected,$('tasks'));renderRecoveryPanel(selected,$('tasks'));let actual=completedStudies(selected).reduce((sum,x)=>sum+x.xp,0),sbonus=r==='S'?50:0,cb=comebackDates().includes(selected)?50:0;let lockNet=lockInDayLedger(selected).net;let sourceXP=sourceRewardXP(selected,selected),parts=[`${actual+sbonus+cb+lockNet+sourceXP} XP`];if(sourceXP)parts.push('📚 Kaynak +'+sourceXP+' XP');if(lockNet)parts.push(`🔒 Lock-In ${lockNet>0?"+":""}${lockNet} XP`);if(sbonus)parts.push('S +50');if(cb)parts.push('🔥 Comeback +50');let c=taskCounts(selected);const incoming=incomingTransfers(selected);c.total+=incoming.length;c.done+=incoming.filter(t=>isDone(t.from,t.slot)).length;$('daynotice').innerHTML=rest?(selected>=FLOW_START?`🎟️ Boş Gün Bileti kullanıldı. Ana görevlerden muafsın; streak korunur. Ek çalışmalar: +${extraXP(selected)} XP.`:`🎟️ Boş Gün Bileti kullanıldı. Genel TYT deneme analizi XP'si korundu; Pazartesi soru analizleri ve kalan dersler muaf. Streak korunur, Rank/Perfect Day verilmez.`):`${c.done}/${c.total} görev tamamlandı · ${parts.join(' · ')}${protectedDay(selected)?' · 🛡️ Streak Koruyucu aktif':''}`;
+function renderDaily(w){renderLockIn();$('date').value=selected;$('days').innerHTML='';for(let i=0;i<7;i++){let s=add(w,i),b=document.createElement('button');b.textContent=DAY[i].slice(0,3)+' '+parse(s).getDate();b.className=s===selected?'active':'';b.onclick=()=>navigateStudyDay(s);$('days').append(b)}renderStudyWeekTimes(w);$('daytitle').textContent=DAY[idx(selected)];$('daydate').textContent=fmt(selected);let r=dayRank(selected),pill=$('rankPill');pill.className='pill '+rankClass(r);pill.textContent=r==='REST'?'🎟️ Dinlenme Günü':`${r}-Rank · ${formatNumber(completionPct(selected),1)}%`;$('rankbar').style.width=Math.min(100,completionPct(selected))+'%';let keys=tasks(selected),rest=isRest(selected);$('tasks').innerHTML='';if(!keys.length&&selected>=PLAN_ONLY_START){$('tasks').append(emptyView('🗓️','Bu gün için ders planlanmadı','Plan bölümüne ders eklediğinde burada görünecek.',true))}for(let k of keys){if(k===VAULT_GOAL_KEY){$('tasks').append(vaultGoalPanel(selected));continue}if(selected>=FLOW_START&&k===keys.find(x=>x!==VAULT_GOAL_KEY)){const group=document.createElement('div');group.className='taskGroup';group.textContent='ANA DERSLER';$('tasks').append(group)}let el=document.createElement('label');el.className='task'+(isDone(selected,k)?' done':'');let inp=document.createElement('input');inp.type='checkbox';inp.checked=isDone(selected,k);const transfer=outgoingTransfer(selected,k);inp.disabled=COACH_MODE||!!sourcePlan(selected,k)||!!transfer||(rest&&planSlotBase(k)!=='tyt')||selected>today();inp.onchange=()=>{if(COACH_MODE||selected>today())return;let before=dayRank(selected);if(!recoveryCompletionAllowed(selected,k,inp.checked)){inp.checked=!inp.checked;return}if(inp.checked){const lessonName=taskDisplayName(selected,k);if(!confirmStopStudyTimerForTask(selected,lessonName,k)){inp.checked=false;return}state.checks[checkKey(selected,k)]=true}else delete state.checks[checkKey(selected,k)];save();let after=dayRank(selected);render();if(before!=='S'&&after==='S'&&selected<=today()&&!state.checkins[selected])setTimeout(()=>{celebrateRank();openCheckinModal()},80)};let n=document.createElement('span');n.className='name';let b=document.createElement('b');b.textContent=taskDisplayName(selected,k);n.append(b);const swap=currentSwap(selected);if(swap?.outKey===k){const tag=document.createElement('small');tag.className='swapTag';tag.textContent='↔ '+planSlotName(selected,k)+' yerine '+EXTRA_NAMES[swap.inKey]+' · Rank ağırlığı '+xpFor(selected,planSlotBase(k));n.append(tag)}const planNote=planNoteViewer(selected,k);if(planNote)n.append(planNote);let xp=document.createElement('span');xp.className='xp';xp.textContent='+'+taskXP(selected,k)+' XP';if(transfer){const tag=document.createElement('small');tag.className='swapTag';tag.textContent=fmt(transfer.to)+' gününe aktarıldı';n.append(tag)}el.append(inp,subjectIcon(taskSubject(selected,k)),n,xp);if(!isDone(selected,k)&&!rest&&selected>=FLOW_START)el.append(transferButton(selected,k,transfer));if(!sourcePlan(selected,k)&&!transfer&&!rest&&isDone(selected,k)){const sb=sourceQuickButton(selected,taskSubject(selected,k));if(sb)el.append(sb)}$('tasks').append(el);if(sourcePlan(selected,k)&&!sourceSchedule(selected,k))$('tasks').append(sourcePlanControls(selected,k,selected));else if(sourceSchedule(selected,k)){const note=document.createElement('p');note.className='notice';note.textContent='Asıl görev: '+sourcePlanCount(sourcePlan(selected,k))+'/'+sourcePlan(selected,k).target+' '+sourcePlanUnit(sourcePlan(selected,k))+' · İlerlemeyi dağıtılan günün kartından kaydet.';$('tasks').append(note)}}renderIncomingTransfers(selected,$('tasks'));renderSourceAllocations(selected,$('tasks'));renderRecoveryPanel(selected,$('tasks'));let actual=completedStudies(selected).reduce((sum,x)=>sum+x.xp,0),sbonus=r==='S'?50:0,cb=comebackDates().includes(selected)?50:0;let lockNet=lockInDayLedger(selected).net;let sourceXP=sourceRewardXP(selected,selected),parts=[`${actual+sbonus+cb+lockNet+sourceXP} XP`];if(sourceXP)parts.push('📚 Kaynak +'+sourceXP+' XP');if(lockNet)parts.push(`🔒 Lock-In ${lockNet>0?"+":""}${lockNet} XP`);if(sbonus)parts.push('S +50');if(cb)parts.push('🔥 Comeback +50');let c=taskCounts(selected);const incoming=incomingTransfers(selected);c.total+=incoming.length;c.done+=incoming.filter(t=>isDone(t.from,t.slot)).length;const slices=sourceIncomingAllocations(selected).filter(x=>x.day!==selected);c.total+=slices.length;c.done+=slices.filter(x=>x.allocation.done===x.allocation.target).length;$('daynotice').innerHTML=rest?(selected>=FLOW_START?`🎟️ Boş Gün Bileti kullanıldı. Ana görevlerden muafsın; streak korunur. Ek çalışmalar: +${extraXP(selected)} XP.`:`🎟️ Boş Gün Bileti kullanıldı. Genel TYT deneme analizi XP'si korundu; Pazartesi soru analizleri ve kalan dersler muaf. Streak korunur, Rank/Perfect Day verilmez.`):`${c.done}/${c.total} görev tamamlandı · ${parts.join(' · ')}${protectedDay(selected)?' · 🛡️ Streak Koruyucu aktif':''}`;
  $('rest').textContent=selected>=FLOW_START?'🎟️ Boş Gün Bileti kullan':'🎟️ Analiz sonrası Boş Gün Bileti kullan';$('rest').disabled=rest||tickets()<1||!canUseRest(selected);$('undoRest').disabled=!rest;$('useShield').disabled=shieldInventory()<1||selected>today()||rest||protectedDay(selected)||rankValue(r)>=rankValue('B');$('useShield').textContent=`🛡️ Streak Koruyucu kullan (${shieldInventory()} adet)`;$('undoShield').disabled=!protectedDay(selected);let wp=weekCore(w);$('weekprogress').textContent=`${wp.completed}/${wp.total} görev · ${wp.p.toLocaleString('tr-TR')} XP`;$('weekbar').style.width=(wp.total?wp.completed/wp.total*100:0)+'%'}
 function renderExtra(){
  const keys=extraTasks(selected),wrap=$('extraTasks'),doneWrap=$('completedExtraTasks');$('extraPanel').hidden=keys.length===0;wrap.replaceChildren();doneWrap.replaceChildren();
@@ -2262,7 +2402,7 @@ function setDayPlan(s,keys){
  const oldCount=frequencies(original),newCount=frequencies(keys);
  if(Object.entries(newCount).some(([key,n])=>n>Math.max(1,oldCount[key]||0)&&!keys.filter(k=>planSlotBase(k)===key&&!original.includes(k)).every(k=>sourcePlan(s,k))))return false;
  for(const base of new Set([...original,...keys].map(planSlotBase))){const a=original.filter(k=>planSlotBase(k)===base),b=keys.filter(k=>planSlotBase(k)===base);if(a.join('|')!==b.join('|')&&a.some(k=>sourcePlan(s,k))&&sourcePlanGroupStarted(s,base)&&!onlyPlanRemovals(original,keys)){alert('Başlanan kaynak görevlerinin XP dağılımı korunuyor.');return false}}
- if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k))return false;
+ if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k||sourceSchedule(s,k))||studyRemovalBlocked(s,removed))return false;
  // Past days permit removing unfinished lessons only, not adding or reordering.
  if(s<today()&&keys.join('|')!==original.filter(k=>!removed.includes(k)).join('|'))return false;
  if(removed.length&&!confirm(fmt(s)+' planından '+removed.map(k=>planSlotName(s,k)).join(', ')+' kaldırılsın mı?\n\nBu derslerin tamamlanma işaretleri ve plan notları kaldırılır; XP, Rank ve streak yeniden hesaplanır. Kalan görevlerin XP payları, kaynak ilerlemesi, kronometre süreleri ve alınmış ödüller korunur. Silinen XP payı diğer görevlere eklenmez; öncesinde haftanın yedeği alınır.'))return false;
@@ -2273,7 +2413,7 @@ function writeDayPlan(s,keys){
  // Called only after edit permissions and any destructive confirmation are checked.
  if(!canEditPlan(s)||!Array.isArray(keys)||keys.some(k=>!validPlanSlotForDay(s,k))||new Set(keys).size!==keys.length)return false;
  const original=plannedTasks(s),removed=original.filter(k=>!keys.includes(k)),groups=[];
- if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k))return false;
+ if(removed.some(k=>completedPlanSlot(s,k)||outgoingTransfer(s,k)||currentSwap(s)?.outKey===k||sourceSchedule(s,k))||studyRemovalBlocked(s,removed))return false;
  for(const base of new Set([...original,...keys].map(planSlotBase))){
   const old=sourcePlanGroup(s,base,original),next=sourcePlanGroup(s,base,keys);if(old.join('|')===next.join('|'))continue;
   const started=old.some(k=>sourcePlan(s,k))&&sourcePlanGroupStarted(s,base);
@@ -2297,7 +2437,8 @@ function clearDayPlanReason(day){
  const keys=plannedTasks(day);
  if(!keys.length)return 'Bu günün ana planı zaten boş.';
  if(isRest(day)||protectedDay(day))return 'Bilet veya koruyucu kaydı var.';
- if(dayHasTransfer(day)||currentSwap(day))return 'Önce aktarım veya ders değişimini çöz.';
+ if(keys.some(k=>sourcePlan(day,k)?.study))return 'Bağlantılı konuyu üst panelden birlikte kaldır; başlanmış adımları Kurtarma’dan dağıt.';
+ if(dayHasTransfer(day)||currentSwap(day))return 'Önce aktarım, dağıtım veya ders değişimini çöz.';
  if(studyRunning()?.day===day)return 'Önce çalışan kronometreyi durdur.';
  if(keys.some(k=>completedPlanSlot(day,k)))return 'Başlanmış veya tamamlanmış çalışma var; ilerleme ve XP korunuyor.';
  const refs=new Set(keys.map(k=>recoveryKey(day,k)));
@@ -2326,30 +2467,30 @@ function planSessionSummary(a,b){let done=0,total=0;const end=b<today()?b:today(
 
 function planClone(x){return JSON.parse(JSON.stringify(x))}
 function normalizeManualPlanBackups(raw){
- return (Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x.id==='string'&&Number.isFinite(Date.parse(x.at))&&validDay(x.week)&&x.plans&&typeof x.plans==='object'&&x.notes&&typeof x.notes==='object'&&x.sources&&typeof x.sources==='object'&&Array.isArray(x.books)).slice(0,10).map(x=>({id:x.id,at:x.at,week:x.week,plans:planClone(x.plans),notes:planClone(x.notes),sources:normalizeSourcePlans(x.sources),xpBudgets:normalizeSourceXPBudgets(x.xpBudgets),books:planClone(x.books)}))
+ return (Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x.id==='string'&&Number.isFinite(Date.parse(x.at))&&validDay(x.week)&&x.plans&&typeof x.plans==='object'&&x.notes&&typeof x.notes==='object'&&x.sources&&typeof x.sources==='object'&&Array.isArray(x.books)).slice(0,10).map(x=>({id:x.id,at:x.at,week:x.week,plans:planClone(x.plans),notes:planClone(x.notes),sources:normalizeSourcePlans(x.sources),xpBudgets:normalizeSourceXPBudgets(x.xpBudgets),schedules:normalizeSourceSchedules(x.schedules,normalizeSourcePlans(x.sources)),books:planClone(x.books)}))
 }
 function mergeManualPlanBackups(a,b){return [...new Map([...normalizeManualPlanBackups(a),...normalizeManualPlanBackups(b)].map(x=>[x.id,x])).values()].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10)}
 function captureManualPlan(week=plannerWeek||monday(today())){
  const plans={},notes={},sources={},ids=new Set();
  for(const day of datesBetween(week,add(week,6))){plans[day]=[...plannedTasks(day)];notes[day]={};for(const slot of plans[day]){const note=planNoteText(day,slot);if(note)notes[day][slot]=note;const p=sourcePlan(day,slot);if(p){sources[recoveryKey(day,slot)]=planClone(p);ids.add(p.bookId)}}}
- return {id:vaultId('planbackup'),at:new Date().toISOString(),week,plans,notes,sources,xpBudgets:Object.fromEntries(Object.entries(state.sourceXPBudgets||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),books:vaultBooks().filter(b=>ids.has(b.id)).map(b=>({id:b.id,name:b.name,subject:b.subject,progressUnit:b.progressUnit,totalUnits:b.totalUnits,completedUnits:b.completedUnits}))}
+ return {id:vaultId('planbackup'),at:new Date().toISOString(),week,plans,notes,sources,schedules:Object.fromEntries(Object.entries(state.sourceSchedules||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),xpBudgets:Object.fromEntries(Object.entries(state.sourceXPBudgets||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),books:vaultBooks().filter(b=>ids.has(b.id)).map(b=>({id:b.id,name:b.name,subject:b.subject,progressUnit:b.progressUnit,totalUnits:b.totalUnits,completedUnits:b.completedUnits}))}
 }
 function manualPlanRestorePreview(backup){
  if(!backup||!validDay(backup.week))return {error:'Geçersiz yedek.'};
- const nextPlans=planClone(state.weekPlans||{}),nextNotes=planClone(state.planNotes||{}),nextSources=planClone(state.sourcePlans||{}),nextBudgets=planClone(state.sourceXPBudgets||{});let changed=0,locked=0;
+ const nextPlans=planClone(state.weekPlans||{}),nextNotes=planClone(state.planNotes||{}),nextSources=planClone(state.sourcePlans||{}),nextBudgets=planClone(state.sourceXPBudgets||{}),nextSchedules=planClone(state.sourceSchedules||{});let changed=0,locked=0;
  for(const day of datesBetween(backup.week,add(backup.week,6))){
  const old=plannedTasks(day),desired=backup.plans[day];if(!Array.isArray(desired)||new Set(desired).size!==desired.length||desired.some(k=>!validPlanSlotForDay(day,k)))return {error:'Yedek görevleri geçersiz.'};
- const protectedDayNow=day<today()||isRest(day)||protectedDay(day)||dayHasTransfer(day)||!!currentSwap(day)||studyRunning()?.day===day||old.some(k=>completedPlanSlot(day,k))||Object.entries(state.checks||{}).some(([k,v])=>v&&k.startsWith(day+'|'))||studySessions(day).length>0;
+ const protectedDayNow=day<today()||isRest(day)||protectedDay(day)||dayHasTransfer(day)||!!currentSwap(day)||studyRunning()?.day===day||old.some(k=>completedPlanSlot(day,k)||sourcePlan(day,k)?.study)||desired.some(k=>backup.sources[recoveryKey(day,k)]?.study||Object.keys(backup.schedules?.[recoveryKey(day,k)]?.baseDays||{}).length||Object.keys(backup.schedules?.[recoveryKey(day,k)]?.history||{}).length)||Object.entries(state.checks||{}).some(([k,v])=>v&&k.startsWith(day+'|'))||studySessions(day).length>0;
  const noteNow=Object.fromEntries(old.map(k=>[k,planNoteText(day,k)]).filter(([,v])=>v));
  const oldSources=Object.fromEntries(old.filter(k=>sourcePlan(day,k)).map(k=>[recoveryKey(day,k),sourcePlan(day,k)]));
  const wantedSources=Object.fromEntries(desired.filter(k=>backup.sources[recoveryKey(day,k)]).map(k=>[recoveryKey(day,k),backup.sources[recoveryKey(day,k)]]));
  const oldBudgets=Object.fromEntries(old.filter(k=>Object.hasOwn(nextBudgets,recoveryKey(day,k))).map(k=>[recoveryKey(day,k),nextBudgets[recoveryKey(day,k)]])),wantedBudgets=Object.fromEntries(desired.filter(k=>Object.hasOwn(backup.xpBudgets||{},recoveryKey(day,k))).map(k=>[recoveryKey(day,k),backup.xpBudgets[recoveryKey(day,k)]]));
- const structural=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{bookId:v.bookId,target:v.target,unit:v.unit}]));
- const differs=JSON.stringify(old)!==JSON.stringify(desired)||JSON.stringify(noteNow)!==JSON.stringify(backup.notes[day]||{})||JSON.stringify(structural(oldSources))!==JSON.stringify(structural(wantedSources))||JSON.stringify(oldBudgets)!==JSON.stringify(wantedBudgets);
+ const structural=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{bookId:v.bookId,target:v.target,unit:v.unit,study:v.study}]));
+ const differs=JSON.stringify(old)!==JSON.stringify(desired)||JSON.stringify(noteNow)!==JSON.stringify(backup.notes[day]||{})||JSON.stringify(structural(oldSources))!==JSON.stringify(structural(wantedSources))||JSON.stringify(oldBudgets)!==JSON.stringify(wantedBudgets)||old.some(k=>JSON.stringify(state.sourceSchedules?.[recoveryKey(day,k)])!==JSON.stringify(backup.schedules?.[recoveryKey(day,k)]));
  if(!differs)continue;
  if(protectedDayNow){locked++;continue}
- for(const k of old){delete nextSources[recoveryKey(day,k)];delete nextBudgets[recoveryKey(day,k)]}Object.assign(nextBudgets,wantedBudgets);
- for(const [key,p] of Object.entries(wantedSources)){const book=vaultBook(p.bookId);if(!book||book.progressUnit!==p.unit||book.subject!==planSlotBase(recoveryRef(key).slot)||!book.totalUnits)return {error:'Yedekteki kaynak eksik veya birimi değişmiş: '+p.bookName};nextSources[key]={...planClone(p),days:{}}}
+ for(const k of old){delete nextSources[recoveryKey(day,k)];delete nextBudgets[recoveryKey(day,k)];delete nextSchedules[recoveryKey(day,k)]}Object.assign(nextBudgets,wantedBudgets);
+ for(const [key,p] of Object.entries(wantedSources)){const book=vaultBook(p.bookId);if(!book||book.progressUnit!==p.unit||book.subject!==planSlotBase(recoveryRef(key).slot)||!book.totalUnits)return {error:'Yedekteki kaynak eksik veya birimi değişmiş: '+p.bookName};nextSources[key]={...planClone(p),days:{}};if(backup.schedules?.[key])nextSchedules[key]=planClone(backup.schedules[key])}
  nextPlans[monday(day)]??={};nextPlans[monday(day)][day]=[...desired];
  const extras=Object.fromEntries(Object.entries(nextNotes[day]||{}).filter(([k])=>isExtraStudyKey(day,k)));
  nextNotes[day]={...extras,...Object.fromEntries(Object.entries(backup.notes[day]||{}).filter(([k,v])=>desired.includes(k)&&typeof v==='string'))};if(!Object.keys(nextNotes[day]).length)delete nextNotes[day];changed++;
@@ -2357,14 +2498,14 @@ function manualPlanRestorePreview(backup){
  // Verify all reservations against current book progress; never rewind a book or completed work.
  const sums={};for(const [key,p] of Object.entries(nextSources)){const ref=recoveryRef(key);if(!ref||isRest(ref.day))continue;const slots=nextPlans[monday(ref.day)]?.[ref.day]||plannedTasks(ref.day);if(!slots.includes(ref.slot))continue;sums[p.bookId]=(sums[p.bookId]||0)+Math.max(0,p.target-sourcePlanCount(p))}
  for(const [id,n] of Object.entries(sums)){const b=vaultBook(id);if(!b||n>b.totalUnits-b.completedUnits)return {error:'Kalan kaynak kapasitesi yetersiz: '+(b?.name||id)}}
- return {nextPlans,nextNotes,nextSources,nextBudgets,changed,locked}
+ return {nextPlans,nextNotes,nextSources,nextBudgets,nextSchedules,changed,locked}
 }
 function restoreManualPlan(backup){
  if(COACH_MODE||manualSaveBusy)return;const p=manualPlanRestorePreview(backup);if(p.error){alert(p.error);return}
  if(!p.changed){alert(p.locked?'Farklı günler kilitli; mevcut çalışma kayıtları korunuyor.':'Program zaten bu yedekle aynı.');return}
  if(!confirm(p.changed+' gün geri yüklenecek. '+p.locked+' kilitli/geçmiş gün korunacak. XP, kronometre ve kaynak ilerlemesi geri alınmayacak. Devam edilsin mi?'))return;
  const previous=captureManualPlan(backup.week);state.manualPlanBackups=mergeManualPlanBackups([previous],state.manualPlanBackups);
- state.weekPlans=p.nextPlans;state.planNotes=p.nextNotes;state.sourcePlans=p.nextSources;state.sourceXPBudgets=p.nextBudgets;clearPlanNoteDrafts();save();render()
+ state.weekPlans=p.nextPlans;state.planNotes=p.nextNotes;state.sourcePlans=p.nextSources;state.sourceXPBudgets=p.nextBudgets;state.sourceSchedules=p.nextSchedules;clearPlanNoteDrafts();save();render()
 }
 function manualDraftCount(){let n=0;for(const [key,v] of planNoteDrafts){const r=recoveryRef(key);if(r&&canEditPlanNote(r.day,r.slot)&&v.text.trim()!==planNoteText(r.day,r.slot))n++}for(const v of planAddDrafts.values())if(v.text?.trim())n++;for(const v of sourcePlanDrafts.values())if(v.bookId||v.note?.trim())n++;return n}
 function flushManualNotes(week){
@@ -2407,6 +2548,7 @@ function initManualPlanSave(){
 
 function renderPlanner(items=radarData()){
  if(!plannerWeek)plannerWeek=monday(today());$('planWeek').value=plannerWeek;renderManualPlanBackups();
+ renderStudyRoadmapPanel();
  const days=datesBetween(plannerWeek,add(plannerWeek,6)),radar=new Set(items.filter(x=>x.level!=='balanced').map(x=>x.key)),counts={total:0,geo:0,physics:0,chem:0,bio:0,mat:0,other:0};
  for(const s of days)for(const k of tasks(s)){const subject=radarSubject(planSlotBase(k));counts.total++;if(Object.hasOwn(counts,subject)&&subject!=='total'&&subject!=='other')counts[subject]++;else counts.other++}
  $('planSummary').innerHTML=statHTML('Planlanan ana oturum',counts.total)+statHTML('Geometri',counts.geo)+statHTML('Fizik',counts.physics)+statHTML('Kimya',counts.chem)+statHTML('Biyoloji',counts.bio)+statHTML('TYT Matematik',counts.mat)+statHTML('Diğer',counts.other);
@@ -2418,7 +2560,7 @@ function renderPlanner(items=radarData()){
   keys.forEach((k,index)=>{const base=planSlotBase(k),row=document.createElement('div');row.className='planRow';const label=document.createElement('span');label.className='planName';label.textContent=planSlotName(s,k)+' · '+taskXP(s,k)+' XP';row.append(label);
    if(radar.has(radarSubject(base))){const tag=document.createElement('small');tag.className='radarTag';tag.textContent='⚠️ Radarda';row.append(tag)}
    const swap=currentSwap(s);if(swap?.outKey===k){const tag=document.createElement('small');tag.className='swapTag';tag.textContent='↔ '+EXTRA_NAMES[swap.inKey]+' olarak çalışılacak';row.append(tag)}
-   for(const [text,disabled,action] of [['↑',index===0,()=>{const next=[...keys];[next[index-1],next[index]]=[next[index],next[index-1]];setDayPlan(s,next)}],['↓',index===keys.length-1,()=>{const next=[...keys];[next[index+1],next[index]]=[next[index],next[index+1]];setDayPlan(s,next)}],['Kaldır',false,()=>removePlannedLesson(s,k)]]){const button=document.createElement('button');button.textContent=text;button.setAttribute('aria-label',planSlotName(s,k)+' '+text);button.disabled=!editable||disabled||(s<today()&&text!=='Kaldır')||(text==='Kaldır'&&(completedPlanSlot(s,k)||!!outgoingTransfer(s,k)||currentSwap(s)?.outKey===k));button.onclick=action;row.append(button)}card.append(row);appendPlanNoteEditor(card,s,k);
+   for(const [text,disabled,action] of [['↑',index===0,()=>{const next=[...keys];[next[index-1],next[index]]=[next[index],next[index-1]];setDayPlan(s,next)}],['↓',index===keys.length-1,()=>{const next=[...keys];[next[index+1],next[index]]=[next[index],next[index+1]];setDayPlan(s,next)}],['Kaldır',false,()=>removePlannedLesson(s,k)]]){const button=document.createElement('button');button.textContent=text;button.setAttribute('aria-label',planSlotName(s,k)+' '+text);button.disabled=!editable||disabled||(s<today()&&text!=='Kaldır')||(text==='Kaldır'&&(completedPlanSlot(s,k)||!!outgoingTransfer(s,k)||!!sourceSchedule(s,k)||currentSwap(s)?.outKey===k||studyRemovalBlocked(s,[k])));button.onclick=action;row.append(button)}card.append(row);appendPlanNoteEditor(card,s,k);
   });
   card.append(renderSourcePlanAdd(s,editable));const add=document.createElement('div');add.className='planAdd';const select=document.createElement('select');select.setAttribute('aria-label',s+' eklenecek ders');
   const used=new Set(keys.map(planSlotBase));let availableCount=0;
@@ -2862,8 +3004,8 @@ function shuffledVaultReady(items){
 }
 
 
-function sourceNormalizeUnit(u){return ['page','question'].includes(u)?u:'test'}
-function sourceUnitLabel(book){return {test:'test',page:'sayfa',question:'soru'}[sourceNormalizeUnit(book?.progressUnit)]}
+function sourceNormalizeUnit(u){return ['page','question','section'].includes(u)?u:'test'}
+function sourceUnitLabel(book){return {test:'test',page:'sayfa',question:'soru',section:'bölüm'}[sourceNormalizeUnit(book?.progressUnit)]}
 function sourceNeedsMigration(raw){return Array.isArray(raw?.books)&&raw.books.some(b=>b&&!b.sourceTrack)}
 function normalizeSourceTrack(raw,completed,total){
  const max=Number(total)||0,base=raw&&Number.isInteger(raw.base)?Math.max(0,Math.min(max,raw.base)):completed;
@@ -2968,7 +3110,7 @@ function renderSourceProgress(){
  const details=document.createElement('details'),sm=document.createElement('summary');details.className='sourceProgressEdit';sm.textContent=pct===null?'Takibi başlat':'İlerlemeyi düzenle';details.append(sm);
  const grid=document.createElement('div');grid.className='formGrid';
  function field(label,input){const l=document.createElement('label');l.textContent=label;input.disabled=COACH_MODE;l.append(input);grid.append(l)}
- const unit=document.createElement('select');for(const [k,v] of [['test','Test'],['page','Sayfa'],['question','Soru']])unit.add(new Option(v,k));unit.value=book.progressUnit;field('Birim',unit);
+ const unit=document.createElement('select');for(const [k,v] of [['test','Test'],['page','Sayfa'],['question','Soru'],['section','Bölüm']])unit.add(new Option(v,k));unit.value=book.progressUnit;field('Birim',unit);
  const total=document.createElement('input');total.type='number';total.min='1';total.value=book.totalUnits||'';field('Toplam',total);
  const completed=document.createElement('input');completed.type='number';completed.min='0';completed.value=book.completedUnits;field('Tamamlanan',completed);details.append(grid);
  if(!COACH_MODE){const b=document.createElement('button');b.type='button';b.textContent='İlerlemeyi kaydet';b.onclick=()=>updateVaultBookProgress(book.id,{completed:Number(completed.value),total:Number(total.value),unit:unit.value});details.append(b)}

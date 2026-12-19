@@ -243,6 +243,58 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Bölüm / sayfa kurtarma merkezi (V3.92)
+
+Plan → **Bölüm ve sayfa planı** iki çalışma türünü destekler:
+
+- **Bölüm → test:** Konu anlatımı kaynağını `Bölüm`, aynı dersteki soru
+  bankasını `Sayfa` biriminde tanımla. Örneğin Fonksiyonlar için 6 bölüm,
+  her bölüm için en az 1 test sayfası ve isteğe bağlı konu sayfa aralığı gir.
+  Başlangıçtan itibaren günde bir bölüm ve testi yerleşir; biletli günler atlanır.
+  Bölüm bitmeden testi, test bitmeden sonraki bölümü kaydedemezsin. Testte
+  ilerleme varken önceki bölüm geri alınamaz. Başlanmamış konular üst panelden
+  topluca silinebilir; bağımlılıkları kıran tekil silmeler engellenir.
+- **Bağımsız sayfa:** Mevcut kaynak ekleme akışını kullanır, bölüm şartı yoktur.
+  Plan notuna sayfa aralığı eklenebilir. Eski sayfa görevleri de bu grupta görünür.
+
+Günlük → **Kurtarma merkezi** bağlantılı konuları, bağımsız sayfaları,
+önceki aktarım/zincirleri ve hocaya bırakılanları ayrı gösterir. **Kalan yükü
+dağıt** ile tarih aralığını seç, gün gün yükü incele ve onayla. Varsayılan aralık
+önümüzdeki 6 gündür; en fazla 60 gün seçilebilir. 4 sayfa / 6 uygun gün,
+1+1+1+1+0+0 olarak dağıtılır. Bağlantılı konular bölüm/test sırasıyla, her
+bölüm ve testi aynı güne yerleşecek şekilde dağıtılır. Sığmazsa aralık uzatılır;
+biletli günler atlanır. Yeni miktar dağıtımı eski perşembe zincir sınırına bağlı değildir.
+
+Günlükte **Bugüne dağıtılan çalışmalar** üzerinden yalnız o günün payı
+kaydedilir. Toplam kaynak hedefi, tamamlanan miktarlar, kitap rezervasyonu,
+notlar ve kronometre kayıtları korunur. Kronometrede bu paylar aynı altyapıyı
+kullanır; süre tutmak XP veya tamamlanma üretmez.
+
+Dağıtım asıl `sourcePlans[day|slot]` kaydını kopyalamaz. `sourceXPBudgets`
+ile asıl XP payı sabitlenir, kazanılan XP mevcut sistemdeki gibi kaynak güne
+yazılır; ikinci XP verilmez. Hedef günün Rank/plan uyumuna yalnız o günün
+payının XP ağırlığı girer. Kaynak günün eski Rank kuralı korunur: asıl görev
+bitene kadar eksik kalır. Yeniden dağıtım yalnız kalan miktarı taşır; geçmiş
+payların kotası/sonucu (yapılmamış paylar dahil) sabit geçmiş kaydı olarak kalır.
+Bugünün payına başlanmışsa kalan dağıtım yarından başlatılmalıdır.
+
+Eski kayıtlar otomatik dönüştürülmez. Yeni `sourceSchedules` haritası `{}`
+varsayılır; bölüm bilgileri isteğe bağlı `sourcePlans[*].study` metadatasıdır.
+LocalStorage anahtarı, Supabase RPC'leri ve schema değişmez. Tam JSON
+export/import ve mevcut state sync yeni alanları taşır. Haftalık güvenli
+kayıtlar da dağıtım metadatasını içerir; kısmi haftalık geri yükleme bağlantılı
+konuları ve çalışılmış günleri korur. Tam geri yükleme için tam JSON yedeği
+kullanılır. Koç tüm paneli görebilir, veri değiştiremez.
+
+```sh
+python tests/test_recovery_distribution.py --supabase-js /path/to/supabase-browser.js
+python tests/test_recovery_ui.py --supabase-js /path/to/supabase-browser.js
+```
+
+Testler sentetik kayıtlar ve mocked cloud RPC'leri kullanır; gerçek öğrenci
+kayıtlarına dokunmaz. Dağıtım/yeniden dağıtım, gün kotası, bağımlılık ve geri
+alma, XP/Rank, geçmiş kotalar, JSON/reload, koç modu ve 360px ekran kontrol edilir.
+
 ## Remove unfinished tasks from a started source group (V3.91)
 
 An unfinished Plan task can be removed even after another task in the same
