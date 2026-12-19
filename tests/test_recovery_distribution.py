@@ -1,4 +1,4 @@
-"""Source recovery allocations and section -> test roadmaps, with isolated data."""
+"""Source recovery allocations for classic tasks, with isolated data."""
 import argparse, copy, functools, http.server, json, shutil, threading, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -211,104 +211,17 @@ try:
         assert snapshot(legacy)==legacy_before
         print('PASS: legacy chain candidates, preview and commit reject quantity schedules without changing transfers/state or counting XP twice.')
 
-        linked=context(browser,fixture)
-        before=snapshot(linked)
-        invalid=copy.deepcopy(roadmap);invalid['sections'][0]['tests']=-1
-        assert linked.evaluate('p=>createStudyRoadmap(p)',invalid) is False
-        assert snapshot(linked)==before
-        assert linked.evaluate('p=>createStudyRoadmap(p)',roadmap) is True
-        records=linked.evaluate('Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key,p])=>({key,...p}))')
-        assert len(records)==4
-        lesson1=next(x for x in records if x['study']['section']==1 and x['study']['role']=='lesson')
-        test1=next(x for x in records if x['study']['section']==1 and x['study']['role']=='test')
-        lesson2=next(x for x in records if x['study']['section']==2 and x['study']['role']=='lesson')
-        test2=next(x for x in records if x['study']['section']==2 and x['study']['role']=='test')
-        assert lesson1['unit']=='section' and lesson1['target']==1 and lesson1['study']['pages']=='1–4'
-        assert test1['unit']=='page' and test1['target']==2
-        assert len({x['study']['id'] for x in records})==1
-        assert not set(x['key'] for x in records).intersection(linked.evaluate('recoveryCandidates(recoverySeed("2026-12-13","geo")).map(x=>x.key)'))
-        linked_preview=distribute(linked,[x['key'] for x in records],NEXT,'2026-12-18')
-        assert linked_preview['linked'] and sum(x['amount'] for x in linked_preview['entries'])==5
-        assert {x['day'] for x in linked_preview['entries'] if x['key'] in [lesson1['key'],test1['key']]}=={NEXT}
-        assert {x['day'] for x in linked_preview['entries'] if x['key'] in [lesson2['key'],test2['key']]}=={'2026-12-18'}
-        assert linked.evaluate('p=>scheduleSourceDistribution(p)',linked_preview) is True
-        assert len(snapshot(linked)['sourcePlans'])==len(before['sourcePlans'])+4
-        go_day(linked,1)
-        assert source_change(linked,test1['key'],1,NEXT) is False
-        assert source_change(linked,lesson1['key'],1,NEXT) is True
-        assert source_change(linked,test1['key'],1,NEXT) is True
-        assert source_change(linked,lesson1['key'],-1,NEXT) is False
-        assert source_change(linked,test1['key'],1,NEXT) is True
-        go_day(linked,4)
-        assert source_change(linked,test2['key'],1,'2026-12-18') is False
-        assert source_change(linked,lesson2['key'],1,'2026-12-18') is True
-        assert source_change(linked,test2['key'],1,'2026-12-18') is True
-        assert linked.evaluate('vaultBook("lesson").completedUnits')==2
-        assert linked.evaluate('vaultBook("test").completedUnits')==3
-        linked_saved=snapshot(linked);linked.reload(wait_until='networkidle');assert snapshot(linked)==linked_saved
-        restore_json(linked,linked_saved)
-        no_overflow(linked)
-        print('PASS: section roadmaps retain optional page ranges, valid nonnegative test target, lesson/test/next section order; dependency undo blocked, correct source progress and persistence.')
-
-        six=context(browser,fixture)
-        six_plan=copy.deepcopy(roadmap);six_plan['sections']=[{'pages':'','tests':1} for _ in range(6)]
-        assert six.evaluate('p=>createStudyRoadmap(p)',six_plan) is True
-        six_keys=six.evaluate('Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key)')
-        six_preview=distribute(six,six_keys,NEXT,'2026-12-20')
-        lesson_days={}
-        for entry in six_preview['entries']:
-            plan=six.evaluate('key=>state.sourcePlans[key]',entry['key'])
-            if plan['study']['role']=='lesson':lesson_days[entry['day']]=lesson_days.get(entry['day'],0)+1
-            assert entry['day']>=entry['key'].split('|')[0]
-        assert lesson_days=={'2026-12-15':2,'2026-12-18':2,'2026-12-19':1,'2026-12-20':1}
-        for section in range(1,7):
-            dates={e['day'] for e in six_preview['entries'] if six.evaluate('key=>state.sourcePlans[key].study.section',e['key'])==section}
-            assert len(dates)==1
-        released=context(browser,fixture);six_plan['start']=NEXT
-        assert released.evaluate('p=>createStudyRoadmap(p)',six_plan) is True
-        released_keys=released.evaluate('Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key)')
-        released_preview=distribute(released,released_keys,DAY,'2026-12-20')
-        assert sum(e['amount'] for e in released_preview['entries'])==12
-        assert all(e['day']>=e['key'].split('|')[0] for e in released_preview['entries'])
-        assert not {'2026-12-14','2026-12-16','2026-12-17'}.intersection(e['day'] for e in released_preview['entries'])
-        assert released.evaluate('sourceDistributionPreview(Object.entries(state.sourcePlans).filter(([,p])=>p.study).map(([key])=>key),today(),today()).error')
-        print('PASS: linked section/test pairs favor intensive days without splitting pairs, breaking order or scheduling before original dates; unused early capacity moves later and impossible ranges fail safely.')
-
-        mixed_fixture=copy.deepcopy(fixture);mixed_fixture['weekPlans'][DAY][DAY]=['geo']
-        mixed=context(browser,mixed_fixture)
-        one=copy.deepcopy(roadmap);one['sections']=one['sections'][:1]
-        assert mixed.evaluate('p=>createStudyRoadmap(p)',one) is True
-        course_id=mixed.evaluate('Object.values(state.sourcePlans).find(p=>p.study).study.id')
-        # Complete the unrelated ordinary task after its share was split by the roadmap.
-        mixed.evaluate('state.checks[checkKey(today(),"geo")]=true;save();render()')
-        mixed_before=snapshot(mixed);mixed_share=mixed.evaluate('taskXP(today(),"geo")');mixed_earned=mixed.evaluate('baseEarned()')
-        assert mixed_share<mixed.evaluate('xpFor(today(),"geo")')
-        accept_dialog=False
-        assert mixed.evaluate('id=>removeStudyRoadmap(id)',course_id) is False
-        assert snapshot(mixed)==mixed_before
-        accept_dialog=True
-        assert mixed.evaluate('id=>removeStudyRoadmap(id)',course_id) is True
-        assert mixed.evaluate('plannedTasks(today())')==['geo']
-        assert mixed.evaluate('taskXP(today(),"geo")')==mixed_share
-        assert mixed.evaluate('baseEarned()')==mixed_earned
-        assert mixed.evaluate('Object.values(state.sourcePlans).some(p=>p.study)') is False
-        for field in ['studyTimer','questionVault','checks','rewardBuys','chestClaims']:
-            assert snapshot(mixed)[field]==mixed_before[field],field
-        print('PASS: atomic roadmap removal cancel is exact; removing unstarted course beside progressed same-subject task preserves original earned XP/share and histories.')
-
         cloud=copy.deepcopy(fixture)
         owner=context(browser,owner=True)
-        assert owner.evaluate('p=>createStudyRoadmap(p)',roadmap) is True
         owner_preview=distribute(owner,[ORIGIN+'|geo'])
         assert owner.evaluate('p=>scheduleSourceDistribution(p)',owner_preview) is True
         owner.clock.run_for(1000)
         expect(owner.locator('#cloudStatus')).to_have_text('Kaydedildi')
-        assert cloud['sourceSchedules'] and any(x.get('study') for x in cloud['sourcePlans'].values())
+        assert cloud['sourceSchedules'] and cloud['sourcePlans']
         second=context(browser,owner=True)
         assert second.evaluate('state.sourceSchedules')==cloud['sourceSchedules']
         assert second.evaluate('state.sourcePlans')==cloud['sourcePlans']
         coach=context(browser,coach=True);coach.clock.run_for(1);coach_before=snapshot(coach)
-        assert coach.evaluate('p=>createStudyRoadmap(p)',roadmap) is False
         assert coach.evaluate('p=>scheduleSourceDistribution(p)',owner_preview) is False
         assert source_change(coach,ORIGIN+'|geo',1,DAY) is False
         assert snapshot(coach)==coach_before
@@ -317,7 +230,7 @@ try:
                 item.locator(f'[data-tab="{tab}"]').click();no_overflow(item)
         assert not errors,errors
         assert 'get_yks_rpg_owner_state' in calls and 'save_yks_rpg_state' in calls and 'get_yks_rpg_coach_state' in calls
-        print('PASS: mocked existing cloud RPC/second device carry schedules+section metadata, coach read-only, 360px daily/plan/source tabs and no JavaScript errors.')
+        print('PASS: mocked existing cloud RPC/second device carry schedules, coach read-only, 360px daily/plan/source tabs and no JavaScript errors.')
         browser.close()
 finally:
     for ctx in contexts:

@@ -9,12 +9,12 @@ root=Path(__file__).resolve().parents[1];cdn='https://cdn.jsdelivr.net/npm/@supa
 library=args.supabase_js.read_bytes() if args.supabase_js else urllib.request.urlopen(cdn,timeout=30).read()
 KEY='yks-xp-final-v1';DAY='2026-12-14';PAST='2026-12-13';NEXT='2026-12-15';TOKEN='synthetic-source-binding-owner-1234567'
 NOW=datetime(2026,12,14,6,tzinfo=timezone.utc)
-def book(id,unit='section',subject='geo',completed=0):
+def book(id,unit='page',subject='geo',completed=0):
     return {'id':id,'name':id.upper(),'subject':subject,'progressUnit':unit,'totalUnits':12,'completedUnits':completed,'createdAt':PAST,
             'progressUpdatedAt':DAY,'sourceTrack':{'base':0,'baseDay':PAST,'days':{DAY:completed} if completed else {}}}
 fixture={'checks':{'2026-10-05|tyt':True,'2026-12-12|extra:bio':True},'rests':{},'balanceReset':{'id':'2026-12-17-balance-only','offset':0},
  'weekPlans':{'2026-12-07':{PAST:['geo']},DAY:{DAY:['geo'],NEXT:['geo']}},'planNotes':{DAY:{'geo':'Fonksiyonlar konu anlatımı'},PAST:{'geo':'Eski plan notu'}},
- 'questionVault':{'books':[book('lesson'),book('pages','page'),book('other','section','physics')],'questions':[]},
+ 'questionVault':{'books':[book('lesson'),book('pages','page'),book('other','page','physics')],'questions':[]},
  'studyTimer':{'running':None,'sessions':[{'id':'kept-timer','day':DAY,'startedAt':DAY+'T06:00:00Z','endedAt':DAY+'T06:10:00Z','seconds':600,'label':'Geometri','taskKey':'geo'}]}}
 accept_dialog=True;cloud=copy.deepcopy(fixture);contexts=[];errors=[];calls=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -51,23 +51,23 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture);before=state(page);before_game=game(page)
-        expect(page).to_have_title('YKS RPG V3.97');row(page).get_by_role('button',name='📚 Kaynak / bölüm bağla',exact=True).click()
-        modal=page.locator('dialog[open]');expect(modal).to_contain_text('Göreve kaynak / bölüm bağla')
+        expect(page).to_have_title('YKS RPG V3.98');row(page).get_by_role('button',name='📚 Kaynak bağla',exact=True).click()
+        modal=page.locator('dialog[open]');expect(modal).to_contain_text('Göreve kaynak bağla')
         assert modal.get_by_label('Kaynak',exact=True).locator('option[value="other"]').count()==0
-        modal.get_by_label('Kaynak',exact=True).select_option('pages');expect(modal.get_by_label('Hedef sayfa',exact=True)).to_have_value('1')
-        modal.get_by_label('Kaynak',exact=True).select_option('lesson');modal.get_by_label('Bölüm sayısı',exact=True).fill('6');no_overflow(page)
+        modal.get_by_label('Kaynak',exact=True).select_option('pages');modal.get_by_role('button',name='Sayfa',exact=True).click();expect(modal.get_by_label('Hedef adet',exact=True)).to_have_value('1')
+        modal.get_by_label('Kaynak',exact=True).select_option('lesson');modal.get_by_role('button',name='Sayfa',exact=True).click();modal.get_by_label('Hedef adet',exact=True).fill('6');no_overflow(page)
         modal.get_by_role('button',name='Vazgeç',exact=True).click();assert state(page)==before
-        row(page).get_by_role('button',name='📚 Kaynak / bölüm bağla',exact=True).click();modal=page.locator('dialog[open]')
-        modal.get_by_label('Kaynak',exact=True).select_option('lesson');modal.get_by_label('Bölüm sayısı',exact=True).fill('6')
+        row(page).get_by_role('button',name='📚 Kaynak bağla',exact=True).click();modal=page.locator('dialog[open]')
+        modal.get_by_label('Kaynak',exact=True).select_option('lesson');modal.get_by_role('button',name='Sayfa',exact=True).click();modal.get_by_label('Hedef adet',exact=True).fill('6')
         accept_dialog=False;modal.get_by_role('button',name='Kaynağı göreve bağla',exact=True).click();assert state(page)==before
         accept_dialog=True;modal.get_by_role('button',name='Kaynağı göreve bağla',exact=True).click();expect(page.locator('dialog[open]')).to_have_count(0)
-        attached=state(page);assert attached['sourcePlans'][DAY+'|geo']=={'bookId':'lesson','bookName':'LESSON','unit':'section','target':6,'days':{}}
+        attached=state(page);assert attached['sourcePlans'][DAY+'|geo']=={'bookId':'lesson','bookName':'LESSON','unit':'page','target':6,'days':{}}
         assert page.evaluate('plannedTasks(today())')==['geo'];assert game(page)==before_game
         for field in ['weekPlans','checks','planNotes','questionVault','studyTimer','rewardBuys','chestClaims']:
             assert attached[field]==before[field],field
         assert page.evaluate('taskXP(today(),"geo")')==125
         assert attached['manualPlanBackups'][0]['sources']=={}
-        expect(row(page)).to_contain_text('6 bölüm');no_overflow(page)
+        expect(row(page)).to_contain_text('6 sayfa');no_overflow(page)
         page.reload(wait_until='networkidle');assert state(page)==attached;plan(page)
         page.locator('[data-tab="backupTab"]').click()
         with page.expect_download() as d:page.locator('#export').click()
@@ -82,10 +82,10 @@ try:
         assert page.evaluate('taskEarnedXP(today(),"geo")')==20
         progressed=state(page);assert page.evaluate('detachSourcePlan(today(),"geo")') is False;assert state(page)==progressed
         expect(row(page).get_by_role('button',name='Kaynağı ayır',exact=True)).to_be_disabled()
-        print('PASS: actual source/section binding UI filters subject and unit, cancel is exact; same slot/XP/Rank/Boss/streak/quest/notes/timers retained; undo before progress, 1/6 section progress, reload and JSON.')
+        print('PASS: actual source/page binding UI filters subject and unit, cancel is exact; same slot/XP/Rank/Boss/streak/quest/notes/timers retained; undo before progress, 1/6 page progress, reload and JSON.')
 
         mixed_fixture=copy.deepcopy(fixture);mixed_fixture['weekPlans'][DAY][DAY]=['geo','geo~2'];mixed_fixture['questionVault']['books'].append(book('started',completed=1))
-        mixed_fixture['sourcePlans']={DAY+'|geo':{'bookId':'started','bookName':'STARTED','unit':'section','target':2,'days':{DAY:1}}}
+        mixed_fixture['sourcePlans']={DAY+'|geo':{'bookId':'started','bookName':'STARTED','unit':'page','target':2,'days':{DAY:1}}}
         mixed=context(browser,mixed_fixture);mixed_before=game(mixed);shares=mixed.evaluate('[taskXP(today(),"geo"),taskXP(today(),"geo~2")]')
         assert mixed.evaluate('bindSourcePlan(today(),"geo~2","lesson",4)') is True
         assert mixed.evaluate('[taskXP(today(),"geo"),taskXP(today(),"geo~2")]')==shares and game(mixed)==mixed_before
@@ -98,21 +98,21 @@ try:
         preview=old.evaluate('sourceDistributionPreview(["2026-12-13|geo"],"2026-12-15","2026-12-20")');assert not preview.get('error') and sum(e['amount'] for e in preview['entries'])==4
         print('PASS: attaching/detaching beside a started same-unit source freezes all original XP shares; past unfinished slots retain history and enter weighted recovery without added slots.')
 
-        creation=context(browser,fixture);row(creation).get_by_role('button',name='📚 Kaynak / bölüm bağla',exact=True).click()
-        creation.locator('dialog[open]').get_by_role('button',name='＋ Bölüm kaynağı tanımla',exact=True).click();modal=creation.locator('dialog[open]')
-        expect(modal.get_by_label('Ders',exact=True)).to_have_value('geo');expect(modal.get_by_label('Birim',exact=True)).to_have_value('section')
-        modal.get_by_label('Kaynak adı',exact=True).fill('Yeni Bölüm Kitabı');modal.get_by_label('Toplam',exact=True).fill('6');no_overflow(creation)
+        creation=context(browser,fixture);row(creation).get_by_role('button',name='📚 Kaynak bağla',exact=True).click()
+        creation.locator('dialog[open]').get_by_role('button',name='＋ Kaynak tanımla',exact=True).click();modal=creation.locator('dialog[open]')
+        expect(modal.get_by_label('Ders',exact=True)).to_have_value('geo');expect(modal.get_by_label('Birim',exact=True)).to_have_value('test')
+        modal.get_by_label('Birim',exact=True).select_option('page');modal.get_by_label('Kaynak adı',exact=True).fill('Yeni Sayfa Kitabı');modal.get_by_label('Toplam',exact=True).fill('6');no_overflow(creation)
         modal.get_by_role('button',name='Kaynağı kaydet',exact=True).click();modal=creation.locator('dialog[open]')
-        expect(modal).to_contain_text('Göreve kaynak / bölüm bağla');expect(modal.get_by_label('Bölüm sayısı',exact=True)).to_have_value('1')
+        expect(modal).to_contain_text('Göreve kaynak bağla');expect(modal.get_by_label('Hedef adet',exact=True)).to_have_value('1')
         new_id=modal.get_by_label('Kaynak',exact=True).input_value();assert new_id
-        modal.get_by_label('Bölüm sayısı',exact=True).fill('2');modal.get_by_role('button',name='Kaynağı göreve bağla',exact=True).click()
+        modal.get_by_role('button',name='Sayfa',exact=True).click();modal.get_by_label('Hedef adet',exact=True).fill('2');modal.get_by_role('button',name='Kaynağı göreve bağla',exact=True).click()
         assert creation.evaluate('sourcePlan(today(),"geo").bookId')==new_id
         source_form=creation.locator(f'.planCard[data-date="{NEXT}"] .sourcePlanAdd')
-        source_form.get_by_label('Kaynak seç',exact=True).select_option('lesson');source_form.get_by_role('button',name='Sayfa / adet',exact=True).click();source_form.get_by_label('Hedef birimi',exact=True).select_option('section');expect(source_form.get_by_label('Hedef adet',exact=True)).to_have_value('1')
+        source_form.get_by_label('Kaynak seç',exact=True).select_option('lesson');source_form.get_by_role('button',name='Sayfa',exact=True).click();expect(source_form.get_by_label('Hedef adet',exact=True)).to_have_value('1')
         source_form.get_by_label('Hedef adet',exact=True).fill('2');source_form.get_by_role('button',name='Kaynak görevini ekle',exact=True).click()
-        assert creation.evaluate('sourcePlan("2026-12-15","geo~2").unit')=='section'
+        assert creation.evaluate('sourcePlan("2026-12-15","geo~2").unit')=='page'
         no_overflow(creation);creation.set_viewport_size({'width':1280,'height':900});no_overflow(creation)
-        print('PASS: new-section-source shortcut preselects subject/unit and returns to binding; standalone source form exposes Bölüm sayısı; 360px and desktop fit.')
+        print('PASS: new-source shortcut preselects subject/unit and returns to binding; standalone source form exposes Hedef adet; 360px and desktop fit.')
 
         guards=context(browser,fixture);guard_before=state(guards)
         assert guards.evaluate('bindSourcePlan(today(),"geo","other",2)') is False
@@ -122,10 +122,10 @@ try:
         assert guards.evaluate('bindSourcePlan(today(),"geo","lesson",2)') is False and state(guards)==guard_before
         cloud=copy.deepcopy(fixture);owner=context(browser,owner=True)
         assert owner.evaluate('bindSourcePlan(today(),"geo","lesson",3)') is True;owner.clock.run_for(1000)
-        expect(owner.locator('#cloudStatus')).to_have_text('Kaydedildi');assert cloud['sourcePlans'][DAY+'|geo']['unit']=='section'
+        expect(owner.locator('#cloudStatus')).to_have_text('Kaydedildi');assert cloud['sourcePlans'][DAY+'|geo']['unit']=='page'
         second=context(browser,owner=True);assert second.evaluate('state.sourcePlans')==cloud['sourcePlans']
         coach=context(browser,coach=True);coach.clock.run_for(1);coach_before=state(coach)
-        expect(row(coach)).to_contain_text('3 bölüm');assert coach.locator('.sourceBindingBtn').count()==0
+        expect(row(coach)).to_contain_text('3 sayfa');assert coach.locator('.sourceBindingBtn').count()==0
         assert coach.evaluate('bindSourcePlan(today(),"geo","lesson",2)') is False
         assert coach.evaluate('detachSourcePlan(today(),"geo")') is False and state(coach)==coach_before
         for pg in [owner,second,coach]:no_overflow(pg)
