@@ -63,9 +63,9 @@ try:
         ctx,page=context(browser)
         assert page.evaluate('dayHasTransfer(today())') is True
         before=read(page);earned=page.evaluate('taskEarnedXP(today(),"physics")');before_messages=len(messages)
-        f=select(page);m=chapter(page,f,0)
+        f=select(page);m=chapter(page,f,-1)
         m.get_by_role('button',name='Planı oluştur').click()
-        expect(m.get_by_role('alert')).to_contain_text('en az 1 çözüm hedefi')
+        expect(m.get_by_role('alert')).to_contain_text('0–10000 arasında')
         assert len(messages)==before_messages and read(page)==before
         m.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('4')
         m.get_by_role('button',name='Planı oluştur').click()
@@ -126,6 +126,63 @@ try:
         saved=read(page);page.reload(wait_until='networkidle');assert read(page)==saved
         no_overflow(page);ctx.close()
         print('PASS: source chapter works with an ordinary page-based book, lesson does not consume a page and tests update exactly the planned amount; reload stable.')
+
+        # Screenshot scenario: first two chapters already finished; retain original numbering.
+        ctx,page=context(browser)
+        before=read(page);m=chapter(page,select(page));m.get_by_label('Bölüm sayısı',exact=True).fill('5')
+        m.get_by_label('Çözüm birimi',exact=True).select_option('test')
+        for section,count in enumerate([0,0,3,1,4],1):
+            m.get_by_label(f'{section}. bölüm test sayısı',exact=True).fill(str(count))
+            if section<=2:m.get_by_label(f'{section}. bölüm konusu önceden tamamlandı',exact=True).check()
+        expect(m.locator('.studySectionFinished')).to_have_count(2);no_overflow(page)
+        m.get_by_role('button',name='Planı oluştur').click();expect(page.locator('dialog[open]')).to_have_count(0)
+        items=source_plans(page);assert len(items)==6 and [x['study']['section'] for x in items]==[3,3,4,4,5,5]
+        assert all(x['study']['priorSections']==[1,2] for x in items)
+        assert [x['key'].split('|')[0] for x in items]==[DAY,DAY,'2026-12-20','2026-12-20','2026-12-21','2026-12-21']
+        assert [x['target'] for x in items if x['study']['role']=='test']==[3,1,4]
+        assert [x['study']['prerequisite'] for x in items]==['']+[x['key'] for x in items[:-1]]
+        assert read(page)['questionVault']==before['questionVault'] and read(page)['checks']==before['checks']
+        assert page.evaluate('baseEarned()')==page.evaluate('taskEarnedXP(today(),"physics")')
+        overview=page.locator('#studyRoadmapPanel');overview.locator('summary').click()
+        expect(overview).to_contain_text('✓ 1. bölüm');expect(overview).to_contain_text('✓ 2. bölüm')
+        expect(overview).to_contain_text('Önceden tamamlandı')
+        preview=page.evaluate('keys=>sourceDistributionPreview(keys,today(),"2026-12-25")',[x['key'] for x in items]);assert not preview.get('error'),preview
+        saved=read(page);page.reload(wait_until='networkidle');assert read(page)==saved
+        ctx.close()
+        print('PASS: five chapters with 1–2 already complete and 3/1/4 tests create only chapters 3–5, exact numbering, no fake days or XP, dependencies, weighted recovery, reload and visible previous completion.')
+        # Zero-test lesson only and already-finished topic test only; converted original must restore.
+        ctx,page=context(browser);before=read(page)
+        xp=page.evaluate('taskXP(today(),"bio")')
+        config={'independent':True,'subject':'bio','title':'Tamamlanmış adımlar','start':DAY,'slot':'bio','testUnit':'test','sections':[
+            {'topicDone':True,'tests':0},{'topicDone':True,'tests':3},{'tests':0}]}
+        assert page.evaluate('c=>createStudyRoadmap(c)',config)
+        items=source_plans(page);assert [(x['study']['section'],x['study']['role']) for x in items]==[(2,'test'),(3,'lesson')]
+        assert items[0]['key']==DAY+'|bio' and items[0]['study']['reused'] and items[0]['study']['topicDone']
+        assert page.evaluate('taskXP(today(),"bio")')==xp
+        assert read(page)['planNotes'][DAY]['bio']==before['planNotes'][DAY]['bio']
+        assert items[1]['study']['prerequisite']==items[0]['key']
+        saved=read(page);page.reload(wait_until='networkidle');assert read(page)==saved
+        assert page.evaluate('id=>removeStudyRoadmap(id)',items[0]['study']['id'])
+        assert slots(page)==['bio','physics'] and page.evaluate('taskXP(today(),"bio")')==xp
+        assert read(page)['planNotes']==before['planNotes'] and read(page)['questionVault']==before['questionVault']
+        held=read(page);all_done=copy.deepcopy(config);all_done['sections']=[{'topicDone':True,'tests':0}]
+        assert not page.evaluate('c=>createStudyRoadmap(c)',all_done) and read(page)==held
+        ctx.close()
+        print('PASS: topic-only and test-only sections preserve ordering; conversion skips already finished sections, restores former task/XP/note, retains metadata on reload; all-done plan rejected without mutation.')
+        # Source chapter capacity and recorded progress exclude prior work.
+        src_fixture=copy.deepcopy(fixture)
+        src_fixture['questionVault']['books'].append({'id':'bio-chapters','name':'Biyoloji konu','subject':'bio','planOnly':True,'progressUnit':'section','totalUnits':3,'completedUnits':2,'createdAt':PREV,'sourceTrack':{'base':2,'baseDay':PREV,'days':{}}})
+        ctx,page=context(browser,src_fixture);before=read(page)
+        config={'primaryBookId':'bio-chapters','testBookId':'bio-pages','title':'Hücre','start':DAY,'testUnit':'page','sections':[{'topicDone':True,'tests':0},{'topicDone':True,'tests':0},{'tests':4}]}
+        assert page.evaluate('c=>createStudyRoadmap(c)',config)
+        items=source_plans(page);assert len(items)==2 and all(x['study']['section']==3 for x in items)
+        assert page.evaluate('sourcePlanReserved("bio-chapters")')==1 and page.evaluate('sourcePlanReserved("bio-pages")')==4
+        assert read(page)['questionVault']==before['questionVault']
+        assert progress(page,items[0]['key'],1) and progress(page,items[1]['key'],4)
+        assert page.evaluate('vaultBook("bio-chapters").completedUnits')==3
+        assert page.evaluate('vaultBook("bio-pages").completedUnits')==4
+        ctx.close()
+        print('PASS: tracked source capacity reserves only remaining chapters and pages, never previously completed counts; source progress changes only when remaining work is logged.')
         assert not errors,errors
         browser.close()
 finally:

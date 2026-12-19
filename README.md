@@ -243,6 +243,22 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Önceden tamamlanmış bölüm ve sıfır çözüm hedefi (V3.97)
+
+Bölüm planında çözüm hedefi artık 0 olabilir. **Konu bitti** seçildiğinde konu
+adımı oluşturulmaz; çözüm hedefi pozitifse sadece test/sayfa görevi eklenir.
+Konu bitti ve çözüm hedefi 0 ise bölüm önceden tamamlanmış sayılır: özgün bölüm
+numarası panelde görünür, fakat yeni görev, XP, tarih, kaynak rezervasyonu veya
+ilerleme kaydı oluşturulmaz. 0 çözüm hedefiyle konu tamamlanmamışsa yalnız konu
+görevi eklenir. Kalan adımlar ilk seçilen günden başlar ve sıralı bağımlılıklarını
+korur. Tamamlanan eski işlemler için XP tekrar hesaplanmaz; mevcut veriler
+otomatik dönüştürülmez. Tüm bölümler önceden tamamlanmışsa yeni plan gerekmez.
+
+Metadata: `study.priorSections` önceki tamamlanmış bölüm numaralarını,
+`study.topicDone` test-only adımda önceki konu tamamlanmasını taşır.
+Mevcut görev dönüştürülürse ilk kalan adım aynı kimliği, XP payını ve notu
+kullanır; başlanmamış dönüşüm kaldırıldığında asıl görev korunur.
+
 ## İsteğe bağlı çalışma türleri (V3.96)
 
 Plan'da hem **Kaynak çalışması** hem **Serbest çalışma** üç bağımsız tür sunar:

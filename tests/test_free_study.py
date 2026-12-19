@@ -70,7 +70,7 @@ try:
         expect(modal.get_by_label('İlk gün',exact=True)).to_be_disabled();expect(modal.get_by_label('Çözüm birimi',exact=True)).to_have_value('page');modal.get_by_label('Çözüm birimi',exact=True).select_option('test')
         assert modal.get_by_label('Konu anlatımı kitabı',exact=True).count()==0
         modal.get_by_label('Konu adı',exact=True).fill('Fonksiyonlar');modal.get_by_label('Bölüm sayısı',exact=True).fill('2')
-        modal.get_by_label('1. bölüm konu sayfaları',exact=True).fill('12–17');modal.get_by_label('1. bölüm test sayısı',exact=True).fill('0')
+        modal.get_by_label('1. bölüm konu sayfaları',exact=True).fill('12–17');modal.get_by_label('1. bölüm test sayısı',exact=True).fill('-1')
         modal.get_by_role('button',name='Planı oluştur',exact=True).click();assert state(page)==before
         modal.get_by_label('1. bölüm test sayısı',exact=True).fill('2');no_overflow(page)
         accept_dialog=False;modal.get_by_role('button',name='Planı oluştur',exact=True).click();assert state(page)==before
@@ -100,7 +100,7 @@ try:
         roundtrip(page);assert len(records(page))==4
         assert not page.evaluate('manualPlanRestorePreview(captureManualPlan(monday(today()))).error')
         no_overflow(page)
-        print('PASS: existing free task becomes ordered chapter/test pairs without books; same original slot/note/timer, unchanged daily XP budget, minimum tests, prerequisites, partial-child undo, no duplicate XP/book rewards, future lock, reload/JSON.')
+        print('PASS: existing free task becomes ordered chapter/test pairs without books; same original slot/note/timer, unchanged daily XP budget, invalid negative targets, prerequisites, partial-child undo, no duplicate XP/book rewards, future lock, reload/JSON.')
 
         fresh_fixture=copy.deepcopy(fixture);fresh_fixture['weekPlans'][DAY][DAY]=[]
         fresh=context(browser,fresh_fixture);card=fresh.locator(f'.planCard[data-date="{DAY}"] .freePlanAdd')

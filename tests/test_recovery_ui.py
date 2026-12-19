@@ -50,16 +50,16 @@ try:
         modal.get_by_label('Test kaynağı (isteğe bağlı)',exact=True).select_option('test')
         modal.get_by_label('Bölüm sayısı',exact=True).fill('2')
         modal.get_by_label('1. bölüm konu sayfaları',exact=True).fill('12–17')
-        modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('0')
+        modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('-1')
         before=page.evaluate('JSON.stringify(state)');modal.get_by_role('button',name='Planı oluştur',exact=True).click()
         assert page.evaluate('JSON.stringify(state)')==before
-        expect(modal.get_by_role('alert')).to_contain_text('en az 1 çözüm hedefi');assert not dialogs
+        expect(modal.get_by_role('alert')).to_contain_text('0–10000 arasında');assert not dialogs
         modal.get_by_label('1. bölüm çözüm testi sayfası',exact=True).fill('2')
         check_width(page);modal.get_by_role('button',name='Planı oluştur',exact=True).click()
         expect(page.locator('dialog[open]')).to_have_count(0)
         expect(panel).to_contain_text('Fonksiyonlar');expect(panel).to_contain_text('12–17')
         assert page.evaluate('Object.values(state.sourcePlans).filter(p=>p.study).length')==4
-        print('PASS: 360px Plan/source selectors include Bölüm; actual roadmap modal rejects zero test pages without mutation, creates two paired sections and preserves optional page ranges.')
+        print('PASS: 360px Plan/source selectors include Bölüm; actual roadmap modal rejects negative test pages without mutation, creates two paired sections and preserves optional page ranges.')
         # Use the original overdue independent page task through its recovery panel.
         page.locator('[data-tab="daily"]').click();hub=page.locator('#recoveryHub');hub.locator('summary').first.click()
         independent=hub.locator('.recoveryItem').filter(has=page.get_by_text('Bağımsız Kaynak · 4 sayfa',exact=True))
