@@ -243,6 +243,25 @@ python tests/test_vault_book_rename.py
 The optional `--supabase-js` argument accepts a local TLS-verified browser
 library. Tests use synthetic records, mocked cloud RPCs and 360px viewports.
 
+## Remove unfinished tasks from a started source group (V3.91)
+
+An unfinished Plan task can be removed even after another task in the same
+subject/source group has started. Removal asks for confirmation and captures a
+weekly plan snapshot first. Remaining task XP shares stay fixed: the removed
+share is not redistributed and previously earned task XP does not increase.
+The source reservation and removed task's plan note are released; book progress,
+source history, timer sessions and claimed rewards are retained. Started,
+completed, swapped and transferred tasks keep their existing deletion guards.
+
+Fixed shares live in the backwards-compatible `sourceXPBudgets` map (default
+`{}`). Full JSON/state sync and manual plan snapshots carry these shares, so
+reload and restoration cannot silently reallocate XP. Groups that have never
+started retain their normal allocation behavior. Coach mode remains read-only.
+
+Run `python tests/test_source_plan_removal.py` with Python Playwright/Chromium;
+`--supabase-js` accepts a local TLS-verified library. The suite uses synthetic
+records, mocked state RPCs and a 360px viewport.
+
 ## Yorum question difficulty (V3.90)
 
 **🟤 Yorum** appears directly above **B · Zor**, below **A · Sağlam**, in every
