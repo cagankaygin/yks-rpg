@@ -53,7 +53,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         ctx,page=context(browser);before=read(page);earned=page.evaluate('taskEarnedXP(today(),"physics")')
-        expect(page).to_have_title('YKS RPG V3.98')
+        expect(page).to_have_title('YKS RPG V3.99')
         assert page.locator('#studyRoadmapPanel,.freeStudyBtn').count()==0
         for source in [False,True]:
             f=form(page,source);assert f.locator('.studyMode button').all_text_contents()==['Normal','Sayfa','Test']

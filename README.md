@@ -1,3 +1,19 @@
+## Plan sahibi kontrolü (V3.99)
+
+Plan’daki Düzenle/Kaldır ve gün/hafta silme işlemleri tamamlanmış, aktarılmış,
+planlanmış miktarı bölünmüş ve geçmiş gün derslerinde de kullanılabilir. Koç
+modu salt okunurdur. Her yapısal değişiklikten önce onay ve haftalık yedek vardır.
+Geçmiş günlerdeki açık plan tercihleri legacyPlanOverrides içinde saklanır; eski
+planlar yalnız sahibi işlem yaptığında değişir.
+Silinen görevin kazanılmış XP’si ve önceki hedef/not/dağıtım kaydı planHistory
+arşivinde kalır; kaynak çözüm geçmişi ve süreler yerinde korunur. Aktif Rank
+ve streak kalan plana göre hesaplanır; alınmış ödüller tekrar verilmez.
+Hedef değişikliğinde önceki ilerleme arşivlenir ve tekrar XP kazanımı önlenir.
+Arşiv Plan’dan görüntülenebilir; JSON, localStorage ve cloud sync ile taşınır.
+Normal / Sayfa / Test arayüzü ve önceden tamamlanmış bölüm bilgileri korunmuştur.
+
+Test: python tests/test_plan_owner_control.py --supabase-js /path/to/supabase-browser.js
+
 # YKS RPG
 
 Single-file study tracker in `index.html`. Serve it from the repository root:
