@@ -1,3 +1,38 @@
+## Sürdürülebilir kurtarma planı (V3.101)
+
+Günlük → Kurtarma merkezi → **Kurtarma planı hazırla** üzerinden Normal,
+sayfa ve test çalışmalarını birlikte seç. İkinci adımda günlük payları
+inceleyip onayla. Normal görev bölünmez; sayfa ve
+testler tam adetlerle dağıtılır. Eksik kalan eski paylar yeniden seçilebilir;
+zaten planlanmış gelecek çalışmalar varsayılan olarak yeniden taşınmaz.
+Kaynağa bağlı olma veya bölüm oluşturma zorunluluğu yoktur.
+
+Her çalışma için dakika/birim tahminini düzenleyebilirsin. Yoğun günler
+Salı/Cuma/Cumartesi/Pazar, hafif günler Çarşamba/Perşembe; Pazartesi ortadır.
+Varsayılan net kapasite 480/240/360 dakika, kurtarma üst sınırı 60/20/40
+dakikadır. Ana plan, diğer dağıtımlar, zorunlu analiz ve kaydedilmiş çalışma
+süreleri bu kapasiteden düşülür. %15 güvenlik payı ve günde en fazla üç
+kurtarma dersi sınırı vardır. Tempo, kapasite, güvenlik payı ve ders sınırı
+ayarlanabilir; tek tek günler kapatılabilir, aralık yedi gün uzatılabilir.
+Biletli günler atlanır. Bunlar tahmindir; XP ağırlığı veya süre ödülü değildir.
+
+Sığmayan paylar `sourceSchedules[key].deferred` içinde bekler; sonraki
+planlamada tekrar seçilebilir. Asıl hedef, kitap rezervasyonu, tamamlanan
+adetler ve XP bütçesi korunur; yeni plan slotu veya ek XP yaratılmaz.
+Bağlantılı görevler önceki görev yerleşmeden dağıtılmaz; tamamlanma ön koşulu
+ayrıca mevcut ilerleme kontrolünde korunur. Eski aktarım/zincir Rank geçmişi
+kendi akışında kalır. Geçmiş günlük kotalar yeniden dağıtımda arşivlenir.
+
+Onay öncesinde haftalık plan yedeği alınır. Son dağıtım aynı gün, ilgili
+çalışmaya başlanmadan ve plan değişmeden geri alınabilir; süreler ve notlar
+silinmez. Değişmiş önizlemeler reddedilir. Tercihler ve güvenli geri alma
+kaydı `recoveryPlanner` alanında yerel/JSON/mevcut cloud state ile taşınır.
+Eski kayıtlar otomatik yeniden dağıtılmaz. Koç görünümü salt okunurdur.
+LocalStorage anahtarı ve Supabase şeması/RPC'leri değişmez.
+
+Testler: `tests/test_sustainable_recovery.py`, `tests/test_recovery_distribution.py`
+ve `tests/test_recovery_ui.py` (Playwright; `--supabase-js /path/to/supabase-browser.js`).
+
 ## Zorunlu analiz: sonuçtan bağımsız sayım (V3.100)
 
 “Çözebildim”, “Kısmen çözebildim” ve “Çözemedim” kayıtlarının tamamı günlük

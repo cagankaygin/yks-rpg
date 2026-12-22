@@ -60,12 +60,13 @@ try:
         expect(modal.locator('.distributionDay').nth(2)).to_contain_text('Yeni pay yok')
         expect(modal.get_by_text('Yeni pay yok',exact=True)).to_have_count(2)
         assert sum(1 for t in modal.locator('.distributionDay').all_text_contents() if '→ 1 sayfa' in t)==4
-        assert modal.locator('.actions').evaluate('(el)=>{const r=el.getBoundingClientRect(),d=el.parentElement.getBoundingClientRect();return r.top>=d.top&&r.bottom<=d.bottom&&r.bottom<=innerHeight}')
+        assert modal.locator(':scope > .actions').evaluate('(el)=>{const r=el.getBoundingClientRect(),d=el.parentElement.getBoundingClientRect();return r.top>=d.top&&r.bottom<=d.bottom&&r.bottom<=innerHeight}')
         check_width(page);before=page.evaluate('JSON.stringify(state)')
         modal.get_by_role('button',name='Vazgeç',exact=True).click();assert page.evaluate('JSON.stringify(state)')==before
         independent.get_by_role('button',name='Kalan yükü dağıt',exact=True).click();modal=page.locator('dialog[open]')
         modal.get_by_label('Başlangıç',exact=True).fill(DAY);modal.get_by_label('Başlangıç',exact=True).dispatch_event('change')
         modal.get_by_label('Bitiş (dahil)',exact=True).fill('2026-12-19');modal.get_by_label('Bitiş (dahil)',exact=True).dispatch_event('change')
+        modal.get_by_role('button',name='Önizlemeyi incele',exact=True).click()
         check_width(page);page.screenshot(path='/tmp/yks-recovery-360.png')
         modal.get_by_role('button',name='Dağılımı onayla',exact=True).click()
         expect(page.locator('dialog[open]')).to_have_count(0)
