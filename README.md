@@ -1,37 +1,20 @@
-## Sürdürülebilir kurtarma planı (V3.101)
+## Sade kurtarma planı (V3.102)
 
-Günlük → Kurtarma merkezi → **Kurtarma planı hazırla** üzerinden Normal,
-sayfa ve test çalışmalarını birlikte seç. İkinci adımda günlük payları
-inceleyip onayla. Normal görev bölünmez; sayfa ve
-testler tam adetlerle dağıtılır. Eksik kalan eski paylar yeniden seçilebilir;
-zaten planlanmış gelecek çalışmalar varsayılan olarak yeniden taşınmaz.
-Kaynağa bağlı olma veya bölüm oluşturma zorunluluğu yoktur.
+Günlük → Kurtarma merkezi → **Kurtarma planı hazırla**: çalışmaları seç,
+başlangıç/bitiş tarihini belirle ve günlük dağılımı onayla. Panelde süre
+tahmini, tempo, güvenli kapasite, dakika veya günlük ders sınırı yoktur.
+Normal görev tek parça kalır; sayfa/testler tam adetlerle dağılır. Yoğun gün
+payı 3, Pazartesi 2, Çarşamba/Perşembe 1'dir. Mevcut görevler dikkate alınır;
+biletli veya kullanıcı tarafından kapatılmış günler atlanır. Bağlantılı
+çalışmaların sırası korunur; uygun günü olmayanlar bekleyenlerde kalır.
 
-Her çalışma için dakika/birim tahminini düzenleyebilirsin. Yoğun günler
-Salı/Cuma/Cumartesi/Pazar, hafif günler Çarşamba/Perşembe; Pazartesi ortadır.
-Varsayılan net kapasite 480/240/360 dakika, kurtarma üst sınırı 60/20/40
-dakikadır. Ana plan, diğer dağıtımlar, zorunlu analiz ve kaydedilmiş çalışma
-süreleri bu kapasiteden düşülür. %15 güvenlik payı ve günde en fazla üç
-kurtarma dersi sınırı vardır. Tempo, kapasite, güvenlik payı ve ders sınırı
-ayarlanabilir; tek tek günler kapatılabilir, aralık yedi gün uzatılabilir.
-Biletli günler atlanır. Bunlar tahmindir; XP ağırlığı veya süre ödülü değildir.
-
-Sığmayan paylar `sourceSchedules[key].deferred` içinde bekler; sonraki
-planlamada tekrar seçilebilir. Asıl hedef, kitap rezervasyonu, tamamlanan
-adetler ve XP bütçesi korunur; yeni plan slotu veya ek XP yaratılmaz.
-Bağlantılı görevler önceki görev yerleşmeden dağıtılmaz; tamamlanma ön koşulu
-ayrıca mevcut ilerleme kontrolünde korunur. Eski aktarım/zincir Rank geçmişi
-kendi akışında kalır. Geçmiş günlük kotalar yeniden dağıtımda arşivlenir.
-
-Onay öncesinde haftalık plan yedeği alınır. Son dağıtım aynı gün, ilgili
-çalışmaya başlanmadan ve plan değişmeden geri alınabilir; süreler ve notlar
-silinmez. Değişmiş önizlemeler reddedilir. Tercihler ve güvenli geri alma
-kaydı `recoveryPlanner` alanında yerel/JSON/mevcut cloud state ile taşınır.
-Eski kayıtlar otomatik yeniden dağıtılmaz. Koç görünümü salt okunurdur.
-LocalStorage anahtarı ve Supabase şeması/RPC'leri değişmez.
+Eski dağıtımlar otomatik değiştirilmez. Kaynak hedefi, XP bütçesi, ilerleme,
+geçmiş günlük kotalar, kayıtlı süreler ve plan notları korunur. Başlamadan
+önce son dağıtım aynı gün geri alınabilir. Mevcut kronometre, JSON yedekleme,
+owner/coach bulut bağlantısı ve salt okunur koç görünümü korunmuştur.
 
 Testler: `tests/test_sustainable_recovery.py`, `tests/test_recovery_distribution.py`
-ve `tests/test_recovery_ui.py` (Playwright; `--supabase-js /path/to/supabase-browser.js`).
+ve `tests/test_recovery_ui.py` (`--supabase-js /path/to/supabase-browser.js`).
 
 ## Zorunlu analiz: sonuçtan bağımsız sayım (V3.100)
 

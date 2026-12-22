@@ -1,4 +1,4 @@
-"""Capacity-aware recovery, safe undo, persistence and 360px journeys with synthetic state."""
+"""Simple count-based recovery, legacy data compatibility and mobile journeys."""
 import argparse, copy, functools, http.server, json, shutil, threading, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -79,161 +79,142 @@ def restore_json(page,saved):
     page.locator('#import').set_input_files({'name':'recovery.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
     assert snapshot(page)==saved
 
-def smart(page,keys,start=NEXT,end='2026-12-20',options=None,estimates=None,excluded=None):
-    value=page.evaluate('([k,s,e,o,m,x])=>buildRecoveryPlan(k,s,e,o,m,x)',[keys,start,end,options or {},estimates or {},excluded or []])
+def smart(page,keys,start=NEXT,end='2026-12-20',excluded=None):
+    value=page.evaluate('([k,s,e,x])=>buildRecoveryPlan(k,s,e,x)',[keys,start,end,excluded or []])
     assert not value.get('error'),value
     return value
 
 def apply(page,preview):return page.evaluate('p=>applyRecoveryPlan(p)',preview)
 
-def assert_limits(preview):
-    for day in preview['days']:
-        assert day['added']<=max(0,day['limit']-day['reserved'])
-        assert day['added']<=max(0,day['safe']-day['load'])
-        if day['skip']:assert day['added']==0
-
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         key=ORIGIN+'|geo'
-        page=context(browser,fixture);initial=snapshot(page);xp=page.evaluate('baseEarned()');preview=smart(page,[key]);assert_limits(preview)
+        page=context(browser,fixture);initial=snapshot(page);xp=page.evaluate('baseEarned()');preview=smart(page,[key])
         assert {e['day']:e['amount'] for e in preview['entries']}=={NEXT:1,'2026-12-18':1,'2026-12-19':1,'2026-12-20':1}
-        assert preview['deferred']==[] and preview['minutes']==32
+        assert preview['deferred']==[] and preview['total']==4
+        assert 'minutes' not in preview and 'estimates' not in preview and 'options' not in preview
+        assert all(not ({'safe','room','limit','recorded','reserved'}&set(d)) for d in preview['days'])
         assert snapshot(page)==initial
-        accept_dialog=False;assert apply(page,preview) is False;assert snapshot(page)==initial
+        accept_dialog=False;assert not apply(page,preview);assert snapshot(page)==initial
         accept_dialog=True;assert apply(page,preview);assert page.evaluate('baseEarned()')==xp
         assert page.evaluate('recoveryUndoReason()')==''
         saved=snapshot(page);page.reload(wait_until='networkidle');assert snapshot(page)==saved
-        assert page.evaluate('recoveryUndoReason()')==''
         restore_json(page,saved);assert page.evaluate('recoveryUndoReason()')==''
-        assert page.evaluate('undoRecoveryPlan()') is True
+        assert page.evaluate('undoRecoveryPlan()')
         undone=snapshot(page)
         for field in ['sourcePlans','sourceSchedules','sourceXPBudgets','checks','studyTimer','planNotes','questionVault','weekPlans','chestClaims','rewardBuys']:
             assert undone[field]==initial[field],field
-        print('PASS: pure weighted/capacity preview, exact cancellation, original XP, persisted undo, reload and real JSON export/import preserve original progress/books/checks/timers/notes/plan.')
+        print('PASS: whole-count 3:2:1 preview, no timing/capacity fields; cancel, XP, undo, reload and real JSON round-trip preserve progress/books/checks/timers/notes/plan.')
 
         large=copy.deepcopy(fixture);large['sourcePlans'][key]['target']=300;large['questionVault']['books'][0]['totalUnits']=500
-        heavy=context(browser,large);pp=smart(heavy,[key]);assert_limits(pp)
-        deferred=pp['deferred'][0]['amount'];assert 0<pp['total']<300 and pp['total']+deferred==300
-        assert apply(heavy,pp);ss=snapshot(heavy);assert ss['sourceSchedules'][key]['deferred']==deferred
+        large['recoveryPlanner']={'options':{'subjects':1,'minutes':{'page':180},'capacity':{'1':30,'2':30,'3':30},'extra':15,'buffer':40}}
+        heavy=context(browser,large);pp=smart(heavy,[key]);assert pp['total']==300 and not pp['deferred']
+        assert apply(heavy,pp);ss=snapshot(heavy);assert 'minutesPerUnit' not in ss['sourceSchedules'][key]
         heavy.reload(wait_until='networkidle');assert snapshot(heavy)==ss
-        assert heavy.evaluate('recoveryNeedsPlan(recoveryGoal("2026-12-13|geo"))') is True
-        assert heavy.evaluate('sourcePlanReserved("pages")')==300
-        assert heavy.evaluate('baseEarned()')==xp
-        print('PASS: huge backlog never exceeds safe minute cap; unapportioned pages stay deferred, reload safely, retain one book reservation and create zero XP.')
+        assert heavy.evaluate('sourcePlanReserved("pages")')==300 and heavy.evaluate('baseEarned()')==xp
+        print('PASS: all 300 pages distribute without minute or safety limits; former settings are ignored, one book reservation and no new XP.')
+
+        legacy=copy.deepcopy(large);legacy['sourceSchedules']={key:{'baseDays':{},'days':{NEXT:100},'history':{},'deferred':200,'minutesPerUnit':180}}
+        old=context(browser,legacy);before=snapshot(old);assert before['sourceSchedules']==legacy['sourceSchedules']
+        assert before['sourcePlans']==snapshot(heavy)['sourcePlans']
+        old.reload(wait_until='networkidle');assert snapshot(old)==before
+        pv=smart(old,[key]);assert pv['total']==300 and not pv['deferred'];assert apply(old,pv)
+        saved=snapshot(old);old.reload(wait_until='networkidle');assert snapshot(old)==saved
+        assert old.evaluate('undoRecoveryPlan()');assert snapshot(old)['sourceSchedules']==before['sourceSchedules']
+        restore_json(old,snapshot(old))
+        print('PASS: existing V3.101 dated quotas/deferred pages/timing metadata load unchanged; explicit replan and undo retain the original record, JSON and original XP.')
 
         mixed=copy.deepcopy(fixture);mixed['weekPlans']['2026-12-07'][ORIGIN]=['geo','physics','bio']
         mixed['sourcePlans'][key]['target']=30
         mixed['sourcePlans'][ORIGIN+'|bio']={'free':True,'bookId':'','bookName':'Biyoloji testleri','unit':'test','target':8,'days':{}}
         mix=context(browser,mixed);keys=[key,ORIGIN+'|physics',ORIGIN+'|bio'];oldxp=mix.evaluate('Object.fromEntries(plannedTasks("2026-12-13").map(k=>[k,taskXP("2026-12-13",k)]))');before=snapshot(mix)
-        mm=smart(mix,keys,options={'subjects':1});assert_limits(mm)
-        for d in mm['days']:assert len(d['subjects'])<=1
+        mm=smart(mix,keys,start=NEXT,end=NEXT)
+        assert mm['total']==39 and not mm['deferred'] and len({e['key'] for e in mm['entries']})==3
         assert any(e['key']==ORIGIN+'|physics' and e['amount']==1 for e in mm['entries'])
-        assert all(e['amount']==1 for e in mm['entries'] if e['key']==ORIGIN+'|physics')
-        assert apply(mix,mm)
-        assert mix.evaluate('sourcePlan("2026-12-13","physics").unit')=='task'
+        assert apply(mix,mm);assert mix.evaluate('sourcePlan("2026-12-13","physics").unit')=='task'
         assert mix.evaluate('Object.fromEntries(plannedTasks("2026-12-13").map(k=>[k,taskXP("2026-12-13",k)]))')==oldxp
         assert mix.evaluate('plannedTasks("2026-12-13")')==mixed['weekPlans']['2026-12-07'][ORIGIN]
         assert mix.evaluate('baseEarned()')==xp
         mix.reload(wait_until='networkidle');assert mix.evaluate('recoveryUndoReason()')==''
         assert mix.evaluate('undoRecoveryPlan()');assert snapshot(mix)['sourcePlans']==before['sourcePlans']
-        print('PASS: batch mixes Normal/pages/tests with one-subject cap; native Normal becomes one original recovery slot, remains indivisible, siblings keep XP budgets; undo removes only temporary scheduling metadata.')
+        print('PASS: Normal/pages/tests distribute together with no subject limit; Normal stays indivisible; original goal slots and sibling XP budgets unchanged.')
 
-        busy=copy.deepcopy(fixture);busy['weekPlans'][DAY][NEXT]=['physics']
-        bp=context(browser,busy);pv=smart(bp,[key],start=NEXT,end=NEXT,options={'capacity':{'3':60},'buffer':15});assert not pv['entries'] and pv['deferred'][0]['amount']==4
-        old=snapshot(bp);assert not apply(bp,pv);assert snapshot(bp)==old
-        # Existing stopwatch time cannot be treated as newly free room after completing work.
-        bp.evaluate('state.studyTimer.sessions.push({id:"today-used",day:"2026-12-15",seconds:30000,taskKey:"physics",label:"Fizik"})')
-        exhausted=smart(bp,[key],start=NEXT,end=NEXT);assert exhausted['total']==0
-        print('PASS: main plan and already spent study time consume capacity; a fully blocked preview cannot mutate state.')
+        busy=copy.deepcopy(fixture);busy['weekPlans'][DAY][NEXT]=['physics','bio','chem','mathStudy']
+        bp=context(browser,busy);pv=smart(bp,[key],start=NEXT,end=NEXT)
+        assert pv['total']==4 and pv['days'][0]['mainTasks']==4
+        bp.evaluate('state.studyTimer.sessions.push({id:"long-session",day:today(),seconds:18000,startedAt:today()+"T00:00:00Z",endedAt:today()+"T05:00:00Z",taskKey:"physics",label:"Fizik"})')
+        assert smart(bp,[key],start=NEXT,end=NEXT)==pv
+        timer=snapshot(bp)['studyTimer'];assert apply(bp,pv);assert snapshot(bp)['studyTimer']['sessions']==timer['sessions'] and snapshot(bp)['studyTimer']['running']==timer['running']
+        print('PASS: existing main tasks never impose hidden capacity caps; recorded stopwatch duration has no effect on distribution or freshness and is preserved.')
 
         rests=copy.deepcopy(fixture);rests['rests'][NEXT]=True
         rp=context(browser,rests);restricted=smart(rp,[key],excluded=['2026-12-18'])
-        assert_limits(restricted);assert not any(e['day'] in [NEXT,'2026-12-18'] for e in restricted['entries'])
-        assert rp.evaluate('buildRecoveryPlan(["2026-12-13|geo"],"2026-12-15","2026-12-20",{}, {"2026-12-13|geo":0}).error')
-        print('PASS: rest/excluded dates receive no work; zero/invalid unit estimates rejected.')
+        assert not any(e['day'] in [NEXT,'2026-12-18'] for e in restricted['entries'])
+        assert restricted['total']==4 and all(not d['added'] for d in restricted['days'] if d['skip'])
+        blocked=smart(rp,[key],excluded=['2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20'])
+        assert blocked['total']==0 and blocked['deferred'][0]['amount']==4
+        before=snapshot(rp);assert not apply(rp,blocked);assert snapshot(rp)==before
+        print('PASS: only rest/excluded dates block independent work; an all-closed interval keeps every page pending without state mutation.')
 
         chain=copy.deepcopy(mixed);chain['recoveryChains']=[[ORIGIN+'|physics',ORIGIN+'|bio']]
         cp=context(browser,chain);linked=smart(cp,[ORIGIN+'|bio',ORIGIN+'|physics'])
         phys=[e['day'] for e in linked['entries'] if e['key']==ORIGIN+'|physics'];bio=[e['day'] for e in linked['entries'] if e['key']==ORIGIN+'|bio']
         assert phys and bio and min(bio)>=max(phys)
         blocked=smart(cp,[ORIGIN+'|bio']);assert not blocked['entries'] and 'bağlantılı' in blocked['deferred'][0]['reason']
-        print('PASS: prerequisites place predecessor first; selecting only a blocked successor defers work rather than breaking its learning order.')
+        print('PASS: prerequisite order and pending dependent work remain intact, without extra policy settings.')
 
-        stale=context(browser,fixture);pv=smart(stale,[key]);stale.evaluate('state.sourcePlans["2026-12-13|geo"].days["2026-12-13"]=1');old=snapshot(stale)
-        assert not apply(stale,pv);assert snapshot(stale)==old
+        stale=context(browser,fixture);pv=smart(stale,[key]);stale.evaluate('state.sourcePlans["2026-12-13|geo"].days["2026-12-13"]=1');before=snapshot(stale)
+        assert not apply(stale,pv);assert snapshot(stale)==before
         progressing=context(browser,fixture);pv=smart(progressing,[key],start=DAY,end='2026-12-19');assert apply(progressing,pv)
         assert source_change(progressing,key,1,DAY)
-        assert progressing.evaluate('recoveryUndoReason()')
-        protected=snapshot(progressing);assert not progressing.evaluate('undoRecoveryPlan()');assert snapshot(progressing)==protected
+        protected=snapshot(progressing);assert progressing.evaluate('recoveryUndoReason()');assert not progressing.evaluate('undoRecoveryPlan()')
+        assert snapshot(progressing)==protected
         weights=progressing.evaluate('rankWeights(today())');earned=progressing.evaluate('baseEarned()')
-        again=smart(progressing,[key]);assert apply(progressing,again)
-        assert progressing.evaluate('rankWeights(today())')==weights
-        assert progressing.evaluate('baseEarned()')==earned
+        assert apply(progressing,smart(progressing,[key]))
+        assert progressing.evaluate('rankWeights(today())')==weights and progressing.evaluate('baseEarned()')==earned
         assert snapshot(progressing)['sourcePlans'][key]['days']==protected['sourcePlans'][key]['days']
         progressing.reload(wait_until='networkidle');assert progressing.evaluate('rankWeights(today())')==weights
-        print('PASS: stale previews rejected; work blocks destructive undo; remaining-only replan keeps today historical Rank, completed book units and earned XP through reload.')
+        print('PASS: stale preview rejected; work prevents destructive undo; replan preserves completed units, past quota Rank and original earned XP through reload.')
 
-        # An existing recovery schedule consumes the daily recovery cap too.
-        capped=copy.deepcopy(mixed);capped['sourcePlans'][key]['target']=300;capped['questionVault']['books'][0]['totalUnits']=500
-        cap=context(browser,capped);first=smart(cap,[key]);assert apply(cap,first)
-        second=smart(cap,[ORIGIN+'|bio'],start=NEXT,end=NEXT)
-        assert second['days'][0]['reserved']==56 and second['total']==0
-        ignored=smart(cap,[ORIGIN+'|bio'],start=NEXT,end=NEXT,estimates={key:0})
-        assert ignored['days'][0]['reserved']==56 and ignored['total']==0
-        before=snapshot(cap);assert not apply(cap,second);assert snapshot(cap)==before
-        cap.evaluate('state.sourceSchedules["2026-12-13|geo"].days["2026-12-15"]-=1')
-        changed=smart(cap,[ORIGIN+'|bio'],start=NEXT,end=NEXT,estimates={ORIGIN+'|bio':8})
-        assert changed['total']==1 and changed['days'][0]['added']==8
-        cap.evaluate('state.sourceSchedules["2026-12-13|geo"].days["2026-12-15"]+=1')
-        before=snapshot(cap);assert not apply(cap,changed);assert snapshot(cap)==before
-        oldday=context(browser,fixture);pv=smart(oldday,[key]);assert apply(oldday,pv);go_day(oldday,1)
+        oldday=context(browser,fixture);assert apply(oldday,smart(oldday,[key]));go_day(oldday,1)
         assert oldday.evaluate('recoveryUndoReason()') and not oldday.evaluate('undoRecoveryPlan()')
-        print('PASS: existing recovery consumes extra-minute cap; changing another allocation invalidates preview; next-day undo cannot erase past quotas.')
-
-        # Explicit historical entry points remain available without pulling all legacy auto-plans into debt.
         historic=copy.deepcopy(fixture);historic['weekPlans']['2026-12-07']['2026-12-10']=['bio']
         hp=context(browser,historic);hp.evaluate('openSourceDistribution(["2026-12-10|bio"])')
-        expect(hp.locator('dialog[open]')).to_have_count(1)
         assert hp.locator('input[data-recovery-key="2026-12-10|bio"]').is_checked()
         hp.locator('dialog[open]').get_by_role('button',name='Vazgeç',exact=True).click()
-        print('PASS: explicit older task distribution works while historical default plans are not automatically turned into new debt.')
+        print('PASS: undo cannot erase prior-day quotas; explicit historical entry remains available without treating all default legacy tasks as debt.')
 
-        # Mobile user journey: batch selection, exclusions, confirmation, daily scheduled work.
         ui=context(browser,fixture);hub=ui.locator('#recoveryHub');hub.locator('summary').first.click()
+        assert not hub.get_by_text('toplam kalan · tahmini',exact=True).count()
         hub.get_by_role('button',name='🧭 Kurtarma planı hazırla',exact=True).click();modal=ui.locator('dialog[open]')
         expect(modal.locator('.distributionDay')).to_have_count(6)
-        assert modal.evaluate('(el)=>el.scrollWidth<=el.clientWidth');no_overflow(ui)
-        modal.get_by_role('button',name='Önizlemeyi incele',exact=True).click()
+        assert modal.locator('input[type=number],select,.recoveryCapacityBar').count()==0
+        assert not modal.evaluate('(el)=>/güvenli kapasite|güvenlik payı|tempo|dakika|\\bdk\\b/i.test(el.textContent)')
+        assert modal.locator(':scope > .actions button').count()==2
         modal.locator('.distributionDay').first.get_by_label('Bu günü kullan',exact=True).uncheck()
-        assert modal.locator('.distributionDay').first.inner_text().find('Dağıtıma kapalı')>=0
+        expect(modal.locator('.distributionDay').first).to_contain_text('Dağıtıma kapalı')
         before=snapshot(ui);modal.get_by_role('button',name='Vazgeç',exact=True).click();assert snapshot(ui)==before
         hub.get_by_role('button',name='🧭 Kurtarma planı hazırla',exact=True).click();modal=ui.locator('dialog[open]')
         modal.get_by_label('Başlangıç',exact=True).fill(DAY);modal.get_by_label('Başlangıç',exact=True).dispatch_event('change')
         modal.get_by_label('Bitiş (dahil)',exact=True).fill('2026-12-19');modal.get_by_label('Bitiş (dahil)',exact=True).dispatch_event('change')
-        modal.get_by_role('button',name='Önizlemeyi incele',exact=True).click()
-        ui.screenshot(path='/tmp/yks-sustainable-recovery-360.png')
         for width,height in [(360,640),(768,1024),(360,900)]:
             ui.set_viewport_size({'width':width,'height':height});no_overflow(ui)
             assert modal.evaluate('(el)=>el.scrollWidth<=el.clientWidth')
-        modal.get_by_role('button',name='Planı düzenle',exact=True).click()
-        expect(modal.get_by_label('Başlangıç',exact=True)).to_have_value(DAY)
-        modal.get_by_role('button',name='Önizlemeyi incele',exact=True).click()
+        ui.screenshot(path='/tmp/yks-simple-recovery-360.png')
         modal.get_by_role('button',name='Dağılımı onayla',exact=True).click();expect(ui.locator('dialog[open]')).to_have_count(0)
-        expect(ui.locator('#tasks')).to_contain_text('Bugünün payı 0/1 sayfa')
-        no_overflow(ui)
-        print('PASS: actual 360px mobile batch planner, skip-day switches, exact cancel, apply and daily quota controls; no horizontal overflow.')
+        expect(ui.locator('#tasks')).to_contain_text('Bugünün payı 0/1 sayfa');no_overflow(ui)
+        print('PASS: single mobile panel with selection, dates and immediate preview; no timing/capacity/tempo/subject controls, exact cancel, exclusion, apply and 360px/tablet layout.')
 
         cloud=copy.deepcopy(snapshot(heavy));owner=context(browser,owner=True);assert snapshot(owner)['sourceSchedules']==cloud['sourceSchedules']
         owner.evaluate('syncToCloud(false)');owner.wait_for_timeout(500)
         assert 'save_yks_rpg_state' in calls and cloud['recoveryPlanner']==snapshot(owner)['recoveryPlanner']
         coach=context(browser,coach=True);before=snapshot(coach);assert before['sourceSchedules']==cloud['sourceSchedules']
         assert not coach.evaluate('applyRecoveryPlan(buildRecoveryPlan(["2026-12-13|geo"],"2026-12-15","2026-12-20"))')
-        assert not coach.evaluate('undoRecoveryPlan()')
-        coach.evaluate('openRecoveryPlanner()');assert coach.locator('dialog[open]').count()==0
-        assert snapshot(coach)==before
+        assert not coach.evaluate('undoRecoveryPlan()');coach.evaluate('openRecoveryPlanner()')
+        assert coach.locator('dialog[open]').count()==0 and snapshot(coach)==before
         no_overflow(coach)
-        print('PASS: existing owner/coach Supabase JSON RPC carries queued plans/preferences/undo; coach sees schedules but all new writes blocked; no schema/token changes.')
+        print('PASS: unchanged owner/coach Supabase JSON RPC carries schedules and undo; coach readonly; no schema/token/storage-key changes or JavaScript errors.')
         assert not errors,errors
         browser.close()
 finally:server.shutdown()
