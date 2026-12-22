@@ -69,7 +69,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture)
-        expect(page).to_have_title('YKS RPG V3.99')
+        expect(page).to_have_title('YKS RPG V3.100')
         original=page.evaluate('state');original_questions=original['questionVault']['questions']
         for id in ['vaultDifficulty','vaultSessionDifficulty','vaultFilterDifficulty','quickVaultDifficulty','mockVaultDifficulty','mathAnalysisDifficulty']:
             options=page.locator('#'+id).evaluate('(el)=>[...el.options].map(o=>o.value)')

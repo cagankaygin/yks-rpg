@@ -1,3 +1,22 @@
+## Zorunlu analiz: sonuçtan bağımsız sayım (V3.100)
+
+“Çözebildim”, “Kısmen çözebildim” ve “Çözemedim” kayıtlarının tamamı günlük
+zorunlu analiz hedefine sayılır. Hocaya gönderme şartı yoktur. Aynı soru aynı
+günlük hedefte yalnız bir kez sayılır; sonradan yeniden denemek/çözmek ikinci
+XP vermez. Kota, soru başına hedef ağırlığı ve hedefin XP ödülü değişmez.
+Öğrenilme, başarılı çözüm istatistikleri ve tekrar tarihleri mevcut sonuç
+kurallarını kullanmaya devam eder; analiz sayılması “öğrenildi” anlamına gelmez.
+
+Bugün daha önce kaydedilmiş eksik analizler soru deneme geçmişinden tamamlanır.
+Eski günlerin kota/Rank kayıtları otomatik değiştirilmez. Geçmiş hedef telafisine
+aynı gerçek günde yazılmış soru bugünün hedefine ikinci kez yazılmaz. TYT/AYT
+fazı, kapsam dışı sorular ve bilet muafiyeti korunur. Başarı/kısmi/başarısız ve
+eski hocaya gönderme sonuçları JSON/localStorage/cloud kayıtlarında saklanır.
+Koç görünümünde geri doldurma veya kayıt değişikliği yapılmaz. Storage key ve
+Supabase schema/RPC'leri değişmez.
+
+Test: `python tests/test_analysis_effort.py --supabase-js /path/to/supabase-browser.js`
+
 ## Plan sahibi kontrolü (V3.99)
 
 Plan’daki Düzenle/Kaldır ve gün/hafta silme işlemleri tamamlanmış, aktarılmış,

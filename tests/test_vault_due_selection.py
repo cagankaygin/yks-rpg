@@ -69,7 +69,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture)
-        expect(page).to_have_title('YKS RPG V3.99')
+        expect(page).to_have_title('YKS RPG V3.100')
         assert page.evaluate('today()')==DAY
         assert page.locator('#vaultDueList input[type="checkbox"]').count()==4
         assert due_box(page,'ayt-due').count()==0 # Existing TYT-only phase is respected.
@@ -104,12 +104,13 @@ try:
         assert page.evaluate('vaultSelectedDue.size')==0
         assert page.evaluate('[...vaultSelectedReady]')==['ready-math']
         entries=page.evaluate('state.vaultGoalDays[today()].entries')
-        assert set(entries)=={'geo-late','geo-today'}
+        assert set(entries)=={'geo-late','geo-today','math-late'}
+        assert entries['math-late']['result']=='partial'
         assert all(e['creditedOn']==DAY for e in entries.values())
         assert page.evaluate('state.vaultGoalDays[today()].goals')==initial['vaultGoalDays'][DAY]['goals']
         assert page.evaluate('state.checks')==initial['checks']
         assert page.evaluate('totals()')==xp
-        print('PASS: only selected due/late questions enter the grouped session; selection writes no state/XP; 14/28/7-day results unchanged, unselected/future/mastered/ready records untouched, actual-day goal credit only for selected solved questions.')
+        print('PASS: only selected due/late questions enter the grouped session; selection writes no state/XP; 14/28/7-day results unchanged, unselected/future/mastered/ready records untouched, actual-day analysis credit for all selected results.')
 
         filters=context(browser,fixture)
         due_box(filters,'geo-late').check();due_box(filters,'geo-today').check()

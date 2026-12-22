@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.99</title>
+<title>YKS RPG V3.100</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -147,7 +147,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.99</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.100</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -637,7 +637,7 @@ function normalizeSourcePlans(raw){
  const m=v.study||v.legacyStudy,field=v.study?'study':'legacyStudy';if(m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&Number.isInteger(m.section)&&m.section>0&&m.section<=100&&Number.isInteger(m.sections)&&m.sections>=m.section&&m.sections<=100&&['lesson','test'].includes(m.role))out[key][field]={id:m.id.slice(0,100),title:m.title.slice(0,120),section:m.section,sections:m.sections,role:m.role,pages:String(m.pages||'').slice(0,100),prerequisite:recoveryRef(m.prerequisite)?m.prerequisite:''};if(out[key][field]){const prior=Array.isArray(m.priorSections)?[...new Set(m.priorSections.filter(i=>Number.isInteger(i)&&i>=1&&i<=m.sections&&i!==m.section))].sort((a,b)=>a-b):[];if(prior.length)out[key][field].priorSections=prior;if(m.topicDone===true&&m.role==='test')out[key][field].topicDone=true;if(out[key].free&&m.reused===true)out[key][field].reused=true;}if(v.classicNormal===true&&v.target===1)out[key].classicNormal=true;
  }return out
 }
-// V3.99: retain each original slot, count, unit, budget and allocation.
+// V3.100: retain each original slot, count, unit, budget and allocation.
 function classicizeChapterPlans(plans,notes){
  for(const [key,p] of Object.entries(plans||{})){
   const m=p.study,r=recoveryRef(key);if(!m||!r)continue;
@@ -1106,7 +1106,7 @@ function vaultGoalSum(a){return a.reduce((n,x)=>n+x,0)}
 function normalizeVaultGoalDays(raw){
  const out={};for(const [d,v] of Object.entries(raw&&typeof raw==='object'?raw:{})){
  if(!validDay(d)||d<VAULT_GOAL_START||!v||!Array.isArray(v.goals)||v.goals.length!==VAULT_GOAL_NAMES.length||v.goals.some(n=>!Number.isInteger(n)||n<0||n>25)||vaultGoalSum(v.goals)>vaultGoalSum(vaultGoalBase(d)))continue;
- const entries={};for(const [id,e] of Object.entries(v.entries||{}))if(e&&Number.isInteger(e.group)&&e.group>=0&&e.group<VAULT_GOAL_NAMES.length&&['solved','teacher'].includes(e.result))entries[id]={group:e.group,result:e.result,first:!!e.first,repeat:!!e.repeat,...(validDay(e.creditedOn)&&e.creditedOn>=d&&e.creditedOn<=today()?{creditedOn:e.creditedOn}:{})};
+ const entries={};for(const [id,e] of Object.entries(v.entries||{}))if(e&&Number.isInteger(e.group)&&e.group>=0&&e.group<VAULT_GOAL_NAMES.length&&['solved','partial','failed','teacher'].includes(e.result))entries[id]={group:e.group,result:e.result,first:!!e.first,repeat:!!e.repeat,...(validDay(e.creditedOn)&&e.creditedOn>=d&&e.creditedOn<=today()?{creditedOn:e.creditedOn}:{})};
  out[d]={goals:v.goals,entries};
  }return out;
 }
@@ -1119,10 +1119,27 @@ function vaultGoalAllocate(base,available){
  const goals=base.map((n,i)=>Math.min(n,available[i]));
  for(const exam of VAULT_GOAL_EXAMS){let left=vaultGoalSum(base.slice(exam.start,exam.end))-vaultGoalSum(goals.slice(exam.start,exam.end));while(left>0){let moved=false;for(let i=exam.start;i<exam.end;i++)if(left&&goals[i]<available[i]){goals[i]++;left--;moved=true}if(!moved)break}}return goals;
 }
+// Daily quota tracks analysis effort; mastery/review scheduling remains separate.
+function reconcileVaultGoalAttempts(d=today()){
+ if(COACH_MODE||d!==today()||!state.vaultGoalDays?.[d]||isRest(d))return false;
+ let changed=false;
+ for(const q of vaultQuestions()){
+  if(Object.hasOwn(state.vaultGoalDays[d].entries,q.id))continue;
+  const history=q.history||[],i=history.findIndex(h=>h.date===d&&['solved','partial','failed'].includes(h.result));if(i<0)continue;
+  const before=history.slice(0,i);logVaultGoal(q,d,history[i].result,before.some(h=>h.result==='solved'),before.at(-1)?.result==='solved',d);
+  if(Object.hasOwn(state.vaultGoalDays[d].entries,q.id))changed=true;
+ }
+ return changed;
+}
 function ensureVaultGoalDay(d=today()){
- if(COACH_MODE||d!==today()||d<VAULT_GOAL_START||isRest(d)||state.vaultGoalDays?.[d])return false;
- const available=Array(VAULT_GOAL_NAMES.length).fill(0);for(const q of vaultGoalCandidates(d))available[vaultGoalGroup(q)]++;
- state.vaultGoalDays??={};state.vaultGoalDays[d]={goals:vaultGoalAllocate(recoveryTarget(d),available),entries:{}};return true;
+ if(COACH_MODE||d!==today()||d<VAULT_GOAL_START||isRest(d))return false;
+ let created=false;
+ if(!state.vaultGoalDays?.[d]){
+  const available=Array(VAULT_GOAL_NAMES.length).fill(0),ids=new Set();
+  for(const q of [...vaultGoalCandidates(d),...vaultQuestions().filter(q=>vaultPhaseAllows(q,d)&&q.difficulty!=='outside'&&!vaultGoalCreditedElsewhere(q.id,d,d)&&(q.history||[]).some(h=>h.date===d&&['solved','partial','failed'].includes(h.result)))])if(!ids.has(q.id)){ids.add(q.id);available[vaultGoalGroup(q)]++}
+  state.vaultGoalDays??={};state.vaultGoalDays[d]={goals:vaultGoalAllocate(recoveryTarget(d),available),entries:{}};created=true;
+ }
+ return reconcileVaultGoalAttempts(d)||created;
 }
 function vaultGoalProgress(d){
  const rec=state.vaultGoalDays?.[d],goals=rec?.goals||recoveryTarget(d),counts=Array(VAULT_GOAL_NAMES.length).fill(0);
@@ -1175,12 +1192,11 @@ function startVaultGoal(examName){
  showTab('vaultTab');startVaultSession(ids);
 }
 function logVaultGoal(q,d,result,previouslySolved,wasRepeat,actualDay=d){
- if(d<VAULT_GOAL_START||isRest(d)||!state.vaultGoalDays?.[d])return;
+ if(COACH_MODE||!['solved','partial','failed'].includes(result)||d<VAULT_GOAL_START||isRest(d)||!state.vaultGoalDays?.[d])return;
  const group=vaultGoalGroup(q);if(!vaultPhaseAllows(q,d)||q.difficulty==='outside'||vaultGoalCreditedElsewhere(q.id,d,actualDay))return;
  const teacher=result==='failed'&&teacherQuestions().some(t=>t.vaultQuestionId===q.id&&t.addedAt===actualDay);
- if(result!=='solved'&&!teacher)return;
  const entries=state.vaultGoalDays[d].entries,old=entries[q.id];if(old?.result==='solved')return;
- entries[q.id]={group,result:result==='solved'?'solved':'teacher',first:result==='solved'&&!previouslySolved,repeat:old?.repeat??wasRepeat,creditedOn:actualDay};
+ entries[q.id]={group,result:teacher?'teacher':result,first:result==='solved'&&!previouslySolved,repeat:old?.repeat??wasRepeat,creditedOn:actualDay};
 }
 function startPastVaultGoal(d){
  if(COACH_MODE||d>=today()||d<VAULT_GOAL_START||isRest(d)||today()>recoveryDeadline(d))return;
@@ -1195,6 +1211,7 @@ function vaultGoalPanel(d,withButton=true){
  const p=vaultGoalProgress(d),box=document.createElement('div');box.className='vaultGoalCard';
  const title=document.createElement('strong');title.textContent=(state.recoveryDays?.[d]?'🛠️ Kurtarma Analizi · ':'🔍 Zorunlu Soru Analizi · ')+(p.complete?'✓ ':'')+p.done+'/'+p.total+' · '+vaultGoalXP(d)+' XP';box.append(title);
  const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(recoveryTarget(d))?'Uygun soru sayısına göre kota ayarlandı. TYT ve AYT kotaları birbirine aktarılmaz.':'Aktif sınav hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
+ const effort=document.createElement('p');effort.className='notice';effort.textContent='Çözebildim, kısmen çözebildim ve çözemedim sonuçlarının hepsi analiz sayılır. Aynı soru bir günlük hedefte bir kez sayılır; öğrenilme ve tekrar takvimi ayrıdır.';box.append(effort);
  for(const exam of vaultGoalExamList(d)){
  const section=document.createElement('div');section.className='vaultGoalCard';const h=document.createElement('strong'),total=vaultGoalSum(p.goals.slice(exam.start,exam.end)),done=vaultGoalSum(p.counts.slice(exam.start,exam.end).map((n,i)=>Math.min(n,p.goals[exam.start+i])));h.textContent=exam.name+' · '+done+'/'+total;section.append(h);
  for(let i=exam.start;i<exam.end;i++){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const num=document.createElement('b');num.textContent=Math.min(p.counts[i],p.goals[i])+'/'+p.goals[i];line.append(name,num);section.append(line)}

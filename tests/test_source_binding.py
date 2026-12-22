@@ -51,7 +51,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True,args=['--no-sandbox'])
         page=context(browser,fixture);before=state(page);before_game=game(page)
-        expect(page).to_have_title('YKS RPG V3.99');row(page).get_by_role('button',name='📚 Kaynak bağla',exact=True).click()
+        expect(page).to_have_title('YKS RPG V3.100');row(page).get_by_role('button',name='📚 Kaynak bağla',exact=True).click()
         modal=page.locator('dialog[open]');expect(modal).to_contain_text('Göreve kaynak bağla')
         assert modal.get_by_label('Kaynak',exact=True).locator('option[value="other"]').count()==0
         modal.get_by_label('Kaynak',exact=True).select_option('pages');modal.get_by_role('button',name='Sayfa',exact=True).click();expect(modal.get_by_label('Hedef adet',exact=True)).to_have_value('1')
