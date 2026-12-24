@@ -1,3 +1,23 @@
+## Günlük program kopyalama (V3.104)
+
+Plan'da kaynak günün **📋 Kopyala**, hedef günün **📥 Yapıştır** düğmesini
+kullan. Aynı uygulama oturumu içinde farklı haftalara da yapıştırabilirsin.
+Dolu hedefte mevcut plana ekleme veya ana planın yerine koyma seçilebilir.
+Önizleme dersleri, hedefleri, notları ve yeni görevlerin XP paylarını gösterir.
+
+Ders/kaynak tanımı, hedef adetleri, kaydedilmiş veya düzenlenmekte olan plan
+notları ve varsa atanmış Parkinson süre hedefleri kopyalanır. Tamamlanma,
+kazanılmış XP, kronometre oturumları, aktarım ve kurtarma kayıtları kopyalanmaz.
+Kaynak kitapların kalan kapasitesi topluca kontrol edilir. Üzerine yazmadan
+önce onay ve haftalık yedek alınır; yapılmış çalışmalar arşive, süreler ve
+kitap ilerlemesi yerinde korunur. Yeni görev kimlikleri eski süreleri devralmaz.
+Başlanmış derslerin XP payları sabit kalır; tekrar yapıştırmayla ek XP üretilmez.
+Başka günlerden gelen çalışmalar ve Ek Çalışma kayıtları yerinde kalır.
+
+Yapıştırılan plan mevcut JSON/localStorage/Coach Sync içinde taşınır; yeni
+tablo veya saklama anahtarı yoktur. Koç modunda kopyala/yapıştır salt okunur
+kurallarıyla engellenir. Test: `tests/test_plan_copy.py`.
+
 ## Sade kurtarma planı (V3.102)
 
 Günlük → Kurtarma merkezi → **Kurtarma planı hazırla**: çalışmaları seç,
