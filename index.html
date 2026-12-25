@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.105</title>
+<title>YKS RPG V3.106</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -157,7 +157,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.105</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.106</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -1796,10 +1796,6 @@ function parkModeFor(day,key){
  if(!parkItem(day,key)||parkDone(day,key)||!parkBudget(day,key))return '';
  return parkExhausted(day,key)?'makeup':'main';
 }
-function parkCanStart(day,key){
- if(parkModeFor(day,key)==='makeup'&&parkMainPending(day).length){alert('Önce ana programdaki kalan görevleri kendi sürelerinde tamamla; sonra Telafi Havuzu açılır.');return false}
- return true;
-}
 function parkRunLimit(run){
  if(run?.parkMode!=='main')return null;
  const budget=parkBudget(run.day,run.taskKey);
@@ -1860,11 +1856,11 @@ function renderParkDaily(){
   meta.textContent=(target?'Hedef '+formatStudyDuration(target)+' · ':'Süre atanmamış · ')+'Çözüm '+formatStudyDuration(spent)+(done&&target&&spent<target?' · '+formatStudyDuration(target-spent)+' kazanıldı':makeup?' · '+parkRemainingWork(day,item.key)+' kaldı':'');
   left.append(name,meta,analysisTime);r.append(left);
   const actions=document.createElement('div');actions.className='parkRowActions';const choice=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');choice.className='parkAnalysisChoice';check.type='checkbox';check.checked=analyzing;check.setAttribute('aria-label',item.label+' yanlış analizi');check.disabled=COACH_MODE||day!==today()||!!run&&!active||!!studyBreakRunning()&&!active;check.onchange=()=>{if(!parkToggleAnalysis(day,item.key,check.checked))check.checked=analyzing};caption.textContent='Yanlış analizi';choice.title='Çözümü kaydedip ek analiz süresini başlatır. İşareti kaldırınca analiz kaydedilir.';choice.append(check,caption);actions.append(choice);
-  if(!done){const b=document.createElement('button');b.type='button';b.className=makeup?'gold':'primary';b.textContent=active?(analyzing?'Analiz sürüyor':'Çalışıyor'):makeup?'Telafiye başla':spent?'Devam et':'▶ Başlat';b.disabled=COACH_MODE||day!==today()||!!run||!!studyBreakRunning()||makeup&&pending.length>0;b.onclick=()=>{if(item.key===VAULT_GOAL_KEY){startVaultGoal('TYT');return}startStudyTimerForTask(item.key,item.label)};actions.append(b)}
+  if(!done){const b=document.createElement('button');b.type='button';b.className=makeup?'gold':'primary';b.textContent=active?(analyzing?'Analiz sürüyor':'Çalışıyor'):makeup?'Telafiye başla':spent?'Devam et':'▶ Başlat';b.disabled=COACH_MODE||day!==today()||!!run||!!studyBreakRunning();b.onclick=()=>{if(item.key===VAULT_GOAL_KEY){startVaultGoal('TYT');return}startStudyTimerForTask(item.key,item.label)};actions.append(b)}
   r.append(actions);return r;
  }
  items.filter(x=>!parkExhausted(day,x.key)).forEach(item=>rows.append(row(item)));panel.append(rows);
- if(poolItems.length){const p=document.createElement('p');p.className='notice';p.textContent=pending.length?'Ana programdaki '+pending.length+' görev bitene veya süre bütçeleri dolana kadar telafi bekler. Yanlış analizini hemen başlatabilirsin.':'Ana program tamamlandı. Kalan çalışmaları süre sınırı olmadan telafi edebilirsin.';pool.append(p);poolItems.forEach(item=>pool.append(row(item,true)));panel.append(pool)}else if(items.every(x=>parkDone(day,x.key))){const p=document.createElement('p');p.className='success';p.textContent='✓ Bütün görevler tamamlandı. Serbest zaman senin.';panel.append(p)}
+ if(poolItems.length){const p=document.createElement('p');p.className='notice';p.textContent=pending.length?'Ana programda '+pending.length+' görev devam ediyor. Telafiyi istediğin zaman çalışabilirsin.':'Ana program tamamlandı. Kalan çalışmaları süre sınırı olmadan telafi edebilirsin.';pool.append(p);poolItems.forEach(item=>pool.append(row(item,true)));panel.append(pool)}else if(items.every(x=>parkDone(day,x.key))){const p=document.createElement('p');p.className='success';p.textContent='✓ Bütün görevler tamamlandı. Serbest zaman senin.';panel.append(p)}
  renderParkAnalysisTimes();
 }
 
@@ -1937,7 +1933,7 @@ function extraStudyLabel(key){return '➕ Ek · '+EXTRA_NAMES[key]}
 function startExtraStudyTimer(key){if(COACH_MODE||selected!==today()||!extraTasks(selected).includes(key))return;startStudyTimerForTask(extraKey(key),extraStudyLabel(key))}
 function startStudyTimerForTask(taskKey,label,options={}){
  if(COACH_MODE||studyRunning()||studyBreakRunning())return false;
- const analysis=options.analysis===true;if(selected!==today()||(analysis?!parkItem(today(),taskKey):!parkCanStart(today(),taskKey)))return false;
+ const analysis=options.analysis===true;if(selected!==today()||analysis&&!parkItem(today(),taskKey))return false;
  const parkMode=analysis?'analysis':parkModeFor(today(),taskKey);if($('parkDeadlineBanner'))$('parkDeadlineBanner').hidden=true;
  state.studyTimer.running={day:today(),startedAt:new Date().toISOString(),pausedSeconds:0,pausedAt:null,label:(label||'Odak oturumu').slice(0,120),taskKey:taskKey||'',...(parkMode?{parkMode}:{})};
  closeStudyTimerTaskPicker();save();renderStudyTimer();return true;

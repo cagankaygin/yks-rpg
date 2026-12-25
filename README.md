@@ -1,3 +1,10 @@
+## Serbest Telafi Havuzu (V3.106)
+
+Telafi Havuzu'ndaki **Telafiye başla** düğmesi ana program bitmeden de
+kullanılabilir. Ana derslerle telafi arasında istediğin sırada çalışabilirsin.
+Aynı anda tek kronometre çalışır; mola, yanlış analizi, süre kayıtları ve XP
+kuralları korunur. Gelecek gün ve koç salt okunur kısıtları devam eder.
+
 ## Parkinson: yanlış analizi ek süresi (V3.105)
 
 Parkinson satırında **Başlat'ın solundaki Yanlış analizi** kutucuğunu işaretle.

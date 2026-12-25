@@ -70,7 +70,7 @@ def restore_json(page,saved):
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
-  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.105')
+  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.106')
   mechanics=game(page);before=non_timer(page);initial_sessions=state(page)['studyTimer']['sessions']
   assert park_row(page).locator('.parkRowActions').evaluate('(el)=>el.children[0].tagName==="LABEL"&&el.children[1].tagName==="BUTTON"')
   park_row(page).get_by_role('button',name='▶ Başlat',exact=True).click()
@@ -117,7 +117,7 @@ try:
   ontime=context(browser,fixture);daily(ontime);base=non_timer(ontime);basegame=game(ontime)
   park_row(ontime).get_by_role('button',name='▶ Başlat',exact=True).click();advance(ontime,20*60)
   assert ontime.evaluate('studyRunning()') is None and ontime.evaluate('parkExhausted(today(),"paragraph")')
-  expect(ontime.locator('.parkPool').get_by_role('button',name='Telafiye başla',exact=True)).to_be_disabled()
+  expect(ontime.locator('.parkPool').get_by_role('button',name='Telafiye başla',exact=True)).to_be_enabled()
   expect(analysis_box(ontime)).to_be_enabled();analysis_box(ontime).check();advance(ontime,7*60)
   assert ontime.evaluate('studyRunning().parkMode')=='analysis'
   analysis_box(ontime).uncheck()
@@ -126,7 +126,31 @@ try:
   assert ontime.evaluate('studyDaySeconds(today(),false)')==1620
   assert ontime.evaluate('parkExhausted(today(),"paragraph")')
   assert game(ontime)==basegame and non_timer(ontime)==base
-  print('PASS: 20 + 7 = 27 net minutes; analysis can start from locked makeup pool while another main task is pending; solve budget remains 20 minutes and main/makeup rules stay intact.')
+  print('PASS: 20 + 7 = 27 net minutes; analysis can start from freely accessible makeup pool while another main task is pending; solve budget remains 20 minutes and main/makeup rules stay intact.')
+
+  # Makeup is immediately available even while another main task is unfinished.
+  unlocked_data=copy.deepcopy(fixture)
+  unlocked_data['studyTimer']['sessions'].append({'id':'budget-used','day':DAY,'startedAt':DAY+'T05:00:00Z','endedAt':DAY+'T05:20:00Z','seconds':1200,'label':'Paragraf','taskKey':'paragraph'})
+  unlocked=context(browser,unlocked_data);daily(unlocked);base=non_timer(unlocked);basegame=game(unlocked)
+  assert unlocked.evaluate('parkMainPending(today()).some(x=>x.key==="physics")')
+  expect(park_row(unlocked).get_by_role('button',name='Telafiye başla',exact=True)).to_be_enabled()
+  park_row(unlocked).get_by_role('button',name='Telafiye başla',exact=True).click()
+  assert unlocked.evaluate('studyRunning().parkMode')=='makeup'
+  active=unlocked.evaluate('studyRunning()')
+  assert not unlocked.evaluate('startStudyTimerForTask("physics","Fizik")')
+  assert unlocked.evaluate('studyRunning()')==active
+  advance(unlocked,120);unlocked.locator('#studyTimerPause').click();advance(unlocked,30)
+  unlocked.locator('#studyTimerPause').click();advance(unlocked,60);unlocked.locator('#studyTimerStop').click()
+  assert unlocked.evaluate('parkSpent(today(),"paragraph")')==1380
+  assert unlocked.evaluate('studyBreakSeconds(today(),false)')==30
+  assert not unlocked.evaluate('isDone(today(),"physics")') and not unlocked.evaluate('isDone(today(),"paragraph")')
+  assert non_timer(unlocked)==base and game(unlocked)==basegame
+  park_row(unlocked,'physics').get_by_role('button',name='▶ Başlat',exact=True).click()
+  assert unlocked.evaluate('studyRunning().taskKey')=='physics'
+  advance(unlocked,30);unlocked.locator('#studyTimerStop').click()
+  assert unlocked.evaluate('studyDaySeconds(today(),false)')==1410
+  assert unlocked.evaluate('parkSpent(today(),"paragraph")')==1380
+  print('PASS: makeup starts while physics is unfinished, pauses/resumes and saves exact net time; single-clock rule, free return to main tasks, XP and completion state preserved.')
 
   late_data=copy.deepcopy(fixture);late_data['checks'][DAY+'|physics']=True
   late_data['studyTimer']['sessions'].append({'id':'spent-paragraph','day':DAY,'startedAt':DAY+'T05:00:00Z','endedAt':DAY+'T05:20:00Z','seconds':1200,'label':'Paragraf','taskKey':'paragraph'})

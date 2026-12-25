@@ -69,7 +69,7 @@ try:
   source['checks'][DAY+'|physics']=True
   source['planNotes'][DAY]['geo~2']='Kaydedilmiş not';source['planNotes'][DAY]['bio']='Hücre testleri'
   source['studyTimer']['parkBudgets']={DAY:{'geo':35,'physics':55,'mandatoryVault':15},NEXT:{'mandatoryVault':25}}
-  page=context(browser,source);expect(page).to_have_title('YKS RPG V3.105')
+  page=context(browser,source);expect(page).to_have_title('YKS RPG V3.106')
   page.evaluate('planNoteDrafts.set(today()+"|geo~2",{text:"Henüz kaydedilmemiş plan notu",open:true})')
   initial=state(page);earned=page.evaluate('baseEarned()');source_skills=page.evaluate('skillXP()')
   card=page.locator(f'.planCard[data-date="{DAY}"]');card.get_by_role('button',name='📋 Kopyala',exact=True).click()
