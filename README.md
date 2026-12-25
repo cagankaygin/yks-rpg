@@ -1,3 +1,26 @@
+## Parkinson: yanlış analizi ek süresi (V3.105)
+
+Parkinson satırında **Başlat'ın solundaki Yanlış analizi** kutucuğunu işaretle.
+Aktif çözüm/telafi oturumu aynı kronometrede kaydedilir ve o derse ait analiz
+süresi başlar. Kutuyu kaldırmak veya kronometrede Durdur'a basmak analizi
+kaydeder. Tamamlanmış derslerde de kullanılabilir; kalan ana derslerin veya
+Telafi Havuzu'nun açılmasını beklemez. Diğer bir dersin açık kronometresi
+varken yeni analiz başlatılmaz. Erken, zamanında ve geç bitirme desteklenir.
+
+Çözüm ve analiz ayrı oturumlardır; ders/gün/hafta toplamları ikisini bir kez
+toplar. Örneğin 20 dk çözüm + 7 dk analiz = 27 dk net çalışma. Analiz çözüm
+bütçesini tüketmez, süre dolunca otomatik kesilmez ve görev/XP/Rank/analiz
+sorusu kotası vermez. Tamamlanma mevcut görev kartlarından yapılır. Molalar
+her zamanki gibi net süreye katılmaz. Geçmiş süreler yeniden sınıflandırılmaz.
+
+Yeni analiz oturumu `studyTimer.sessions[].parkMode: "analysis"`, aktif
+kronometre aynı `running.parkMode` değeriyle taşınır. Eski kayıtlara alan
+zorunluluğu yoktur. Mevcut localStorage/JSON/owner-coach state senkronizasyonu,
+oturum düzenleme/silme ve sayfa yenilemede geri yükleme korunur. Koç ve
+gelecek tarih kontrolleri salt okunurdur. Yeni tablo/saklama anahtarı yoktur.
+
+Test: `tests/test_parkinson_analysis.py`.
+
 ## Günlük program kopyalama (V3.104)
 
 Plan'da kaynak günün **📋 Kopyala**, hedef günün **📥 Yapıştır** düğmesini
