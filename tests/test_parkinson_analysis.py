@@ -70,7 +70,7 @@ def restore_json(page,saved):
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
-  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.106')
+  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.107')
   mechanics=game(page);before=non_timer(page);initial_sessions=state(page)['studyTimer']['sessions']
   assert park_row(page).locator('.parkRowActions').evaluate('(el)=>el.children[0].tagName==="LABEL"&&el.children[1].tagName==="BUTTON"')
   park_row(page).get_by_role('button',name='▶ Başlat',exact=True).click()

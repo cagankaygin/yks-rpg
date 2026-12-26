@@ -1,3 +1,27 @@
+## Önceki günlerden telafi (V3.107)
+
+Bugünkü Parkinson → Telafi Havuzu altında **Önceki günlerden kalanlar**
+görünür. Önceki bir günün süre bütçesini doldurup bitiremediğin görevleri
+**Telafiye başla** ile bugün çalışabilirsin. Bugün boş planın olsa da havuz
+kullanılabilir. Tamamlanan görev sonraki gün listeden çıkar; bitmeyenler kalır.
+
+Görev bugüne kopyalanmaz. Kronometre, mola ve yanlış analizi bugünün süresine;
+tamamlama ve XP asıl göreve yazılır. Normal görev için Asıl görevi tamamla,
+sayfa/test için mevcut +1 / Bitir / −1 kontrollerini kullan. Asıl kaynak ve
+hedef miktarı korunur; tamamlanmış eski çalışmaya yeniden XP verilmez.
+Aktarılan ve günlere bölünmüş görevlerde de asıl hedef takip edilir. Önceki
+analiz hedefleri mevcut soru telafisi ve son tarih kurallarını kullanır.
+
+Dağıtılmış eski pay bugün çözülürse `sourceSchedules[key].makeupDays` eski
+kota gününü gerçek çalışma gününe bağlar. `sourcePlans[key].days` ve kitap
+ilerlemesi gerçek günü tutar; bugünün ayrıca planlanmış payı çift sayılmaz.
+Yeniden dağıtımda bu ilerleme baselineda ve geçmiş kota kaydında korunur.
+`makeup:<asıl gün>|<asıl kronometre anahtarı>` süre referansı yeni plan slotu
+oluşturmaz. Mevcut JSON/localStorage/Coach Sync veriyi taşır; yeni tablo veya
+saklama anahtarı yoktur. Koç salt okunur, gelecek gün kilitlidir.
+
+Test: `tests/test_parkinson_carry.py`.
+
 ## Serbest Telafi Havuzu (V3.106)
 
 Telafi Havuzu'ndaki **Telafiye başla** düğmesi ana program bitmeden de
