@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.108</title>
+<title>YKS RPG V3.109</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -159,7 +159,7 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.108</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.109</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -1115,9 +1115,9 @@ function recoveryCoachToggle(item){
  const note=prompt('Hocaya iletilecek not (isteğe bağlı). Bu görev tamamlanmış sayılmayacak.','');if(note===null)return;
  state.recoveryCoach[item.key]={date:today(),note:note.slice(0,500)};save();render()
 }
-function recoveryTarget(d){return state.recoveryDays?.[d]?[4,4,2,0,0,0]:vaultGoalBase(d)}
+function recoveryTarget(d){return vaultMondayExempt(d)?[0,0,0,0,0,0]:state.recoveryDays?.[d]?[4,4,2,0,0,0]:vaultGoalBase(d)}
 function recoverySetMode(day,enabled){
- if(COACH_MODE||day!==today()||day<RECOVERY_START||isRest(day)||!!state.recoveryDays?.[day]===enabled)return false;
+ if(COACH_MODE||day!==today()||day<RECOVERY_START||isRest(day)||vaultMondayExempt(day)||!!state.recoveryDays?.[day]===enabled)return false;
  const current=vaultGoalProgress(day);if(enabled&&current.complete){alert('Bugünün normal analizi zaten tamamlandı.');return false}
  if(!confirm(enabled?'Bugünkü analiz hedefi 10 soruya düşürülsün mü? Kaydedilen sorular korunur, eksilen kota borç olmaz.':'Bugünkü normal analiz hedefi geri getirilsin mi?'))return false;
  state.recoveryDays??={};if(enabled)state.recoveryDays[day]=true;else delete state.recoveryDays[day];
@@ -1138,7 +1138,7 @@ function renderRecoveryPanel(day,wrap){
  group('⏳ Bekleyen / kaçırılan paylar',waiting,true);group('📆 Dağıtımı süren çalışmalar',planned);group('☀️ Seçili günün açık görevleri',fresh);
  const legacy=items.filter(x=>outgoingTransfer(x.day,x.slot)&&!state.recoveryCoach?.[x.key]);if(legacy.length){const section=document.createElement('details');const s=document.createElement('summary');s.textContent='↗ Eski aktarım ve zincir · '+legacy.length;section.append(s,recoveryEmpty('Eski aktarımın günlük Rank geçmişi korunur. Bu kayıtlar kendi aktarım akışından yönetilir.'));for(const item of legacy){const card=document.createElement('div');card.className='recoveryItem';card.append(recoveryEmpty(fmt(item.day)+' · '+taskDisplayName(item.day,item.slot)));if(!COACH_MODE){const b=document.createElement('button');b.textContent='Aktar / zincir';b.disabled=item.effective>today()||recoveryDeadline(item.effective)<today();b.onclick=()=>openRecoveryTransfer(item.day,item.slot);card.append(b)}section.append(card)}details.append(section)}
  const teacher=items.filter(x=>state.recoveryCoach?.[x.key]);if(teacher.length){const section=document.createElement('details');const s=document.createElement('summary');s.textContent='🙋 Hocaya bırakılanlar · '+teacher.length;section.append(s);for(const item of teacher){const card=document.createElement('div');card.className='recoveryItem';card.append(recoveryEmpty(taskDisplayName(item.day,item.slot)+' · '+(state.recoveryCoach[item.key].note||'Not yok')));if(!COACH_MODE){const b=document.createElement('button');b.textContent='Kurtarmaya geri al';b.onclick=()=>recoveryCoachToggle(item);card.append(b)}section.append(card)}details.append(section)}
- if(day===today()&&!isRest(day)&&!COACH_MODE){const settings=document.createElement('details'),s=document.createElement('summary');s.textContent='Analiz hedefi';settings.append(s);const b=document.createElement('button');b.textContent=state.recoveryDays?.[day]?'Normal analize dön':'Kurtarma günü · 10 analiz sorusu';b.onclick=()=>recoverySetMode(day,!state.recoveryDays?.[day]);settings.append(b);details.append(settings)}wrap.append(details);
+ if(day===today()&&!isRest(day)&&!vaultMondayExempt(day)&&!COACH_MODE){const settings=document.createElement('details'),s=document.createElement('summary');s.textContent='Analiz hedefi';settings.append(s);const b=document.createElement('button');b.textContent=state.recoveryDays?.[day]?'Normal analize dön':'Kurtarma günü · 10 analiz sorusu';b.onclick=()=>recoverySetMode(day,!state.recoveryDays?.[day]);settings.append(b);details.append(settings)}wrap.append(details);
 }
 function recoveryEmpty(text){const p=document.createElement('p');p.className='notice';p.textContent=text;return p}
 function openIndependentPagePlan(){
@@ -1191,7 +1191,8 @@ function renderIncomingTransfers(day,wrap){
 }
 
 
-const VAULT_GOAL_START='2026-12-11',VAULT_GOAL_KEY='mandatoryVault';
+const VAULT_GOAL_START='2026-12-11',VAULT_GOAL_KEY='mandatoryVault',VAULT_MONDAY_EXEMPT_FROM='2026-12-28';
+function vaultMondayExempt(d){return d>=VAULT_MONDAY_EXEMPT_FROM&&idx(d)===0}
 const VAULT_GOAL_NAMES=['TYT Matematik','TYT Geometri','TYT Fizik','AYT Matematik','AYT Geometri','AYT Fizik'];
 const VAULT_GOAL_SUBJECTS=[['mathStudy','problem'],['geo'],['physics'],['aytMath'],['aytGeo'],['aytPhysics']];
 const VAULT_GOAL_EXAMS=[{name:'TYT',start:0,end:3},{name:'AYT',start:3,end:6}];
@@ -1222,7 +1223,7 @@ function vaultGoalAllocate(base,available){
 }
 // Daily quota tracks analysis effort; mastery/review scheduling remains separate.
 function reconcileVaultGoalAttempts(d=today()){
- if(COACH_MODE||d!==today()||!state.vaultGoalDays?.[d]||isRest(d))return false;
+ if(COACH_MODE||d!==today()||!state.vaultGoalDays?.[d]||isRest(d)||vaultMondayExempt(d))return false;
  let changed=false;
  for(const q of vaultQuestions()){
   if(Object.hasOwn(state.vaultGoalDays[d].entries,q.id))continue;
@@ -1233,7 +1234,7 @@ function reconcileVaultGoalAttempts(d=today()){
  return changed;
 }
 function ensureVaultGoalDay(d=today()){
- if(COACH_MODE||d!==today()||d<VAULT_GOAL_START||isRest(d))return false;
+ if(COACH_MODE||d!==today()||d<VAULT_GOAL_START||isRest(d)||vaultMondayExempt(d))return false;
  let created=false;
  if(!state.vaultGoalDays?.[d]){
   const available=Array(VAULT_GOAL_NAMES.length).fill(0),ids=new Set();
@@ -1245,11 +1246,13 @@ function ensureVaultGoalDay(d=today()){
 function vaultGoalProgress(d){
  const rec=state.vaultGoalDays?.[d],goals=rec?.goals||recoveryTarget(d),counts=Array(VAULT_GOAL_NAMES.length).fill(0);
  for(const e of Object.values(rec?.entries||{}))counts[e.group]++;
- const total=vaultGoalSum(goals),done=vaultGoalSum(counts.map((n,i)=>Math.min(n,goals[i])));
- return {goals,counts,total,done,complete:total>0&&done===total};
+ const total=vaultGoalSum(goals),done=vaultGoalSum(counts.map((n,i)=>Math.min(n,goals[i]))),complete=total>0&&done===total;
+ // Already completed Monday goals keep their earned XP; unfinished goals are waived without deleting analysis history.
+ if(vaultMondayExempt(d)&&!complete)return {goals:Array(VAULT_GOAL_NAMES.length).fill(0),counts,total:0,done:0,complete:false};
+ return {goals,counts,total,done,complete};
 }
 function vaultGoalReconcileOutside(d){
- const rec=state.vaultGoalDays?.[d];if(!rec||d!==today())return;
+ const rec=state.vaultGoalDays?.[d];if(!rec||d!==today()||vaultMondayExempt(d))return;
  const p=vaultGoalProgress(d),available=Array(VAULT_GOAL_NAMES.length).fill(0);
  for(const q of vaultGoalCandidates(d))available[vaultGoalGroup(q)]++;
  rec.goals=rec.goals.map((n,i)=>Math.min(n,p.counts[i]+available[i]));
@@ -1287,21 +1290,21 @@ function vaultGoalSelect(d,examName,actualDay=d){
  }return ids;
 }
 function startVaultGoal(examName){
- if(COACH_MODE||today()<VAULT_GOAL_START||isRest(today()))return;
+ if(COACH_MODE||today()<VAULT_GOAL_START||isRest(today())||vaultMondayExempt(today()))return;
  if(ensureVaultGoalDay())save();const ids=vaultGoalSelect(today(),examName);
  if(!ids.length){alert('Şu anda hedefe uygun soru kalmadı.');return}
  if(parkBudget(today(),VAULT_GOAL_KEY)){const run=studyRunning();if(run&&(run.taskKey!==VAULT_GOAL_KEY||run.day!==today())||studyBreakRunning()&&!run){alert('Önce mevcut oturumu veya molayı bitir.');return}if(!run){selected=today();startStudyTimerForTask(VAULT_GOAL_KEY,'Zorunlu Soru Analizi');if(!studyRunning())return}}
  showTab('vaultTab');startVaultSession(ids);
 }
 function logVaultGoal(q,d,result,previouslySolved,wasRepeat,actualDay=d){
- if(COACH_MODE||!['solved','partial','failed'].includes(result)||d<VAULT_GOAL_START||isRest(d)||!state.vaultGoalDays?.[d])return;
+ if(COACH_MODE||!['solved','partial','failed'].includes(result)||d<VAULT_GOAL_START||isRest(d)||vaultMondayExempt(d)||!state.vaultGoalDays?.[d])return;
  const group=vaultGoalGroup(q);if(!vaultPhaseAllows(q,d)||q.difficulty==='outside'||vaultGoalCreditedElsewhere(q.id,d,actualDay))return;
  const teacher=result==='failed'&&teacherQuestions().some(t=>t.vaultQuestionId===q.id&&t.addedAt===actualDay);
  const entries=state.vaultGoalDays[d].entries,old=entries[q.id];if(old?.result==='solved')return;
  entries[q.id]={group,result:teacher?'teacher':result,first:result==='solved'&&!previouslySolved,repeat:old?.repeat??wasRepeat,creditedOn:actualDay};
 }
 function startPastVaultGoal(d){
- if(COACH_MODE||d>=today()||d<VAULT_GOAL_START||isRest(d)||today()>recoveryDeadline(d))return;
+ if(COACH_MODE||d>=today()||d<VAULT_GOAL_START||isRest(d)||vaultMondayExempt(d)||today()>recoveryDeadline(d))return;
  const current=vaultGoalProgress(today());if(current.total&&!current.complete){alert('Önce bugünün analizini tamamla. Geçmiş analiz telafisi isteğe bağlıdır.');return}
  const p=vaultGoalProgress(d);if(!p.total||p.complete)return;
  if(!confirm(fmt(d)+' gününün eksik '+(p.total-p.done)+' analiz sorusunu isteğe bağlı telafi etmek ister misin? Çözümler gerçek çözüm tarihinde kaydedilir; XP yalnızca kaynak günün hedefini tamamlayınca verilir.'))return;
@@ -1311,6 +1314,7 @@ function startPastVaultGoal(d){
 }
 function vaultGoalPanel(d,withButton=true){
  const p=vaultGoalProgress(d),box=document.createElement('div');box.className='vaultGoalCard';
+ if(vaultMondayExempt(d)){const h=document.createElement('strong');h.textContent='Pazartesi · Zorunlu soru analizi yok';const info=document.createElement('p');info.className='notice';info.textContent=p.complete?'Daha önce tamamlanan analiz ve '+vaultGoalXP(d)+' XP korundu.':'İstersen Zor Soru Kasası’ndan gönüllü analiz yapabilirsin. Rank etkilenmez.';box.append(h,info);return box}
  const title=document.createElement('strong');title.textContent=(state.recoveryDays?.[d]?'🛠️ Kurtarma Analizi · ':'🔍 Zorunlu Soru Analizi · ')+(p.complete?'✓ ':'')+p.done+'/'+p.total+' · '+vaultGoalXP(d)+' XP';box.append(title);
  const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(recoveryTarget(d))?'Uygun soru sayısına göre kota ayarlandı. TYT ve AYT kotaları birbirine aktarılmaz.':'Aktif sınav hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
  const effort=document.createElement('p');effort.className='notice';effort.textContent='Çözebildim, kısmen çözebildim ve çözemedim sonuçlarının hepsi analiz sayılır. Aynı soru bir günlük hedefte bir kez sayılır; öğrenilme ve tekrar takvimi ayrıdır.';box.append(effort);
@@ -1751,7 +1755,7 @@ function normalizeParkBudgets(raw){
  }
  return out;
 }
-function parkBudget(day,key){return (state.studyTimer?.parkBudgets?.[day]?.[key]||0)*60}
+function parkBudget(day,key){if(key===VAULT_GOAL_KEY&&vaultMondayExempt(day))return 0;return (state.studyTimer?.parkBudgets?.[day]?.[key]||0)*60}
 function parkSetBudget(day,key,minutes){
  if(COACH_MODE||day<today()||!parkItems(day,true).some(x=>x.key===key)||studyRunning()?.day===day&&studyRunning()?.taskKey===key||!Number.isInteger(minutes)||minutes<0||minutes>720)return false;
  const all=state.studyTimer.parkBudgets??={};all[day]??={};
@@ -1803,8 +1807,8 @@ function parkCarryControls(day,item){
 
 function parkItems(day,planning=false){
  if(isRest(day))return [];
- const items=studyTaskGroups(day,false)[0].items;
- if(planning&&day>=VAULT_GOAL_START&&!items.some(x=>x.key===VAULT_GOAL_KEY))items.unshift({key:VAULT_GOAL_KEY,label:'Zorunlu Soru Analizi',planned:true});
+ const items=studyTaskGroups(day,false)[0].items.filter(x=>x.key!==VAULT_GOAL_KEY||!vaultMondayExempt(day));
+ if(planning&&day>=VAULT_GOAL_START&&!vaultMondayExempt(day)&&!items.some(x=>x.key===VAULT_GOAL_KEY))items.unshift({key:VAULT_GOAL_KEY,label:'Zorunlu Soru Analizi',planned:true});
  return items;
 }
 function parkItem(day,key){return parkCarryRef(key)?parkCarryItem(day,key):parkItems(day).find(x=>x.key===key)}
