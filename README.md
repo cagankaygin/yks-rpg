@@ -1,3 +1,28 @@
+## Büyük sayaç ve ekranı açık tutma (V3.111)
+
+Kronometre çalışırken sayaca veya **⛶ Büyük sayaç** düğmesine dokun.
+Büyük görünüm, süre bütçeli çalışmalarda kalan süreyi; yanlış analizinde,
+telafide ve serbest oturumlarda geçen süreyi gösterir. Molalar kendi
+kalan/aşım süreleriyle görünür. Ekrana dokunmak veya Escape yalnızca görünümü
+küçültür; çalışmayı durdurmaz. Tam ekran API’si olmayan cihazlarda tarayıcı
+alanını kaplayan görünüm kullanılır.
+
+Destekleyen HTTPS tarayıcılarında aktif çalışma/mola sırasında Screen Wake
+Lock ile otomatik ekran uykusu önlenir. Durumu hem küçük hem büyük görünümde
+görebilirsin; istek reddedilirse yeniden deneme düğmesi çıkar. Uygulama arka
+plana alınıp geri gelince kilit yeniden istenir. Cihazın güç düğmesiyle ekranı
+kapatması engellenemez; tarayıcı/enerji tasarrufu kilidi bırakabilir. Destek
+yoksa durum açıkça belirtilir. Koç yalnızca büyük görünümü kendi isteğiyle
+açtığında ekranı açık tutma istenir.
+
+Görünüm ve ekran kilidi geçicidir; state, localStorage anahtarı, XP, Rank,
+plan ve mevcut kronometre kayıt biçimi değişmez. Yenileme sonrası mevcut
+kronometre sürer; büyük görünüm kullanıcı dokunuşuyla tekrar açılır.
+
+```bash
+python tests/test_focus_timer.py --supabase-js /path/to/supabase-browser.js
+```
+
 ## Telafide kalan soru sayısı (V3.110)
 
 Telafi satırındaki **Kalan soru** alanına sayıyı yazıp **Kaydet**'e bas.

@@ -76,7 +76,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
   paragraph='makeup:'+PAST+'|paragraph';geo='makeup:'+PAST+'|geo'
-  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.110')
+  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.111')
   before=state(page);xp=page.evaluate('baseEarned()');today_rank=page.evaluate('rankWeights(today())')
   expect(page.locator('#parkDailyPanel')).to_contain_text('Önceki günlerden kalanlar')
   assert len(page.evaluate('parkCarryItems(today())'))==2
