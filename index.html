@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.109</title>
+<title>YKS RPG V3.110</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -155,11 +155,12 @@ button,input,select,textarea{font:inherit}button{min-height:44px;display:inline-
 .parkRow>.parkRowActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}.parkAnalysisChoice{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;color:var(--muted);font-size:12px}.parkAnalysisChoice input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accent)}.parkAnalysisChoice span{white-space:nowrap}.parkRow.analyzing{border-color:#e9be7666}.parkRow .parkAnalysisTime{color:var(--gold);font-variant-numeric:tabular-nums}@media(max-width:680px){.parkRow{flex-wrap:wrap}.parkRow>.parkRowActions{flex:1 0 100%;gap:12px}.parkRow>div:first-child{flex-basis:100%}}
 .parkRow.carryRow{flex-wrap:wrap}.parkRow.carryRow>.sourcePlanControls,.parkRow.carryRow>.parkCarryControls{flex:1 0 100%;margin:8px 0 0}.parkCarryControls button{width:100%}.parkPool h4{color:var(--accent);font-size:13px;margin:18px 0 10px}.carryRow .sourcePlanControls{box-sizing:border-box}.carryRow .sourcePlanControls .actions{display:flex;flex-wrap:wrap}.carryRow .sourcePlanControls .actions button{flex:1;min-width:56px}
 .parkPool>.parkRow+.parkRow{margin-top:10px}
+.parkRow.makeupRow{flex-wrap:wrap}.parkRemainingForm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 0 100%;min-width:0;box-sizing:border-box;margin:7px 0 0;padding-top:8px;border-top:1px solid var(--border)}.parkRemainingLabel{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;font-size:12px;color:var(--muted)}.parkRemainingLabel span{white-space:nowrap}.parkRemainingLabel input{box-sizing:border-box;width:78px;min-width:0;flex:none;text-align:center}.parkRemainingForm button{min-width:68px;min-height:44px;flex:none;padding:8px 10px;font-size:11px}.parkRemainingStatus{flex-basis:100%;font-size:11px;color:var(--warning)}
 </style>
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.109</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.110</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -610,7 +611,7 @@ function taskDisplayName(day,slot){const occ=planSlotOccurrence(day,slot),name=t
 // Keep the historical plan and task IDs intact; the new plan applies only from FLOW_START.
 const STUDY_PLAN=PLAN.map(keys=>keys.filter(k=>k!=='tyt'&&k!=='r1'&&k!=='r2'&&!ANALYSIS_KEYS.includes(k)));
 const SKILLS={geo:{name:'📐 Geometri',sources:{geo:120,anGeo:60,aytGeo:125}},physics:{name:'⚛️ Fizik',sources:{physics:110,anPhysics:60,aytPhysics:115}},chem:{name:'🧪 Kimya',sources:{chem:100,anChem:60,aytChem:100}},bio:{name:'🧬 Biyoloji',sources:{bio:90,anBio:60,aytBio:90}},problem:{name:'🧩 Problem',sources:{r1:60,r2:60,anProblem:60,problem:60}},paragraph:{name:'📖 Paragraf',sources:{paragraph:40}},mat:{name:'🔢 Matematik',sources:{mat:120,anMath:90,mathStudy:100,aytMath:120}},tr:{name:'📝 Türkçe',sources:{tr:80,turkishStudy:85}},grammar:{name:'✍️ Dil Bilgisi',sources:{grammar:90,anGrammar:40}},geoTYT:{name:'🌍 TYT Coğrafya',sources:{geoTYT:80,anGeoTYT:40}},hist:{name:'📜 TYT Tarih',sources:{hist:80,anHist:40}}};
-function emptyState(){return {legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
+function emptyState(){return {legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{},parkRemainingQuestions:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
 let state=emptyState();
 let selected=START,week=START,checkinLoad=0,checkinSat=0,modalLoad=0,modalSat=0;
 const $=id=>document.getElementById(id);
@@ -1423,7 +1424,7 @@ function normalizeStudyTimer(raw){
  const seen=new Set(),breaks=[];
  for(const b of Array.isArray(src.breaks)?src.breaks:[]){const v=normalizeBreak(b);if(!v||seen.has(v.id)||!Number.isFinite(Date.parse(b.endedAt))||!Number.isFinite(Number(b.seconds))||Number(b.seconds)<0)continue;seen.add(v.id);const seconds=Math.round(Number(b.seconds));breaks.push({...v,endedAt:b.endedAt,seconds,overrunSeconds:v.plannedSeconds?Math.max(0,seconds-v.plannedSeconds):0})}
  const breakRunning=normalizeBreak(src.breakRunning);
- return {running,sessions,breaks,parkBudgets:normalizeParkBudgets(src.parkBudgets),breakRunning:breakRunning&&!seen.has(breakRunning.id)?breakRunning:null,updatedAt:Number.isFinite(Date.parse(src.updatedAt))?src.updatedAt:''};
+ return {running,sessions,breaks,parkBudgets:normalizeParkBudgets(src.parkBudgets),parkRemainingQuestions:normalizeParkRemainingQuestions(src.parkRemainingQuestions),breakRunning:breakRunning&&!seen.has(breakRunning.id)?breakRunning:null,updatedAt:Number.isFinite(Date.parse(src.updatedAt))?src.updatedAt:''};
 }
 
 function normalizeLockIn(raw){
@@ -1755,6 +1756,26 @@ function normalizeParkBudgets(raw){
  }
  return out;
 }
+// Question remainders describe makeup work; they never convert source units or award XP.
+function normalizeParkRemainingQuestions(raw){
+ const out={};for(const [day,entries] of Object.entries(raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}))if(validDay(day)&&day>=START&&entries&&typeof entries==='object'&&!Array.isArray(entries)){const clean={};for(const [key,n] of Object.entries(entries))if(parkKeyValid(day,key)&&Number.isInteger(n)&&n>=0&&n<=10000)clean[key]=n;if(Object.keys(clean).length)out[day]=clean}return out;
+}
+function parkQuestionRef(day,key){return parkCarryRef(key)||{day,key}}
+function parkQuestionRemaining(day,key){const ref=parkQuestionRef(day,key),n=state.studyTimer.parkRemainingQuestions?.[ref.day]?.[ref.key];return Number.isInteger(n)&&n>=0?n:null}
+function parkQuestionGoalRecords(day,slot){const out={};for(const [d,entries] of Object.entries(state.studyTimer.parkRemainingQuestions||{})){const found=Object.fromEntries(Object.entries(entries).filter(([key])=>d===day&&key===slot||key==='source:'+day+'|'+slot||key==='transfer:'+day+'|'+slot));if(Object.keys(found).length)out[d]=found}return out}
+function parkSetRemainingQuestions(day,key,value){
+ if(COACH_MODE||day!==today()||selected!==today())return false;
+ const item=parkItem(day,key);if(!item||parkDone(day,key)||!item.carry&&!parkExhausted(day,key))return false;
+ const n=value===null||value===''?null:Number(value);if(n!==null&&(!Number.isInteger(n)||n<0||n>10000))return false;
+ const ref=parkQuestionRef(day,key),all=state.studyTimer.parkRemainingQuestions??={};
+ if(n===null){if(all[ref.day]){delete all[ref.day][ref.key];if(!Object.keys(all[ref.day]).length)delete all[ref.day]}}else{all[ref.day]??={};all[ref.day][ref.key]=n}
+ save();renderParkDaily();return true;
+}
+function renderParkRemainingQuestions(day,item){
+ const form=document.createElement('form');form.className='parkRemainingForm';form.noValidate=true;const label=document.createElement('label'),text=document.createElement('span'),input=document.createElement('input'),saveButton=document.createElement('button'),status=document.createElement('small');label.className='parkRemainingLabel';text.textContent='Kalan soru';input.type='number';input.min='0';input.max='10000';input.step='1';input.inputMode='numeric';input.placeholder='Adet';input.value=parkQuestionRemaining(day,item.key)??'';input.setAttribute('aria-label',item.label+' kalan soru sayısı');input.title='Çözdükçe kalan soruyu kendin güncelle. Test/sayfa hedefi ve XP değişmez. Boş bırakıp kaydetmek eski gösterime döndürür.';saveButton.type='submit';saveButton.textContent='Kaydet';status.className='parkRemainingStatus';status.setAttribute('role','status');status.hidden=true;input.disabled=saveButton.disabled=COACH_MODE||day!==today();label.append(text,input);form.append(label,saveButton,status);
+ form.onsubmit=e=>{e.preventDefault();if(!parkSetRemainingQuestions(day,item.key,input.value.trim())){status.textContent='0–10000 arasında tam sayı gir. Boş bırakıp temizleyebilirsin.';status.hidden=false}};return form;
+}
+
 function parkBudget(day,key){if(key===VAULT_GOAL_KEY&&vaultMondayExempt(day))return 0;return (state.studyTimer?.parkBudgets?.[day]?.[key]||0)*60}
 function parkSetBudget(day,key,minutes){
  if(COACH_MODE||day<today()||!parkItems(day,true).some(x=>x.key===key)||studyRunning()?.day===day&&studyRunning()?.taskKey===key||!Number.isInteger(minutes)||minutes<0||minutes>720)return false;
@@ -1764,8 +1785,7 @@ function parkSetBudget(day,key,minutes){
  save();return true;
 }
 function parkRemoveBudget(day,key){
- const all=state.studyTimer.parkBudgets||{};
- for(const [d,vals] of Object.entries(all)){
+ for(const all of [state.studyTimer.parkBudgets||{},state.studyTimer.parkRemainingQuestions||{}])for(const [d,vals] of Object.entries(all)){
   for(const k of Object.keys(vals))if(d===day&&k===key||k==='source:'+day+'|'+key||k==='transfer:'+day+'|'+key)delete vals[k];
   if(!Object.keys(vals).length)delete all[d];
  }
@@ -1819,6 +1839,7 @@ function parkDone(day,key){
  return isDone(day,key);
 }
 function parkRemainingWork(day,key){
+ const questions=parkQuestionRemaining(day,key);if(questions!==null)return (parkDone(day,key)?0:questions)+' soru';
  const carry=parkCarryRef(key);if(carry)return parkRemainingWork(carry.day,carry.key);
  if(key===VAULT_GOAL_KEY){const p=vaultGoalProgress(day);return Math.max(0,p.total-p.done)+' analiz sorusu'}
  let r=key.startsWith('transfer:')?recoveryRef(key.slice(9)):key.startsWith('source:')?recoveryRef(key.slice(7)):{day,slot:key};
@@ -1864,7 +1885,7 @@ function parkCheckDeadline(){
  if(!done&&(limit===null||runningStudySeconds()<limit))return false;
  const label=run.label,expired=!done;
  endRunningStudySession(run.label,run.taskKey);save();
- if(expired)parkDeadlineBanner(label,'Süre doldu. Kalan çalışma Telafi Havuzu’nda; bugün veya sonraki günlerde devam edebilirsin.');
+ if(expired)parkDeadlineBanner(label,'Süre doldu. Kalan çalışma Telafi Havuzu’nda; bugün veya sonraki günlerde devam edebilirsin. Kalan soru sayısını havuzdaki alana yazabilirsin.');
  render();return true;
 }
 function renderParkClock(run,seconds){
@@ -1903,16 +1924,16 @@ function renderParkDaily(){
  const pending=parkMainPending(day),poolItems=baseItems.filter(x=>parkExhausted(day,x.key));
  function row(item,makeup=false){
   const done=parkDone(day,item.key),target=parkBudget(day,item.key),spent=parkSpent(day,item.key,true),run=studyRunning(),active=run?.day===day&&run.taskKey===item.key,analyzing=active&&run.parkMode==='analysis';
-  const r=document.createElement('div');r.className='parkRow'+(analyzing?' analyzing':'')+(item.carry?' carryRow':'');r.dataset.parkKey=item.key;const left=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small'),analysisTime=document.createElement('small');analysisTime.className='parkAnalysisTime';
+  const r=document.createElement('div');r.className='parkRow'+(analyzing?' analyzing':'')+(item.carry?' carryRow':'')+(makeup?' makeupRow':'');r.dataset.parkKey=item.key;const left=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small'),analysisTime=document.createElement('small');analysisTime.className='parkAnalysisTime';
   name.textContent=(done?'✓ ':'')+item.label;
   meta.textContent=item.carry?fmt(item.carry.day)+' gününden · Bugünkü telafi '+formatStudyDuration(spent)+' · '+parkRemainingWork(day,item.key)+' kaldı':(target?'Hedef '+formatStudyDuration(target)+' · ':'Süre atanmamış · ')+'Çözüm '+formatStudyDuration(spent)+(done&&target&&spent<target?' · '+formatStudyDuration(target-spent)+' kazanıldı':makeup?' · '+parkRemainingWork(day,item.key)+' kaldı':'');
   left.append(name,meta,analysisTime);r.append(left);
   const actions=document.createElement('div');actions.className='parkRowActions';const choice=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');choice.className='parkAnalysisChoice';check.type='checkbox';check.checked=analyzing;check.setAttribute('aria-label',item.label+' yanlış analizi');check.disabled=COACH_MODE||day!==today()||!!run&&!active||!!studyBreakRunning()&&!active;check.onchange=()=>{if(!parkToggleAnalysis(day,item.key,check.checked))check.checked=analyzing};caption.textContent='Yanlış analizi';choice.title='Çözümü kaydedip ek analiz süresini başlatır. İşareti kaldırınca analiz kaydedilir.';choice.append(check,caption);actions.append(choice);
   if(!done){const b=document.createElement('button');b.type='button';b.className=makeup?'gold':'primary';b.textContent=active?(analyzing?'Analiz sürüyor':'Çalışıyor'):makeup?'Telafiye başla':spent?'Devam et':'▶ Başlat';b.disabled=COACH_MODE||day!==today()||!!run||!!studyBreakRunning();b.onclick=()=>{if(item.key===VAULT_GOAL_KEY){startVaultGoal('TYT');return}startStudyTimerForTask(item.key,item.label)};actions.append(b)}
-  r.append(actions);if(item.carry)r.append(parkCarryControls(day,item));return r;
+  r.append(actions);if(makeup&&!done)r.append(renderParkRemainingQuestions(day,item));if(item.carry)r.append(parkCarryControls(day,item));return r;
  }
  baseItems.filter(x=>!parkExhausted(day,x.key)).forEach(item=>rows.append(row(item)));panel.append(rows);
- if(poolItems.length||carryItems.length){const p=document.createElement('p');p.className='notice';p.textContent='Telafiyi ana program bitmeden de çalışabilirsin. Bugünkü süre bugüne, ilerleme ve XP asıl göreve yazılır.';pool.append(p);poolItems.forEach(item=>pool.append(row(item,true)));if(carryItems.length){const h=document.createElement('h4');h.textContent='📅 Önceki günlerden kalanlar';pool.append(h);carryItems.forEach(item=>pool.append(row(item,true)))}panel.append(pool)}else if(items.every(x=>parkDone(day,x.key))){const p=document.createElement('p');p.className='success';p.textContent='✓ Bütün görevler tamamlandı. Serbest zaman senin.';panel.append(p)}
+ if(poolItems.length||carryItems.length){const p=document.createElement('p');p.className='notice';p.textContent='Kalan soruyu not edebilirsin; görevi Bitir/Tamamla ile kapat. Süre bugüne, ilerleme ve XP asıl göreve yazılır.';pool.append(p);poolItems.forEach(item=>pool.append(row(item,true)));if(carryItems.length){const h=document.createElement('h4');h.textContent='📅 Önceki günlerden kalanlar';pool.append(h);carryItems.forEach(item=>pool.append(row(item,true)))}panel.append(pool)}else if(items.every(x=>parkDone(day,x.key))){const p=document.createElement('p');p.className='success';p.textContent='✓ Bütün görevler tamamlandı. Serbest zaman senin.';panel.append(p)}
  renderParkAnalysisTimes();
 }
 
@@ -2801,7 +2822,7 @@ function archiveAndDetachPlan(day,slots){
  const keys=new Set(slots.map(k=>recoveryKey(day,k)));
  for(const k of plannedTasks(day))state.sourceXPBudgets[recoveryKey(day,k)]=taskXP(day,k);
  for(const slot of slots){const key=recoveryKey(day,slot),run=studyRunning();if(run&&((run.day===day&&run.taskKey===slot)||['source:'+key,'transfer:'+key].includes(run.taskKey)||parkRunningCarryGoal(day,slot)))endRunningStudySession(run.label,run.taskKey);
-  const p=sourcePlan(day,slot);state.planHistory??=[];state.planHistory.push({id:vaultId('planedit'),day,slot,subject:taskSubject(day,slot),xp:completedMain(day).find(x=>x.slot===slot)?.xp||0,partial:!isDone(day,slot),source:!!p,at:new Date().toISOString(),record:planClone({goal:p,check:state.checks[checkKey(day,slot)],note:planNoteText(day,slot),transfer:outgoingTransfer(day,slot),schedule:sourceSchedule(day,slot)})});
+  const p=sourcePlan(day,slot);state.planHistory??=[];state.planHistory.push({id:vaultId('planedit'),day,slot,subject:taskSubject(day,slot),xp:completedMain(day).find(x=>x.slot===slot)?.xp||0,partial:!isDone(day,slot),source:!!p,at:new Date().toISOString(),record:planClone({goal:p,check:state.checks[checkKey(day,slot)],note:planNoteText(day,slot),transfer:outgoingTransfer(day,slot),schedule:sourceSchedule(day,slot),parkRemainingQuestions:parkQuestionGoalRecords(day,slot)})});
   parkRemoveBudget(day,slot);delete state.checks[checkKey(day,slot)];delete state.checks[day+'|'+slot];delete state.sourcePlans[key];delete state.sourceSchedules[key];delete state.transfers[key];delete state.recoveryCoach[key];if(state.swaps[day]?.outKey===slot)delete state.swaps[day];delete state.sourceXPBudgets[key];
  }
  // Removing a predecessor explicitly removes its dependency edge, never other work.
@@ -2944,17 +2965,17 @@ function planSessionSummary(a,b){let done=0,total=0;const end=b<today()?b:today(
 
 function planClone(x){return JSON.parse(JSON.stringify(x))}
 function normalizeManualPlanBackups(raw){
- return (Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x.id==='string'&&Number.isFinite(Date.parse(x.at))&&validDay(x.week)&&x.plans&&typeof x.plans==='object'&&x.notes&&typeof x.notes==='object'&&x.sources&&typeof x.sources==='object'&&Array.isArray(x.books)).slice(0,10).map(x=>{const sources=normalizeSourcePlans(x.sources),notes=planClone(x.notes),schedules=normalizeSourceSchedules(x.schedules,sources);classicizeChapterPlans(sources,notes);return {id:x.id,at:x.at,week:x.week,plans:planClone(x.plans),notes,sources,...(x.parkBudgets?{parkBudgets:normalizeParkBudgets(x.parkBudgets)}:{}),xpBudgets:normalizeSourceXPBudgets(x.xpBudgets),schedules,books:planClone(x.books)}})
+ return (Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x.id==='string'&&Number.isFinite(Date.parse(x.at))&&validDay(x.week)&&x.plans&&typeof x.plans==='object'&&x.notes&&typeof x.notes==='object'&&x.sources&&typeof x.sources==='object'&&Array.isArray(x.books)).slice(0,10).map(x=>{const sources=normalizeSourcePlans(x.sources),notes=planClone(x.notes),schedules=normalizeSourceSchedules(x.schedules,sources);classicizeChapterPlans(sources,notes);return {id:x.id,at:x.at,week:x.week,plans:planClone(x.plans),notes,sources,...(x.parkBudgets?{parkBudgets:normalizeParkBudgets(x.parkBudgets)}:{}),...(x.parkRemainingQuestions?{parkRemainingQuestions:normalizeParkRemainingQuestions(x.parkRemainingQuestions)}:{}),xpBudgets:normalizeSourceXPBudgets(x.xpBudgets),schedules,books:planClone(x.books)}})
 }
 function mergeManualPlanBackups(a,b){return [...new Map([...normalizeManualPlanBackups(a),...normalizeManualPlanBackups(b)].map(x=>[x.id,x])).values()].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10)}
 function captureManualPlan(week=plannerWeek||monday(today())){
  const plans={},notes={},sources={},ids=new Set();
  for(const day of datesBetween(week,add(week,6))){plans[day]=[...plannedTasks(day)];notes[day]={};for(const slot of plans[day]){const note=planNoteText(day,slot);if(note)notes[day][slot]=note;const p=sourcePlan(day,slot);if(p){sources[recoveryKey(day,slot)]=planClone(p);if(!p.free)ids.add(p.bookId)}}}
- return {id:vaultId('planbackup'),at:new Date().toISOString(),week,plans,notes,sources,parkBudgets:planClone(Object.fromEntries(Object.entries(state.studyTimer.parkBudgets||{}).filter(([d])=>monday(d)===week))),schedules:Object.fromEntries(Object.entries(state.sourceSchedules||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),xpBudgets:Object.fromEntries(Object.entries(state.sourceXPBudgets||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),books:vaultBooks().filter(b=>ids.has(b.id)).map(b=>({id:b.id,name:b.name,subject:b.subject,progressUnit:b.progressUnit,totalUnits:b.totalUnits,completedUnits:b.completedUnits}))}
+ return {id:vaultId('planbackup'),at:new Date().toISOString(),week,plans,notes,sources,parkBudgets:planClone(Object.fromEntries(Object.entries(state.studyTimer.parkBudgets||{}).filter(([d])=>monday(d)===week))),parkRemainingQuestions:planClone(Object.fromEntries(Object.entries(state.studyTimer.parkRemainingQuestions||{}).filter(([d])=>monday(d)===week))),schedules:Object.fromEntries(Object.entries(state.sourceSchedules||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),xpBudgets:Object.fromEntries(Object.entries(state.sourceXPBudgets||{}).filter(([key])=>monday(recoveryRef(key)?.day||START)===week)),books:vaultBooks().filter(b=>ids.has(b.id)).map(b=>({id:b.id,name:b.name,subject:b.subject,progressUnit:b.progressUnit,totalUnits:b.totalUnits,completedUnits:b.completedUnits}))}
 }
 function manualPlanRestorePreview(backup){
  if(!backup||!validDay(backup.week))return {error:'Geçersiz yedek.'};
- const nextPlans=planClone(state.weekPlans||{}),nextNotes=planClone(state.planNotes||{}),nextSources=planClone(state.sourcePlans||{}),nextBudgets=planClone(state.sourceXPBudgets||{}),nextSchedules=planClone(state.sourceSchedules||{}),nextParkBudgets=planClone(state.studyTimer.parkBudgets||{});let changed=0,locked=0;
+ const nextPlans=planClone(state.weekPlans||{}),nextNotes=planClone(state.planNotes||{}),nextSources=planClone(state.sourcePlans||{}),nextBudgets=planClone(state.sourceXPBudgets||{}),nextSchedules=planClone(state.sourceSchedules||{}),nextParkBudgets=planClone(state.studyTimer.parkBudgets||{}),nextParkRemainingQuestions=planClone(state.studyTimer.parkRemainingQuestions||{});let changed=0,locked=0;
  for(const day of datesBetween(backup.week,add(backup.week,6))){
  const old=plannedTasks(day),desired=backup.plans[day];if(!Array.isArray(desired)||new Set(desired).size!==desired.length||desired.some(k=>!validPlanSlotForDay(day,k)))return {error:'Yedek görevleri geçersiz.'};
  const protectedDayNow=day<today()||isRest(day)||protectedDay(day)||dayHasTransfer(day)||!!currentSwap(day)||studyRunning()?.day===day||old.some(k=>completedPlanSlot(day,k)||sourcePlan(day,k)?.study)||desired.some(k=>backup.sources[recoveryKey(day,k)]?.study||Object.keys(backup.schedules?.[recoveryKey(day,k)]?.baseDays||{}).length||Object.keys(backup.schedules?.[recoveryKey(day,k)]?.history||{}).length)||Object.entries(state.checks||{}).some(([k,v])=>v&&k.startsWith(day+'|'))||studySessions(day).length>0;
@@ -2963,12 +2984,13 @@ function manualPlanRestorePreview(backup){
  const wantedSources=Object.fromEntries(desired.filter(k=>backup.sources[recoveryKey(day,k)]).map(k=>[recoveryKey(day,k),backup.sources[recoveryKey(day,k)]]));
  const oldBudgets=Object.fromEntries(old.filter(k=>Object.hasOwn(nextBudgets,recoveryKey(day,k))).map(k=>[recoveryKey(day,k),nextBudgets[recoveryKey(day,k)]])),wantedBudgets=Object.fromEntries(desired.filter(k=>Object.hasOwn(backup.xpBudgets||{},recoveryKey(day,k))).map(k=>[recoveryKey(day,k),backup.xpBudgets[recoveryKey(day,k)]]));
  const structural=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{bookId:v.bookId,target:v.target,unit:v.unit,free:v.free,untracked:v.untracked,classicNormal:v.classicNormal,legacyStudy:v.legacyStudy,study:v.study}]));
- const parkDiff=Object.hasOwn(backup,'parkBudgets')&&JSON.stringify(nextParkBudgets[day]||{})!==JSON.stringify(backup.parkBudgets[day]||{});const differs=parkDiff||JSON.stringify(old)!==JSON.stringify(desired)||JSON.stringify(noteNow)!==JSON.stringify(backup.notes[day]||{})||JSON.stringify(structural(oldSources))!==JSON.stringify(structural(wantedSources))||JSON.stringify(oldBudgets)!==JSON.stringify(wantedBudgets)||old.some(k=>JSON.stringify(state.sourceSchedules?.[recoveryKey(day,k)])!==JSON.stringify(backup.schedules?.[recoveryKey(day,k)]));
+ const parkDiff=Object.hasOwn(backup,'parkBudgets')&&JSON.stringify(nextParkBudgets[day]||{})!==JSON.stringify(backup.parkBudgets[day]||{});const questionDiff=Object.hasOwn(backup,'parkRemainingQuestions')&&JSON.stringify(nextParkRemainingQuestions[day]||{})!==JSON.stringify(backup.parkRemainingQuestions[day]||{});const differs=questionDiff||parkDiff||JSON.stringify(old)!==JSON.stringify(desired)||JSON.stringify(noteNow)!==JSON.stringify(backup.notes[day]||{})||JSON.stringify(structural(oldSources))!==JSON.stringify(structural(wantedSources))||JSON.stringify(oldBudgets)!==JSON.stringify(wantedBudgets)||old.some(k=>JSON.stringify(state.sourceSchedules?.[recoveryKey(day,k)])!==JSON.stringify(backup.schedules?.[recoveryKey(day,k)]));
  if(!differs)continue;
  if(protectedDayNow){locked++;continue}
  for(const k of old){delete nextSources[recoveryKey(day,k)];delete nextBudgets[recoveryKey(day,k)];delete nextSchedules[recoveryKey(day,k)]}Object.assign(nextBudgets,wantedBudgets);
  for(const [key,p] of Object.entries(wantedSources)){const book=vaultBook(p.bookId);if(!p.free&&(!book||book.subject!==planSlotBase(recoveryRef(key).slot)||sourcePlanTracked(p)&&(book.progressUnit!==p.unit||!book.totalUnits)))return {error:'Yedekteki kaynak eksik veya birimi değişmiş: '+p.bookName};nextSources[key]={...planClone(p),days:{}};if(backup.schedules?.[key])nextSchedules[key]=planClone(backup.schedules[key])}
  if(Object.hasOwn(backup,'parkBudgets')){if(backup.parkBudgets[day])nextParkBudgets[day]=planClone(backup.parkBudgets[day]);else delete nextParkBudgets[day]}
+ if(Object.hasOwn(backup,'parkRemainingQuestions')){if(backup.parkRemainingQuestions[day])nextParkRemainingQuestions[day]=planClone(backup.parkRemainingQuestions[day]);else delete nextParkRemainingQuestions[day]}
  nextPlans[monday(day)]??={};nextPlans[monday(day)][day]=[...desired];
  const extras=Object.fromEntries(Object.entries(nextNotes[day]||{}).filter(([k])=>isExtraStudyKey(day,k)));
  nextNotes[day]={...extras,...Object.fromEntries(Object.entries(backup.notes[day]||{}).filter(([k,v])=>desired.includes(k)&&typeof v==='string'))};if(!Object.keys(nextNotes[day]).length)delete nextNotes[day];changed++;
@@ -2976,14 +2998,14 @@ function manualPlanRestorePreview(backup){
  // Verify all reservations against current book progress; never rewind a book or completed work.
  const sums={};for(const [key,p] of Object.entries(nextSources)){const ref=recoveryRef(key);if(!sourcePlanTracked(p)||!ref||isRest(ref.day))continue;const slots=nextPlans[monday(ref.day)]?.[ref.day]||plannedTasks(ref.day);if(!slots.includes(ref.slot))continue;sums[p.bookId]=(sums[p.bookId]||0)+Math.max(0,p.target-sourcePlanCount(p))}
  for(const [id,n] of Object.entries(sums)){const b=vaultBook(id);if(!b||n>b.totalUnits-b.completedUnits)return {error:'Kalan kaynak kapasitesi yetersiz: '+(b?.name||id)}}
- return {nextPlans,nextNotes,nextSources,nextBudgets,nextSchedules,nextParkBudgets,changed,locked}
+ return {nextPlans,nextNotes,nextSources,nextBudgets,nextSchedules,nextParkBudgets,nextParkRemainingQuestions,changed,locked}
 }
 function restoreManualPlan(backup){
  if(COACH_MODE||manualSaveBusy)return;const p=manualPlanRestorePreview(backup);if(p.error){alert(p.error);return}
  if(!p.changed){alert(p.locked?'Farklı günler kilitli; mevcut çalışma kayıtları korunuyor.':'Program zaten bu yedekle aynı.');return}
  if(!confirm(p.changed+' gün geri yüklenecek. '+p.locked+' kilitli/geçmiş gün korunacak. XP, kronometre ve kaynak ilerlemesi geri alınmayacak. Devam edilsin mi?'))return;
  const previous=captureManualPlan(backup.week);state.manualPlanBackups=mergeManualPlanBackups([previous],state.manualPlanBackups);
- state.weekPlans=p.nextPlans;state.planNotes=p.nextNotes;state.sourcePlans=p.nextSources;state.sourceXPBudgets=p.nextBudgets;state.sourceSchedules=p.nextSchedules;state.studyTimer.parkBudgets=p.nextParkBudgets;clearPlanNoteDrafts();save();render()
+ state.weekPlans=p.nextPlans;state.planNotes=p.nextNotes;state.sourcePlans=p.nextSources;state.sourceXPBudgets=p.nextBudgets;state.sourceSchedules=p.nextSchedules;state.studyTimer.parkBudgets=p.nextParkBudgets;state.studyTimer.parkRemainingQuestions=p.nextParkRemainingQuestions;clearPlanNoteDrafts();save();render()
 }
 function manualDraftCount(){let n=0;for(const [key,v] of planNoteDrafts){const r=recoveryRef(key);if(r&&canEditPlanNote(r.day,r.slot)&&v.text.trim()!==planNoteText(r.day,r.slot))n++}for(const v of planAddDrafts.values())if(v.text?.trim())n++;for(const v of sourcePlanDrafts.values())if(v.bookId||v.note?.trim())n++;return n}
 function flushManualNotes(week){

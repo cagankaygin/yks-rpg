@@ -1,3 +1,22 @@
+## Telafide kalan soru sayısı (V3.110)
+
+Telafi satırındaki **Kalan soru** alanına sayıyı yazıp **Kaydet**'e bas.
+Örneğin otomatik “2 test kaldı” bilgisi yerine “17 soru kaldı” gösterilir.
+Soru adedini çözdükçe kendin güncelle; boş bırakıp kaydetmek asıl test/sayfa
+birimine döner. Sıfır girilebilir, ancak görevi Bitir/Tamamla ile kapatırsın.
+Bu bilgi asıl hedefi, kitap ilerlemesini, tamamlanmayı veya XP'yi değiştirmez.
+
+Dünden kalan telafinin sayısı bugünkü referans üzerinden aynı asıl kayıtla
+saklanır. Yenileme, JSON, mevcut Coach Sync ve plan yedekleri ile taşınır;
+koç salt okunur, gelecek gün düzenlemesi kilitlidir. Görev silinirse soru
+notu arşivde/yedekte korunur. Yeni programa kopyalarken bu kalan iş notu
+kopyalanmaz. Sayaç duraklatılmaz, yeniden başlatılmaz veya süre eklenmez.
+
+Veri: `studyTimer.parkRemainingQuestions[asılGün][asılKronometreAnahtarı]`.
+Eski kayıtlar `{}` varsayılanıyla açılır; yeni tablo veya localStorage
+anahtarı yoktur. Pazartesi analiz muafiyeti ve mevcut bakiye sıfırlama
+sürümü korunur. Test: `tests/test_makeup_questions.py`.
+
 ## Önceki günlerden telafi (V3.107)
 
 Bugünkü Parkinson → Telafi Havuzu altında **Önceki günlerden kalanlar**
