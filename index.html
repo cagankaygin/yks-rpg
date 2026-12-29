@@ -1173,13 +1173,13 @@ function recoveryCoachToggle(item){
  const note=prompt('Hocaya iletilecek not (isteğe bağlı). Bu görev tamamlanmış sayılmayacak.','');if(note===null)return;
  state.recoveryCoach[item.key]={date:today(),note:note.slice(0,500)};save();render()
 }
-function recoveryTarget(d){return vaultMondayExempt(d)?[0,0,0,0,0,0]:state.recoveryDays?.[d]?(vaultAytEnabled(d)?[1,3,1,1,3,1]:[4,4,2,0,0,0]):vaultGoalBase(d)}
+function recoveryTarget(d){return vaultMondayExempt(d)?[0,0,0,0,0,0]:state.recoveryDays?.[d]?(vaultAytEnabled(d)?[1,6,1,1,0,1]:[4,4,2,0,0,0]):vaultGoalBase(d)}
 function recoverySetMode(day,enabled){
  if(COACH_MODE||day!==today()||day<RECOVERY_START||isRest(day)||vaultMondayExempt(day)||!!state.recoveryDays?.[day]===enabled)return false;
  const current=vaultGoalProgress(day);if(enabled&&current.complete){alert('Bugünün normal analizi zaten tamamlandı.');return false}
  if(!confirm(enabled?'Bugünkü analiz hedefi 10 soruya düşürülsün mü? Kaydedilen sorular korunur, eksilen kota borç olmaz.':'Bugünkü normal analiz hedefi geri getirilsin mi?'))return false;
  state.recoveryDays??={};if(enabled)state.recoveryDays[day]=true;else delete state.recoveryDays[day];
- if(day>=VAULT_GOAL_START){const counts=current.counts,available=[...counts];for(const q of vaultGoalCandidates(day))available[vaultGoalGroup(q)]++;
+ if(day>=VAULT_GOAL_START){const counts=current.counts,available=[...counts];for(const q of vaultGoalCandidates(day))available[vaultGoalGroup(q,day)]++;
  const base=recoveryTarget(day),goals=vaultGoalAllocate(base,available,day);
  state.vaultGoalDays??={};state.vaultGoalDays[day]={goals:goals.map((n,i)=>Math.max(n,Math.min(counts[i],current.goals[i]))),entries:state.vaultGoalDays[day]?.entries||{}}}
  save();render();return true
@@ -1256,13 +1256,13 @@ const VAULT_GOAL_SUBJECTS=[['mathStudy','problem'],['geo'],['physics'],['aytMath
 const VAULT_GOAL_EXAMS=[{name:'TYT',start:0,end:3},{name:'AYT',start:3,end:6}];
 // V3.114: start tomorrow so today's existing quota, records and Rank stay intact.
 const VAULT_AYT_FROM='2026-12-30';
-const VAULT_GOAL_GEOMETRY_GROUPS=[1,4];
-function vaultGoalMixedBase(d){return [0,2,3].includes(idx(d))?[3,6,2,5,6,3]:[2,5,2,4,5,2]}
+// Slot 1 is the common geometry quota from activation; slot 4 remains reserved for historical compatibility.
+function vaultGoalMixedBase(d){return [0,2,3].includes(idx(d))?[4,8,2,5,0,3]:[4,8,2,4,0,2]}
 function vaultAytEnabled(d){return !!VAULT_AYT_FROM&&d>=VAULT_AYT_FROM}
 function vaultGoalBase(d){return vaultAytEnabled(d)?vaultGoalMixedBase(d):[0,2,3].includes(idx(d))?[10,9,6,0,0,0]:[8,7,5,0,0,0]}
-function vaultGoalExamList(d){return VAULT_GOAL_EXAMS.filter(e=>e.name==='TYT'||vaultAytEnabled(d))}
-function vaultPhaseAllows(q,d=today()){const g=vaultGoalGroup(q);return g>=0&&(g<3||vaultAytEnabled(d))}
-function vaultGoalGroup(q){return VAULT_GOAL_SUBJECTS.findIndex(keys=>keys.includes(vaultQuestionSubject(q)))}
+function vaultGoalExamList(d){return vaultAytEnabled(d)?[{name:'Geometri',key:'geometry',groups:[1,4]},{name:'TYT',key:'TYT',groups:[0,2]},{name:'AYT',key:'AYT',groups:[3,5]}]:[{name:'TYT',key:'TYT',groups:[0,1,2]}]}
+function vaultPhaseAllows(q,d=today()){const g=vaultGoalGroup(q,d);return g>=0&&(g<3||vaultAytEnabled(d))}
+function vaultGoalGroup(q,d=today()){const g=VAULT_GOAL_SUBJECTS.findIndex(keys=>keys.includes(vaultQuestionSubject(q)));return vaultAytEnabled(d)&&g===4?1:g}
 function vaultGoalSum(a){return a.reduce((n,x)=>n+x,0)}
 function normalizeVaultGoalDays(raw){
  const out={};for(const [d,v] of Object.entries(raw&&typeof raw==='object'?raw:{})){
@@ -1278,10 +1278,10 @@ function vaultGoalCandidates(d,actualDay=d){
 }
 function vaultGoalAllocate(base,available,day){
  const goals=base.map((n,i)=>Math.min(n,available[i]));
+ // Fixed per-subject quotas for the combined phase; insufficient eligible questions waive that part only.
+ if(vaultAytEnabled(day))return goals;
  for(const exam of VAULT_GOAL_EXAMS){
   let left=vaultGoalSum(base.slice(exam.start,exam.end))-vaultGoalSum(goals.slice(exam.start,exam.end));
-  // Fill shortages with spare geometry first, but never transfer between exams.
-  if(vaultAytEnabled(day)&&left>0){const geo=exam.start+1,n=Math.min(left,Math.max(0,available[geo]-goals[geo]));goals[geo]+=n;left-=n}
   while(left>0){let moved=false;for(let i=exam.start;i<exam.end;i++)if(left&&goals[i]<available[i]){goals[i]++;left--;moved=true}if(!moved)break}
  }
  return goals;
@@ -1303,7 +1303,7 @@ function ensureVaultGoalDay(d=today()){
  let created=false;
  if(!state.vaultGoalDays?.[d]){
   const available=Array(VAULT_GOAL_NAMES.length).fill(0),ids=new Set();
-  for(const q of [...vaultGoalCandidates(d),...vaultQuestions().filter(q=>vaultPhaseAllows(q,d)&&q.difficulty!=='outside'&&!vaultGoalCreditedElsewhere(q.id,d,d)&&(q.history||[]).some(h=>h.date===d&&['solved','partial','failed'].includes(h.result)))])if(!ids.has(q.id)){ids.add(q.id);available[vaultGoalGroup(q)]++}
+  for(const q of [...vaultGoalCandidates(d),...vaultQuestions().filter(q=>vaultPhaseAllows(q,d)&&q.difficulty!=='outside'&&!vaultGoalCreditedElsewhere(q.id,d,d)&&(q.history||[]).some(h=>h.date===d&&['solved','partial','failed'].includes(h.result)))])if(!ids.has(q.id)){ids.add(q.id);available[vaultGoalGroup(q,d)]++}
   state.vaultGoalDays??={};state.vaultGoalDays[d]={goals:vaultGoalAllocate(recoveryTarget(d),available,d),entries:{}};created=true;
  }
  return reconcileVaultGoalAttempts(d)||created;
@@ -1319,7 +1319,7 @@ function vaultGoalProgress(d){
 function vaultGoalReconcileOutside(d){
  const rec=state.vaultGoalDays?.[d];if(!rec||d!==today()||vaultMondayExempt(d))return;
  const p=vaultGoalProgress(d),available=Array(VAULT_GOAL_NAMES.length).fill(0);
- for(const q of vaultGoalCandidates(d))available[vaultGoalGroup(q)]++;
+ for(const q of vaultGoalCandidates(d))available[vaultGoalGroup(q,d)]++;
  rec.goals=rec.goals.map((n,i)=>Math.min(n,p.counts[i]+available[i]));
 }
 function vaultGoalRequired(d){return d>=VAULT_GOAL_START&&!isRest(d)&&vaultGoalProgress(d).total>0}
@@ -1344,12 +1344,12 @@ function vaultGoalSelect(d,examName,actualDay=d){
  const p=vaultGoalProgress(d),candidates=vaultGoalCandidates(d,actualDay),ids=[],counts={};for(const id of Object.keys(state.vaultGoalDays?.[d]?.entries||{})){const q=vaultQuestions().find(x=>x.id===id);if(q&&vaultIsRank(q.difficulty))counts[q.difficulty]=(counts[q.difficulty]||0)+1}
  const priority=q=>q.lastResult==='failed'?0:q.lastResult==='partial'?1:q.active&&q.nextDueAt<actualDay?2:q.active?3:4;
  const sort=(a,b)=>priority(a)-priority(b)||String(a.nextDueAt||a.firstEligibleAt).localeCompare(String(b.nextDueAt||b.firstEligibleAt))||a.addedAt.localeCompare(b.addedAt);
- const order=vaultAytEnabled(d)?[1,4,0,3,2,5]:[0,1,2,3,4,5];
+ const order=vaultAytEnabled(d)?[1,0,3,2,5]:[0,1,2];
+ const subset=examName?vaultGoalExamList(d).find(e=>e.key===examName)?.groups||[]:order;
  for(const i of order){
-  if(examName==='geometry'){if(!VAULT_GOAL_GEOMETRY_GROUPS.includes(i))continue}
-  else if(examName&&VAULT_GOAL_EXAMS.find(e=>i>=e.start&&i<e.end)?.name!==examName)continue;
+  if(!subset.includes(i))continue;
   const remaining=Math.max(0,p.goals[i]-p.counts[i]);if(!remaining)continue;
- const group=candidates.filter(q=>vaultGoalGroup(q)===i).sort(sort),repeat=q=>q.active&&q.lastResult==='solved'&&q.successStage>0;
+ const group=candidates.filter(q=>vaultGoalGroup(q,d)===i).sort(sort),repeat=q=>q.active&&q.lastResult==='solved'&&q.successStage>0;
  const fresh=group.filter(q=>!repeat(q)),reviews=group.filter(repeat),already=Object.values(state.vaultGoalDays?.[d]?.entries||{}).filter(e=>e.group===i&&!e.repeat).length;
  const nf=Math.max(0,Math.min(remaining,Math.round(p.goals[i]*.6)-already)),picked=[...vaultRankMixPick(fresh,nf,counts,priority),...vaultRankMixPick(reviews,remaining-nf,counts,priority)];
  picked.push(...vaultRankMixPick(group.filter(q=>!picked.includes(q)),remaining-picked.length,counts,priority));
@@ -1365,7 +1365,7 @@ function startVaultGoal(examName){
 }
 function logVaultGoal(q,d,result,previouslySolved,wasRepeat,actualDay=d){
  if(COACH_MODE||!['solved','partial','failed'].includes(result)||d<VAULT_GOAL_START||isRest(d)||vaultMondayExempt(d)||!state.vaultGoalDays?.[d])return;
- const group=vaultGoalGroup(q);if(!vaultPhaseAllows(q,d)||q.difficulty==='outside'||vaultGoalCreditedElsewhere(q.id,d,actualDay))return;
+ const group=vaultGoalGroup(q,d);if(!vaultPhaseAllows(q,d)||q.difficulty==='outside'||vaultGoalCreditedElsewhere(q.id,d,actualDay))return;
  const teacher=result==='failed'&&teacherQuestions().some(t=>t.vaultQuestionId===q.id&&t.addedAt===actualDay);
  const entries=state.vaultGoalDays[d].entries,old=entries[q.id];if(old?.result==='solved')return;
  entries[q.id]={group,result:teacher?'teacher':result,first:result==='solved'&&!previouslySolved,repeat:old?.repeat??wasRepeat,creditedOn:actualDay};
@@ -1383,19 +1383,13 @@ function vaultGoalPanel(d,withButton=true){
  const p=vaultGoalProgress(d),box=document.createElement('div');box.className='vaultGoalCard';
  if(vaultMondayExempt(d)){const h=document.createElement('strong');h.textContent='Pazartesi · Zorunlu soru analizi yok';const info=document.createElement('p');info.className='notice';info.textContent=p.complete?'Daha önce tamamlanan analiz ve '+vaultGoalXP(d)+' XP korundu.':'İstersen Zor Soru Kasası’ndan gönüllü analiz yapabilirsin. Rank etkilenmez.';box.append(h,info);return box}
  const title=document.createElement('strong');title.textContent=(state.recoveryDays?.[d]?'🛠️ Kurtarma Analizi · ':'🔍 Zorunlu Soru Analizi · ')+(p.complete?'✓ ':'')+p.done+'/'+p.total+' · '+vaultGoalXP(d)+' XP';box.append(title);
- const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(recoveryTarget(d))?'Uygun soru sayısına göre kota ayarlandı. TYT ve AYT kotaları birbirine aktarılmaz.':'Aktif sınav hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
+ const info=document.createElement('p');info.className='notice';info.textContent=isRest(d)?'Boş gün bileti: analizden muafsın.':p.total===0?'Bugün uygun soru yok; Rank etkilenmez.':p.total<vaultGoalSum(recoveryTarget(d))?'Uygun soru sayısına göre kota ayarlandı; eksik soru yüzünden Rank cezası yok.':'Aktif sınav hedefleri tamamlanınca otomatik işaretlenir.';box.append(info);
  const effort=document.createElement('p');effort.className='notice';effort.textContent='Çözebildim, kısmen çözebildim ve çözemedim sonuçlarının hepsi analiz sayılır. Aynı soru bir günlük hedefte bir kez sayılır; öğrenilme ve tekrar takvimi ayrıdır.';box.append(effort);
- if(vaultAytEnabled(d)&&!isRest(d)){
-  const total=VAULT_GOAL_GEOMETRY_GROUPS.reduce((n,i)=>n+p.goals[i],0),done=VAULT_GOAL_GEOMETRY_GROUPS.reduce((n,i)=>n+Math.min(p.counts[i],p.goals[i]),0);
-  const section=document.createElement('div');section.className='vaultGoalCard';
-  const heading=document.createElement('strong');heading.textContent='📐 Geometri önceliği · '+done+'/'+total;section.append(heading);
-  if(withButton){const b=document.createElement('button');b.type='button';b.className='primary';b.textContent=!total?'Uygun geometri sorusu yok':done===total?'✓ Geometri tamamlandı':'Geometri hedeflerini çöz';b.disabled=COACH_MODE||d!==today()||done===total;b.onclick=()=>startVaultGoal('geometry');section.append(b)}
-  box.append(section);
- }
  for(const exam of vaultGoalExamList(d)){
- const section=document.createElement('div');section.className='vaultGoalCard';const h=document.createElement('strong'),total=vaultGoalSum(p.goals.slice(exam.start,exam.end)),done=vaultGoalSum(p.counts.slice(exam.start,exam.end).map((n,i)=>Math.min(n,p.goals[exam.start+i])));h.textContent=exam.name+' · '+done+'/'+total;section.append(h);
- for(let i=exam.start;i<exam.end;i++){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const num=document.createElement('b');num.textContent=Math.min(p.counts[i],p.goals[i])+'/'+p.goals[i];line.append(name,num);section.append(line)}
- if(withButton){const b=document.createElement('button');b.type='button';b.className='primary';b.textContent=total===0?'Uygun soru yok':done===total?'✓ '+exam.name+' tamamlandı':exam.name+' hedef sorularını çöz';b.disabled=COACH_MODE||d!==today()||done===total||isRest(d);b.onclick=()=>startVaultGoal(exam.name);section.append(b)}box.append(section);
+  const section=document.createElement('div');section.className='vaultGoalCard';const h=document.createElement('strong'),total=exam.groups.reduce((n,i)=>n+p.goals[i],0),done=exam.groups.reduce((n,i)=>n+Math.min(p.counts[i],p.goals[i]),0);
+  h.textContent=(exam.key==='geometry'?'📐 Geometri':exam.name)+' · '+done+'/'+total;section.append(h);
+  if(exam.key!=='geometry'){for(const i of exam.groups){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const num=document.createElement('b');num.textContent=Math.min(p.counts[i],p.goals[i])+'/'+p.goals[i];line.append(name,num);section.append(line)}}
+  if(withButton){const b=document.createElement('button');b.type='button';b.className='primary';b.textContent=total===0?'Uygun soru yok':done===total?'✓ '+exam.name+' tamamlandı':exam.name+' hedef sorularını çöz';b.disabled=COACH_MODE||d!==today()||done===total||isRest(d);b.onclick=()=>startVaultGoal(exam.key);section.append(b)}box.append(section);
  }
  if(withButton&&d<today()&&d>=VAULT_GOAL_START&&!p.complete&&p.total&&!isRest(d)&&today()<=recoveryDeadline(d)&&!COACH_MODE){const b=document.createElement('button');b.type='button';b.textContent='İsteğe bağlı geçmiş analiz telafisi';b.onclick=()=>startPastVaultGoal(d);box.append(b)}return box;
 }
@@ -1404,9 +1398,10 @@ function vaultGoalWeekPanel(d){
  const info=document.createElement('p');info.className='notice';info.textContent=fmt(start)+' – '+fmt(end);box.append(info);
  const totals=Array(VAULT_GOAL_NAMES.length).fill(0),done=Array(VAULT_GOAL_NAMES.length).fill(0),first=Array(VAULT_GOAL_NAMES.length).fill(0),repeat=Array(VAULT_GOAL_NAMES.length).fill(0),teacher=Array(VAULT_GOAL_NAMES.length).fill(0);
  for(let day=start;day<=end&&day<=today();day=add(day,1)){if(day<VAULT_GOAL_START||isRest(day))continue;const p=vaultGoalProgress(day);for(let i=0;i<totals.length;i++){totals[i]+=p.goals[i];done[i]+=Math.min(p.counts[i],p.goals[i])}for(const e of Object.values(state.vaultGoalDays?.[day]?.entries||{})){if(e.first)first[e.group]++;if(e.repeat&&e.result==='solved')repeat[e.group]++;if(e.result==='teacher')teacher[e.group]++}}
- for(const exam of VAULT_GOAL_EXAMS.filter(e=>e.name==='TYT'||vaultAytEnabled(end<today()?end:today())||totals.slice(e.start,e.end).some(Boolean))){const sum=a=>vaultGoalSum(a.slice(exam.start,exam.end));const added=vaultQuestions().filter(q=>vaultGoalGroup(q)>=exam.start&&vaultGoalGroup(q)<exam.end&&q.difficulty!=='outside'&&q.addedAt>=start&&q.addedAt<=end&&q.addedAt<=today()).length;
+ const reportDay=end<today()?end:today();
+ for(const exam of vaultGoalExamList(reportDay)){const sum=a=>exam.groups.reduce((n,i)=>n+a[i],0);const added=vaultQuestions().filter(q=>exam.groups.includes(vaultGoalGroup(q,reportDay))&&q.difficulty!=='outside'&&q.addedAt>=start&&q.addedAt<=end&&q.addedAt<=today()).length;
  const h=document.createElement('strong');h.textContent=exam.name+' · '+sum(done)+'/'+sum(totals)+' hedef';box.append(h);
- for(let i=exam.start;i<exam.end;i++){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const n=document.createElement('b');n.textContent=done[i]+'/'+totals[i];line.append(name,n);box.append(line)}
+ if(exam.key!=='geometry')for(const i of exam.groups){const line=document.createElement('div');line.className='vaultGoalLine';const name=document.createElement('span');name.textContent=VAULT_GOAL_NAMES[i];const n=document.createElement('b');n.textContent=done[i]+'/'+totals[i];line.append(name,n);box.append(line)}
  const detail=document.createElement('p');detail.className='notice';detail.textContent='Yeni kayıt '+added+' · İlk bağımsız çözüm '+sum(first)+' · Başarılı tekrar '+sum(repeat)+' · Hocaya sor '+sum(teacher)+' · İlk çözüm farkı '+(added-sum(first));box.append(detail);
  }return box;
 }
