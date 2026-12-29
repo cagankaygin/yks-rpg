@@ -72,7 +72,7 @@ def restore_json(page,saved):
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
-  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.111')
+  page=context(browser,fixture);daily(page);expect(page).to_have_title('YKS RPG V3.112')
   before=state(page);mechanics=game(page);non_timer=rest_state(page)
   expect(pool_row(page)).to_contain_text('2 test kaldı')
   expect(pool_row(page,'physics').locator('.parkRemainingForm')).to_have_count(0)

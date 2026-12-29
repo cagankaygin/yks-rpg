@@ -1,3 +1,14 @@
+## Parkinson'dan büyük sayaç ve yeni odak tasarımı (V3.112)
+
+**Büyük sayaç** artık Parkinson · Zaman Bütçesi başlığında ve çalışan dersin
+satırında da bulunur. Çalışmayı başlatınca etkinleşir; yanlış analizi,
+telafi ve o çalışmanın molasında aynı büyük görünümü açar. Başka bir güne
+bakarken o günün düğmesi etkinleşmez. Koç, çalışan sayacı salt okunur açabilir.
+
+Büyük ekran; ince rakamlar, sıcak koyu tonlar ve kalan süreyi gösteren sade
+bir ilerleme çizgisiyle yenilendi. Dokunarak küçültme ve ekranı açık tutma
+korundu. Sayaç, süre kayıtları, XP ve veri yapısı değişmez.
+
 ## Büyük sayaç ve ekranı açık tutma (V3.111)
 
 Kronometre çalışırken sayaca veya **⛶ Büyük sayaç** düğmesine dokun.

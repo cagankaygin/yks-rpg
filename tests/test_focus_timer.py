@@ -81,16 +81,24 @@ def no_focus_overflow(page):
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
-  page=context(browser,fixture);expect(page).to_have_title('YKS RPG V3.111')
-  base=non_timer(page);mechanics=game(page);start(page);awake(page)
+  page=context(browser,fixture);expect(page).to_have_title('YKS RPG V3.112')
+  base=non_timer(page);mechanics=game(page)
+  expect(page.locator('#parkTimerFocusOpen')).to_be_disabled();assert park_row(page).locator('[data-park-focus]').count()==0
+  park_row(page).get_by_role('button',name='▶ Başlat',exact=True).click();awake(page)
+  expect(page.locator('#parkTimerFocusOpen')).to_be_enabled();expect(park_row(page).locator('[data-park-focus]')).to_be_visible()
+  page.locator('#parkDailyPanel').screenshot(path='/tmp/yks-park-focus-button.png')
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   expect(page.locator('#timerFocus')).to_be_hidden();assert page.evaluate('deviceTest.fullscreenRequests')==0
-  page.locator('#studyTimerClock').click();expect(page.locator('#timerFocusTime')).to_have_text('20:00')
+  before_open=state(page);page.locator('#parkTimerFocusOpen').click();expect(page.locator('#timerFocusTime')).to_have_text('20:00');assert state(page)==before_open
   assert page.evaluate('document.querySelector("main").inert&&document.fullscreenElement===document.getElementById("timerFocus")')
   advance(page,60);expect(page.locator('#timerFocusTime')).to_have_text('19:00')
   assert abs(float(page.locator('#timerFocusProgress').evaluate('el=>el.style.strokeDashoffset'))-5)<.01
   saved=state(page);shrink(page);assert state(page)==saved and page.evaluate('studyRunning()') is not None;awake(page)
-  open_focus(page);page.keyboard.press('Escape');expect(page.locator('#timerFocus')).to_be_hidden();assert not page.evaluate('document.querySelector("main").inert')
+  park_row(page).locator('[data-park-focus]').click();page.keyboard.press('Escape');expect(page.locator('#timerFocus')).to_be_hidden();assert not page.evaluate('document.querySelector("main").inert')
   open_focus(page);page.evaluate('document.exitFullscreen()');expect(page.locator('#timerFocus')).to_be_hidden()
+  live=page.evaluate('studyRunning()');page.evaluate('navigateStudyDay("2026-12-15")');expect(page.locator('#parkTimerFocusOpen')).to_be_disabled()
+  page.evaluate('navigateStudyDay(today())');expect(page.locator('#parkTimerFocusOpen')).to_be_enabled();assert page.evaluate('studyRunning()')==live
+  print('PASS: Parkinson header and running-row entry points reuse the same timer; idle/future controls disabled and opening never mutates state.')
   page.evaluate('deviceTest.hidden=true;document.dispatchEvent(new Event("visibilitychange"))');assert page.evaluate('deviceTest.tokens.every(t=>t.released)')
   page.evaluate('deviceTest.hidden=false;document.dispatchEvent(new Event("visibilitychange"))');awake(page)
   saved=state(page);page.reload(wait_until='networkidle');assert state(page)==saved;expect(page.locator('#timerFocus')).to_be_hidden();awake(page)
@@ -101,7 +109,7 @@ try:
   shrink(page);awake(page,False);assert page.evaluate('deviceTest.tokens.every(t=>t.released)')
   print('PASS: 20:00 ->19:00 ->00:00 real budget, exact existing deadline, no auto-fullscreen, tap/Escape/native exit only shrink; XP/checks/Rank/Boss/streak/quest unchanged; reload retains timer; wake release/reacquire and stop release.')
 
-  analysis=context(browser,fixture);start(analysis,True);open_focus(analysis);advance(analysis,75)
+  analysis=context(browser,fixture);start(analysis,True);park_row(analysis).locator('[data-park-focus]').click();advance(analysis,75)
   expect(analysis.locator('#timerFocusCaption')).to_have_text('YANLIŞ ANALİZİ');expect(analysis.locator('#timerFocusTime')).to_have_text('01:15');shrink(analysis)
   analysis.locator('#studyTimerPause').click();open_focus(analysis);advance(analysis,30)
   expect(analysis.locator('#timerFocusCaption')).to_have_text('MOLA SÜRESİ');assert analysis.evaluate('runningStudySeconds()')==75
@@ -111,7 +119,7 @@ try:
   expect(analysis.locator('#timerFocusCaption')).to_have_text('MOLA AŞIMI');expect(analysis.locator('#timerFocusTime')).to_have_text('+00:10');assert analysis.evaluate('studyBreakRunning()') is not None
   shrink(analysis);analysis.locator('#studyBreakEnd').click();awake(analysis,False)
   makeup=context(browser,fixture);start(makeup);advance(makeup,1200);start(makeup);assert makeup.evaluate('studyRunning().parkMode')=='makeup'
-  open_focus(makeup);advance(makeup,125);expect(makeup.locator('#timerFocusCaption')).to_have_text('TELAFİ SÜRESİ');expect(makeup.locator('#timerFocusTime')).to_have_text('02:05')
+  park_row(makeup).locator('[data-park-focus]').click();advance(makeup,125);expect(makeup.locator('#timerFocusCaption')).to_have_text('TELAFİ SÜRESİ');expect(makeup.locator('#timerFocusTime')).to_have_text('02:05')
   print('PASS: analysis/makeup show elapsed; free pause freezes work; structured break countdown and silent overrun continue independently.')
 
   long=copy.deepcopy(fixture);long['studyTimer']['parkBudgets'][DAY]['paragraph']=120
@@ -121,6 +129,8 @@ try:
    tablet.set_viewport_size({'width':width,'height':height});no_focus_overflow(tablet)
   tablet.set_viewport_size({'width':360,'height':800});tablet.screenshot(path='/tmp/yks-focus-mobile.png')
   tablet.set_viewport_size({'width':768,'height':1024});tablet.screenshot(path='/tmp/yks-focus-tablet.png')
+  shrink(tablet);tablet.evaluate('stopStudyTimer();state.studyTimer.sessions=[];state.studyTimer.parkBudgets[today()].paragraph=20;render()');start(tablet);tablet.locator('#parkTimerFocusOpen').click();advance(tablet,65)
+  tablet.screenshot(path='/tmp/yks-focus-refined-tablet.png');tablet.set_viewport_size({'width':360,'height':800});tablet.screenshot(path='/tmp/yks-focus-refined-mobile.png')
   print('PASS: long task names / HH:MM:SS fit 360px portrait, 768px tablet, 1280px desktop and 800x360 landscape without overflow.')
 
   denied=context(browser,fixture,mode='denied');start(denied);expect(denied.locator('#studyWakeStatus')).to_contain_text('açık tutulamadı');advance(denied,5)
@@ -139,7 +149,8 @@ try:
   assert 'save_yks_rpg_state' in calls
   cloud=state(owner);coach=context(browser,coach=True);before=state(coach)
   assert coach.evaluate('COACH_MODE');assert coach.evaluate('deviceTest.requests')==0
-  expect(coach.locator('#studyTimerFocusOpen')).to_be_enabled();open_focus(coach);awake(coach);shrink(coach)
+  expect(coach.locator('#studyTimerFocusOpen')).to_be_enabled();expect(coach.locator('#parkTimerFocusOpen')).to_be_enabled();coach.locator('#parkTimerFocusOpen').click();awake(coach);shrink(coach)
+  park_row(coach).locator('[data-park-focus]').click();shrink(coach)
   assert state(coach)==before and coach.evaluate('studyRunning()') is not None
   assert coach.evaluate('deviceTest.tokens.every(t=>t.released)')
   expect(coach.locator('#studyTimerStop')).to_be_disabled()
