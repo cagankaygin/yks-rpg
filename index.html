@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.114</title>
+<title>YKS RPG V3.116</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -200,13 +200,26 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 .studySessionGroupRecords .studySessionRow{gap:8px}
 .studySessionGroupRecords .studySessionRow strong{font-size:11px}
 @media(max-width:520px){.studySessionGroup>summary{grid-template-columns:minmax(0,1fr) auto 10px;gap:7px;padding:10px}.studySessionGroupTotal strong{font-size:12px}.studySessionGroupName{font-size:12px}.studySessionGroupRecords{padding:0 8px}.studySessionGroupRecords .studySessionActions{max-width:none}.studySessionGroupRecords .studySessionRow{flex-wrap:wrap}.studySessionGroupRecords .studySessionActions button{font-size:10px}}
+
+.pqPanel{max-width:1120px;margin:auto}.pqMode,.pqRange,.pqStats,#pqForm,.pqRow,.pqActions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pqMode{padding:4px;background:#090f19;border:1px solid var(--border);border-radius:14px;gap:4px;margin:12px 0;flex-wrap:nowrap}
+.pqMode button,.planCard .pqMode button{flex:1 1 auto;min-width:0;padding:10px 6px;background:transparent;border:1px solid transparent;color:var(--muted);font-size:12px;border-radius:10px;white-space:normal}
+.pqMode button[aria-pressed=true],.planCard .pqMode button[aria-pressed=true]{background:#1d3937;border-color:#427466;color:#a8eed7}
+#pqLists button{font-size:14px;padding:13px;flex:1}#pqLists small{padding:2px 7px;border-radius:10px;background:#ffffff10}
+#pqForm{align-items:end;border-bottom:1px solid var(--border);padding:8px 0 18px}#pqForm[hidden],#pqCancel[hidden]{display:none}
+.pqField{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:12px;flex:1 1 88px}.pqField input,.pqField select,.pqPicker select{width:100%;min-width:0;max-width:100%;font-size:14px}#pqForm label:first-child{flex:2 1 180px}#pqForm label:nth-child(2){flex:3 1 230px}
+.pqStats{margin:18px 0;font-size:13px;gap:24px}.pqStats>div{flex:1 1 280px}.pqStats select{width:auto;max-width:100%}.pqStats progress{width:100%;height:7px;accent-color:#84cbb8}.pqStats strong,.pqRemaining{color:#96dfc9}
+.pqGroup{margin:12px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}.pqGroup h3{background:#91b5e209;color:var(--blue);margin:0;padding:12px 16px;font-size:14px}
+.pqRow{padding:13px 16px;border-top:1px solid var(--border)}.pqInfo{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.pqInfo strong{font-size:14px}.pqMeta,.pqDetails,.pqMsg{font-size:12px;color:var(--muted)}.pqInfo .pqMeta{margin-left:10px}.pqRemaining,.pqDetails,.pqMsg:not(:empty){display:block;margin-top:6px;font-size:12px}.pqDetails summary{cursor:pointer}.pqActions button,.pqPicker .pqChip{font-size:12px;padding:8px 11px}.pqPicker .pqChip{color:#a8eed7;margin:0 4px 4px 0}
+.pqPicker{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}.pqControls,.pqBody{min-width:0}.pqBody .planAdd{margin-top:0}.pqDialog{width:min(440px,92vw)}.pqDialog .pqPicker{margin-top:12px}.pqDialog strong{overflow-wrap:anywhere}
+@media(max-width:560px){#pqForm label:nth-child(-n+2){flex-basis:100%}#pqForm button.primary{width:100%}.pqStats{gap:10px}.pqRow{padding:12px}.pqActions{gap:5px}.pqMode button,.planCard .pqMode button{font-size:11px;padding:9px 4px}#pqLists button{padding:10px 5px;font-size:12px}}
 </style>
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.114</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.116</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
-<nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
+<nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📋</span>Yapılacaklar</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Kaynaklar</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
 
 <div id="daily" class="tab active" role="tabpanel" aria-labelledby="nav-daily">
@@ -256,6 +269,14 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 <section class="panel analysisReportPanel"><div class="top"><div><span class="overline">EMEĞİNİN KARŞILIĞI</span><h2>📊 Matematik Analiz Karnesi</h2></div><span class="pill">Soru bazlı analiz</span></div><p class="notice">Son denemenin matematik performansı ve tüm denemelerde tek tek kaydettiğin soruların öğrenme hikâyesi.</p><div id="mathReport"></div></section><section class="panel"><h2>🧠 Hata Profili</h2><div class="actions"><label>Aralık <select id="errorWindow" class="viewControl"><option value="5">Son 5 deneme</option><option value="10">Son 10 deneme</option></select></label><label>Ders <select id="errorSubject" class="viewControl"></select></label></div><p class="notice">Üstte seçilen sınav türündeki kayıtların dağılımıdır; kesin neden veya başarı tahmini değildir. Yüzdeler sınıflandırılmamış kayıpları da içerir.</p><div id="errorAnalysis"></div></section>
 <section class="panel mockRecordsPanel"><div class="mockRecordsHeader"><div><span class="overline">PERFORMANS ARŞİVİ</span><h2>🏁 Deneme Verileri</h2><p class="notice">Her kart tek bakışta neti, hızını, ders dağılımını ve analizde ne kadarını kendi başına geri kazandığını gösterir.</p></div></div><div id="mockList"></div></section>
 </div>
+<div id="pqTab" class="tab" role="tabpanel" aria-labelledby="nav-pqTab">
+<section class="panel pqPanel">
+<div class="top"><h2>Yapılacaklar</h2><button type="button" class="viewControl" id="pqArchive">Arşiv</button></div>
+<div id="pqLists" class="pqMode"><button type="button" class="viewControl" data-list="week">Bu hafta yapılacaklar <small></small></button><button type="button" class="viewControl" data-list="tyt">TYT <small></small></button></div>
+<form id="pqForm"><label class="pqField">Ders<select id="pqSubject"></select></label><label class="pqField">Kitap veya konu<input id="pqTitle" placeholder="Örn. 345 · Trigonometri" required maxlength="80"></label><label class="pqField">İlk sayfa<input id="pqLo" type="number" min="1" max="99999" required></label><label class="pqField">Son sayfa<input id="pqHi" type="number" min="1" max="99999" placeholder="Tekse boş"></label><button class="primary" id="pqSubmit">Listeye ekle</button><button type="button" id="pqCancel" hidden>Vazgeç</button></form>
+<div id="pqMsg" role="status" class="pqMsg"></div>
+<div class="pqStats"><div><div class="top"><span id="pqSummary"></span><strong id="pqLeft"></strong></div><progress id="pqBar" aria-label="Planlanan sayfalar"></progress></div><select id="pqFilter" class="viewControl" aria-label="Ders filtresi"></select></div>
+<div id="pqRows"></div></section></div>
 <div id="lockInTab" class="tab" role="tabpanel" aria-labelledby="nav-lockInTab"><div class="sectionIntro"><span class="overline">KENDİ ÇALIŞMA DÜZENİN</span><h2>🔒 Odaklanma</h2><label>Gün <input id="lockInDate" type="date" class="viewControl"></label></div><section class="panel lockInPanel" id="lockInPanel">
   <div class="lockInTop"><div><span class="overline">YKS İZOLASYON MODU</span><h2>🔒 Odaklanma</h2></div><span class="pill" id="lockInStatus">Kapalı</span></div>
   <p class="notice">Ortamını seç, odaklan ve modu kapatırken uyduğun kuralları işaretleyerek XP kazan.</p>
@@ -668,7 +689,7 @@ function taskDisplayName(day,slot){const occ=planSlotOccurrence(day,slot),name=t
 // Keep the historical plan and task IDs intact; the new plan applies only from FLOW_START.
 const STUDY_PLAN=PLAN.map(keys=>keys.filter(k=>k!=='tyt'&&k!=='r1'&&k!=='r2'&&!ANALYSIS_KEYS.includes(k)));
 const SKILLS={geo:{name:'📐 Geometri',sources:{geo:120,anGeo:60,aytGeo:125}},physics:{name:'⚛️ Fizik',sources:{physics:110,anPhysics:60,aytPhysics:115}},chem:{name:'🧪 Kimya',sources:{chem:100,anChem:60,aytChem:100}},bio:{name:'🧬 Biyoloji',sources:{bio:90,anBio:60,aytBio:90}},problem:{name:'🧩 Problem',sources:{r1:60,r2:60,anProblem:60,problem:60}},paragraph:{name:'📖 Paragraf',sources:{paragraph:40}},mat:{name:'🔢 Matematik',sources:{mat:120,anMath:90,mathStudy:100,aytMath:120}},tr:{name:'📝 Türkçe',sources:{tr:80,turkishStudy:85}},grammar:{name:'✍️ Dil Bilgisi',sources:{grammar:90,anGrammar:40}},geoTYT:{name:'🌍 TYT Coğrafya',sources:{geoTYT:80,anGeoTYT:40}},hist:{name:'📜 TYT Tarih',sources:{hist:80,anHist:40}}};
-function emptyState(){return {legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{},parkRemainingQuestions:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
+function emptyState(){return {pageQueue:[],legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{},parkRemainingQuestions:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
 let state=emptyState();
 let selected=START,week=START,checkinLoad=0,checkinSat=0,modalLoad=0,modalSat=0;
 const $=id=>document.getElementById(id);
@@ -705,6 +726,7 @@ function normalizeSourcePlans(raw){
  const out={};for(const [key,v] of Object.entries(raw||{})){const ref=recoveryRef(key);if(!ref||!v||!(v.free===true||typeof v.bookId==='string'&&v.bookId)||!Number.isInteger(v.target)||v.target<1||v.target>10000)continue;
  const days={};let n=0;for(const [d,x] of Object.entries(v.days||{}).sort((a,b)=>a[0].localeCompare(b[0])))if(validDay(d)&&d>=ref.day&&d<=today()&&Number.isInteger(x)&&x>0&&n+x<=v.target){days[d]=x;n+=x}
  out[key]={bookId:v.free===true?'':v.bookId,bookName:String(v.bookName||(v.free===true?'Serbest çalışma':'Kaynak')).slice(0,160),unit:v.unit==='task'&&(v.untracked===true||v.free===true)&&v.target===1?'task':sourceNormalizeUnit(v.unit),target:v.target,days};if(v.free===true)out[key].free=true;if(typeof v.label==='string')out[key].label=v.label.slice(0,160);if(v.untracked===true)out[key].untracked=true;
+ if(v.free&&v.unit==='page'&&typeof v.queueId==='string'&&pqRange(v.queueLo,v.queueLo+v.target-1))Object.assign(out[key],{queueId:v.queueId,queueLo:v.queueLo});
  const m=v.study||v.legacyStudy,field=v.study?'study':'legacyStudy';if(m&&typeof m.id==='string'&&m.id&&typeof m.title==='string'&&Number.isInteger(m.section)&&m.section>0&&m.section<=100&&Number.isInteger(m.sections)&&m.sections>=m.section&&m.sections<=100&&['lesson','test'].includes(m.role))out[key][field]={id:m.id.slice(0,100),title:m.title.slice(0,120),section:m.section,sections:m.sections,role:m.role,pages:String(m.pages||'').slice(0,100),prerequisite:recoveryRef(m.prerequisite)?m.prerequisite:''};if(out[key][field]){const prior=Array.isArray(m.priorSections)?[...new Set(m.priorSections.filter(i=>Number.isInteger(i)&&i>=1&&i<=m.sections&&i!==m.section))].sort((a,b)=>a-b):[];if(prior.length)out[key][field].priorSections=prior;if(m.topicDone===true&&m.role==='test')out[key][field].topicDone=true;if(out[key].free&&m.reused===true)out[key][field].reused=true;}if(v.classicNormal===true&&v.target===1)out[key].classicNormal=true;
  }return out
 }
@@ -848,7 +870,7 @@ function writeStructuredDay(day,base,keys,groupSnapshot,newSlots){
   for(const k of newSlots)state.sourceXPBudgets[recoveryKey(day,k)]=0;
  }else for(const [key,xp] of studyGroupBudgets(day,sourcePlanGroup(day,base,keys),groupSnapshot.pool))state.sourceXPBudgets[key]=xp;
 }
-function addFlexiblePlan(day,{bookId='',subject='',unit='task',target=1,note=''}={}){
+function addFlexiblePlan(day,{bookId='',subject='',unit='task',target=1,note='',queueId='',queueLo=0,queueLabel=''}={}){
  const reason=structuredAddReason(day),book=vaultBook(bookId),base=book?.subject||subject,amount=Number(target);
  if(reason)return {error:reason};
  if(bookId&&!book||!PLAN_KEYS.includes(base)||!['task','page','test'].includes(unit)||!Number.isInteger(amount)||amount<1||amount>10000||unit==='task'&&amount!==1||typeof note!=='string'||note.trim().length>PLAN_NOTE_LIMIT)return {error:'Ders, kaynak, hedef ve notu kontrol et.'};
@@ -858,6 +880,7 @@ function addFlexiblePlan(day,{bookId='',subject='',unit='task',target=1,note=''}
  if(group.frozen&&!confirm('Bu dersin mevcut XP payları sabit. Yeni görev 0 XP ile eklenecek, önceki çalışmalar değişmeyecek. Devam edilsin mi?'))return {cancelled:true};
  state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(monday(day))],state.manualPlanBackups);
  state.sourcePlans[recoveryKey(day,slot)]={bookId:book?.id||'',bookName:book?.name||EXTRA_NAMES[base]||T[base][0],unit,target:amount,days:{},...(!book?{free:true}:{}),...(!tracked&&book?{untracked:true}:{})};
+ if(queueId)Object.assign(state.sourcePlans[recoveryKey(day,slot)],{queueId,queueLo,label:queueLabel});
  writePlanNote(day,slot,note.trim());writeStructuredDay(day,base,[...group.keys,slot],group,[slot]);save();render();return {ok:true};
 }
 function studyModeControl(initial,change){
@@ -1512,7 +1535,7 @@ function normalizeRemoteState(st){
  if(!st||typeof st!=='object')return null;
  const cleanVault=normalizeQuestionVault(st.questionVault),cleanBookIds=new Set(cleanVault.books.map(b=>b.id)),cleanQuestionIds=new Set(cleanVault.questions.map(q=>q.id));
  const normalized={
-  legacyPlanOverrides:normalizeLegacyPlanOverrides(st.legacyPlanOverrides),planHistory:normalizePlanHistory(st.planHistory),manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceSchedules:normalizeSourceSchedules(st.sourceSchedules,normalizeSourcePlans(st.sourcePlans)),recoveryPlanner:normalizeRecoveryPlanner(st.recoveryPlanner),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
+  pageQueue:normalizePageQueue(st.pageQueue),legacyPlanOverrides:normalizeLegacyPlanOverrides(st.legacyPlanOverrides),planHistory:normalizePlanHistory(st.planHistory),manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceSchedules:normalizeSourceSchedules(st.sourceSchedules,normalizeSourcePlans(st.sourcePlans)),recoveryPlanner:normalizeRecoveryPlanner(st.recoveryPlanner),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
   spentRests:Number(st.spentRests)||0,ticketEconomy:normalizeTicketEconomy(st.ticketEconomy,Number(st.purchases)||0,Number(st.refunds)||0),rewardBuys:(st.rewardBuys||[]).map(x=>typeof x==='string'?{type:x,date:'',price:LEGACY_REWARD_PRICES[x]||0,couponUsed:false}:{...x,price:Number(x.price)||LEGACY_REWARD_PRICES[x.type]||0,couponUsed:!!x.couponUsed}),
   shieldUses:st.shieldUses||{},chestClaims:st.chestClaims||{},checkins:st.checkins||{},claimedAchievements:st.claimedAchievements||{},
   coupons:Math.min(1,Math.max(0,Number(st.coupons)||0)),streakRewardUnlocked:!!st.streakRewardUnlocked,
@@ -1725,6 +1748,7 @@ function renderVisibleView(view,w,t,st){
    $('radarBrief').textContent=affected?`📡 Radar: ${affected} ders dikkat istiyor`:'📡 Radar temiz';
    break;
   }
+  case 'pqTab':renderPageQueue();break;
   case 'lockInTab':renderLockIn();break;
   case 'rpg':renderRPG(w);break;
   case 'mockTab':renderMocks();break;
@@ -3049,7 +3073,7 @@ function ownerEditPlan(day,slot,cfg){
  state.manualPlanBackups=mergeManualPlanBackups([captureManualPlan(monday(day))],state.manualPlanBackups);
  if(same){p.label=cfg.title.trim();p.bookName=cfg.title.trim();if(p.study)p.study.title=cfg.title.trim();writePlanNote(day,slot,cfg.note.trim());save();render();return true}
  const keys=[...plannedTasks(day)],index=keys.indexOf(slot),savedParkMinutes=parkBudget(day,slot)/60;archiveAndDetachPlan(day,[slot]);if(cfg.done&&day<=today()){state.planHistory.at(-1).record.earnedXP=earned;state.planHistory.at(-1).xp=0}const nextSlot=planSlotBase(slot)===cfg.subject?slot:nextPlanSlot(cfg.subject,keys.filter(k=>k!==slot));keys[index]=nextSlot;if(savedParkMinutes){state.studyTimer.parkBudgets??={};state.studyTimer.parkBudgets[day]??={};state.studyTimer.parkBudgets[day][nextSlot]=savedParkMinutes}
- state.weekPlans[monday(day)]??={};state.weekPlans[monday(day)][day]=keys;if(day<FLOW_START)state.legacyPlanOverrides[day]=[...keys];state.sourcePlans[recoveryKey(day,nextSlot)]={bookId:'',bookName:cfg.title.trim(),free:true,unit:cfg.unit,target:cfg.target,days:cfg.done&&day<=today()?{[day]:cfg.target}:{}};state.sourceXPBudgets[recoveryKey(day,nextSlot)]=cfg.done&&day<=today()?oldXP:Math.max(0,oldXP-earned);writePlanNote(day,slot,'');writePlanNote(day,nextSlot,cfg.note.trim());prunePlanNotes(day,keys);save();render();return true;
+ state.weekPlans[monday(day)]??={};state.weekPlans[monday(day)][day]=keys;if(day<FLOW_START)state.legacyPlanOverrides[day]=[...keys];state.sourcePlans[recoveryKey(day,nextSlot)]={bookId:'',bookName:cfg.title.trim(),free:true,unit:cfg.unit,target:cfg.target,days:cfg.done&&day<=today()?{[day]:cfg.target}:{}};if(p?.queueId&&cfg.subject===planSlotBase(slot)&&cfg.unit==='page'&&cfg.target===p.target)Object.assign(state.sourcePlans[recoveryKey(day,nextSlot)],{queueId:p.queueId,queueLo:p.queueLo});state.sourceXPBudgets[recoveryKey(day,nextSlot)]=cfg.done&&day<=today()?oldXP:Math.max(0,oldXP-earned);writePlanNote(day,slot,'');writePlanNote(day,nextSlot,cfg.note.trim());prunePlanNotes(day,keys);save();render();return true;
 }
 function openOwnerPlanEditor(day,slot){
  if(!ownerPlanAllowed(day)||!plannedTasks(day).includes(slot))return;
@@ -3253,6 +3277,149 @@ function initManualPlanSave(){
  renderManualPlanBackups()
 }
 
+
+// Page queue. Active day plans own their page reservations.
+function normalizePageQueue(raw){
+ const seen=new Set(),out=[];
+ for(const x of Array.isArray(raw)?raw:[]){
+  if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id)||!PLAN_KEYS.includes(x.subject)||!pqRange(x.lo,x.hi)||typeof x.title!=='string'||!x.title.trim())continue;
+  seen.add(x.id);out.push({id:x.id,list:x.list==='tyt'?'tyt':'week',subject:x.subject,title:x.title.trim().slice(0,80),lo:x.lo,hi:x.hi,archived:!!x.archived});
+ }return out;
+}
+function pqRange(a,b){return Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&b>=a&&b<=99999&&b-a<10000}
+function pqSpan(a,b){return 's. '+a+(b===a?'':'–'+b)}
+function pqInfo(x){
+ const used=[];
+ for(const [k,p] of Object.entries(state.sourcePlans||{})){
+  if(p.queueId!==x.id)continue;
+  const r=recoveryRef(k);if(!r||!plannedTasks(r.day).includes(r.slot))continue;
+  used.push({day:r.day,lo:p.queueLo,hi:p.queueLo+p.target-1,done:sourcePlanCount(p)});
+ }
+ used.sort((a,b)=>a.lo-b.lo);
+ const free=[];let cursor=x.lo;
+ for(const u of used){if(u.lo>cursor)free.push([cursor,u.lo-1]);cursor=Math.max(cursor,u.hi+1)}
+ if(cursor<=x.hi)free.push([cursor,x.hi]);
+ return {used,free,left:free.reduce((n,[a,b])=>n+b-a+1,0),size:x.hi-x.lo+1};
+}
+function pqAssign(id,day,lo,hi){
+ const x=state.pageQueue?.find(x=>x.id===id&&!x.archived);
+ if(COACH_MODE||!validDay(day)||!x||!pqRange(lo,hi)||!pqInfo(x).free.some(([a,b])=>a<=lo&&hi<=b))return {error:'Aralığı kontrol et. Yalnızca boşta olan sayfaları seçebilirsin.'};
+ return addFlexiblePlan(day,{subject:x.subject,unit:'page',target:hi-lo+1,queueId:id,queueLo:lo,queueLabel:(EXTRA_NAMES[x.subject]||T[x.subject][0])+' · '+x.title+' · '+pqSpan(lo,hi)});
+}
+const pqModes=new Map(),pqPicks=new Map();
+let pqList='week',pqFilter='',pqEdit='',pqArchived=false;
+function pqEl(tag,cls='',txt=''){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
+function pqBtn(label,fn,cls=''){const el=pqEl('button',cls,label);el.type='button';el.onclick=fn;return el}
+function pqField(label,el){const l=pqEl('label','pqField',label);l.append(el);return l}
+function pqNumber(){const n=pqEl('input');n.type='number';n.min=1;n.max=99999;n.step=1;n.inputMode='numeric';return n}
+function pqSubjects(select,all=false){
+ select.replaceChildren();if(all)select.add(new Option('Tüm dersler',''));
+ for(const g of PLAN_GROUPS){const group=pqEl('optgroup');group.label=g.label;for(const k of g.keys)group.append(new Option(EXTRA_NAMES[k]||T[k][0],k));select.append(group)}
+}
+function pqReset(){
+ pqEdit='';$('pqTitle').value='';$('pqLo').value='';$('pqHi').value='';$('pqSubject').disabled=false;$('pqSubmit').textContent='Listeye ekle';$('pqCancel').hidden=true;$('pqMsg').textContent='';
+}
+function pqInit(){
+ const form=$('pqForm');if(form.dataset.ready)return;form.dataset.ready='1';
+ pqSubjects($('pqSubject'));pqSubjects($('pqFilter'),true);
+ $('pqSubject').value='mathStudy';
+ $('pqFilter').onchange=e=>{pqFilter=e.target.value;renderPageQueue()};
+ $('pqCancel').onclick=pqReset;
+ $('pqArchive').onclick=()=>{pqArchived=!pqArchived;pqReset();renderPageQueue()};
+ for(const b of document.querySelectorAll('#pqLists button'))b.onclick=()=>{pqList=b.dataset.list;pqFilter='';pqArchived=false;pqReset();renderPageQueue()};
+ form.onsubmit=e=>{
+  e.preventDefault();if(COACH_MODE)return;
+  const lo=Number($('pqLo').value),hi=Number($('pqHi').value||lo),subject=$('pqSubject').value,title=$('pqTitle').value.trim(),msg=$('pqMsg');
+  if(!title||!pqRange(lo,hi)||!PLAN_KEYS.includes(subject)){msg.textContent='Başlığı ve sayfaları kontrol et. En fazla 10.000 sayfa girebilirsin.';return}
+  const items=state.pageQueue??=[],existing=items.find(x=>x.id===pqEdit);
+  if(pqEdit&&!existing){msg.textContent='Kayıt değişti. Listeyi yenile.';return}
+  if(existing&&pqInfo(existing).used.some(u=>u.lo<lo||u.hi>hi||existing.subject!==subject||existing.title!==title)){msg.textContent='Planlanmış sayfaları korumak için yalnızca aralığı genişletebilirsin.';return}
+  if(items.some(x=>x!==existing&&!x.archived&&x.subject===subject&&x.title.toLocaleLowerCase('tr')===title.toLocaleLowerCase('tr')&&lo<=x.hi&&hi>=x.lo)){msg.textContent='Aynı derste bu başlıkla çakışan sayfalar zaten kayıtlı.';return}
+  const entry={id:pqEdit||vaultId('pages'),list:pqList,subject,title,lo,hi,archived:false};
+  if(existing)Object.assign(existing,entry);else items.unshift(entry);
+  const saved=save();pqReset();pqFilter='';renderPageQueue();msg.textContent=saved?title+' · '+pqSpan(lo,hi)+' kaydedildi.':'Cihaz kaydı başarısız. Yedeğini indir.';$('pqTitle').focus();
+ };
+}
+function renderPageQueue(){
+ pqInit();const items=state.pageQueue||[],all=items.filter(x=>x.list===pqList&&!!x.archived===pqArchived),rows=all.filter(x=>!pqFilter||x.subject===pqFilter).map(x=>({x,...pqInfo(x)}));
+ for(const b of document.querySelectorAll('#pqLists button')){b.setAttribute('aria-pressed',String(b.dataset.list===pqList));b.querySelector('small').textContent=items.filter(x=>x.list===b.dataset.list&&!x.archived).length}
+ $('pqFilter').value=pqFilter;$('pqForm').hidden=COACH_MODE||pqArchived;$('pqArchive').textContent=pqArchived?'Aktif liste':'Arşiv ('+items.filter(x=>x.list===pqList&&x.archived).length+')';
+ const size=rows.reduce((n,r)=>n+r.size,0),left=rows.reduce((n,r)=>n+r.left,0);
+ $('pqSummary').textContent=rows.length+' çalışma · '+(size-left)+' / '+size+' sayfa planlandı';$('pqLeft').textContent=left+' sayfa kaldı';$('pqBar').max=size||1;$('pqBar').value=size-left;
+ const root=$('pqRows');root.replaceChildren();
+ if(!rows.length){root.append(pqEl('p','vaultEmpty',pqArchived?'Arşivde çalışma yok.':pqFilter?'Bu derste kayıt yok.':'İlk çalışma için ders, kitap veya konu adı ve sayfa aralığını gir.'));return}
+ for(const subject of new Set(rows.map(r=>r.x.subject))){
+  const group=pqEl('section','pqGroup'),subset=rows.filter(r=>r.x.subject===subject);group.append(pqEl('h3','',EXTRA_NAMES[subject]||T[subject][0]));
+  for(const {x,used,free,left,size} of subset){
+   const row=pqEl('div','pqRow'),info=pqEl('div','pqInfo'),actions=pqEl('div','pqActions');
+   info.append(pqEl('strong','',x.title),pqEl('span','pqMeta',pqSpan(x.lo,x.hi)+' · '+size+' sayfa'));
+   if(left)info.append(pqEl('small','pqRemaining','Kalan '+free.map(([a,b])=>pqSpan(a,b)).join(', ')));
+   else info.append(pqEl('small','pqRemaining','✓ Tümü planlandı'));
+   if(used.length){const d=pqEl('details','pqDetails');d.append(pqEl('summary','',used.length+' plan kaydı'));for(const u of used)d.append(pqEl('p','',fmt(u.day)+' · '+pqSpan(u.lo,u.hi)+' · '+u.done+'/'+(u.hi-u.lo+1)+' tamamlandı'));info.append(d)}
+   if(!COACH_MODE){
+    if(!pqArchived&&left)actions.append(pqBtn('Plana ekle',()=>pqDialog(x),'primary'));
+    if(!pqArchived)actions.append(pqBtn('Düzenle',()=>{pqReset();pqEdit=x.id;$('pqSubject').value=x.subject;$('pqSubject').disabled=!!used.length;$('pqTitle').value=x.title;$('pqLo').value=x.lo;$('pqHi').value=x.hi;$('pqSubmit').textContent='Kaydet';$('pqCancel').hidden=false;$('pqForm').scrollIntoView({block:'center'});$('pqLo').focus();if(used.length)$('pqMsg').textContent='Plan bağlantısı var. Başlık ve ders korunur.'}));
+    actions.append(pqBtn(pqArchived?'Geri al':'Arşivle',()=>{if(COACH_MODE)return;x.archived=!x.archived;if(x.id===pqEdit)pqReset();save();renderPageQueue()}));
+    if(pqArchived&&!used.length)actions.append(pqBtn('Sil',()=>{if(!COACH_MODE&&confirm(x.title+' arşivden silinsin mi?')){state.pageQueue=items.filter(y=>y.id!==x.id);save();renderPageQueue()}}));
+   }
+   row.append(info,actions);group.append(row);
+  }root.append(group);
+ }
+}
+
+function pqPicker(day,fixed=null,dialog=null){
+ const wrap=pqEl('div','pqPicker'),sel=pqEl('select'),date=pqEl('input'),lo=pqNumber(),hi=pqNumber(),range=pqEl('div','pqRange'),hint=pqEl('small','pqRemaining'),msg=pqEl('small','pqMsg');
+ date.type='date';date.value=day;date.min=START;
+ const candidates=(state.pageQueue||[]).filter(x=>!x.archived&&(!fixed||x.id===fixed.id)&&pqInfo(x).left);
+ if(!candidates.length){wrap.append(pqEl('span','pqMeta','Planlanacak sayfa kalmadı.'),pqBtn('Yapılacaklara git',()=>showTab('pqTab'),'viewControl'));return wrap}
+ for(const key of ['week','tyt']){
+  const group=pqEl('optgroup');group.label=key==='week'?'Bu hafta yapılacaklar':'TYT';
+  for(const x of candidates.filter(x=>x.list===key))group.append(new Option((EXTRA_NAMES[x.subject]||T[x.subject][0])+' · '+x.title+' · '+pqSpan(x.lo,x.hi),x.id));
+  if(group.children.length)sel.append(group);
+ }
+ const choice=()=>candidates.find(x=>x.id===sel.value);
+ if(fixed)wrap.append(pqEl('strong','',fixed.title),pqField('Gün',date));else wrap.append(pqField('Listeden çalışma seç',sel));
+ range.append(pqField('İlk sayfa',lo),pqField('Son sayfa',hi));wrap.append(hint,range);
+ const submit=pqBtn('Plana ekle',()=>{
+  if(COACH_MODE)return;
+  const result=pqAssign(sel.value,date.value,Number(lo.value),Number(hi.value));
+  if(result.ok){if(dialog){
+   const assigned=fmt(date.value)+' · '+pqSpan(Number(lo.value),Number(hi.value))+' eklendi.';
+   const next=add(date.value,1),remaining=pqInfo(fixed).left;
+   if(remaining){const nextBox=pqPicker(next,fixed,dialog);nextBox.prepend(pqEl('small','pqRemaining',assigned+' Kalan '+remaining+' sayfa.'));wrap.replaceWith(nextBox)}
+   else{dialog.close();$('pqMsg').textContent=assigned+' Tüm sayfalar planlandı.'}
+  }else{const el=document.querySelector('.planCard[data-date="'+day+'"] .pqPicker');if(el)el.prepend(pqEl('small','pqRemaining',pqSpan(Number(lo.value),Number(hi.value))+' plana eklendi.'))}}
+  else msg.textContent=result.error||'Ekleme iptal edildi.';
+ },'primary');
+ const refresh=()=>{
+  const x=choice(),a=Number(lo.value),b=Number(hi.value),available=x&&pqInfo(x).free.some(([l,h])=>l<=a&&b<=h);
+  submit.disabled=COACH_MODE||!validDay(date.value)||!!structuredAddReason(date.value)||!pqRange(a,b)||!available;
+  submit.textContent=submit.disabled?'Plana ekle':(b-a+1)+' sayfayı ekle';
+  msg.textContent=submit.disabled?'Günü ve boş sayfa aralığını kontrol et.':'';
+ };
+ const pick=()=>{
+  const x=choice();if(!x)return;const {free}=pqInfo(x);hint.replaceChildren();
+  for(const [a,b] of free)hint.append(pqBtn(pqSpan(a,b),()=>{lo.value=a;hi.value=b;refresh()},'pqChip'));
+  lo.value=free[0][0];hi.value=free[0][1];if(!fixed)pqPicks.set(day,x.id);refresh();
+ };
+ if(!fixed&&candidates.some(x=>x.id===pqPicks.get(day)))sel.value=pqPicks.get(day);
+ sel.onchange=pick;lo.oninput=hi.oninput=date.oninput=refresh;wrap.append(msg,submit);pick();return wrap;
+}
+function pqDialog(x){
+ const d=pqEl('dialog','transferDialog pqDialog'),top=pqEl('div','top');top.append(pqEl('h3','','Plana ekle'),pqBtn('Kapat',()=>d.close()));d.append(top,pqPicker(today(),x,d));document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+}
+function pqPlanControls(day,free,source){
+ const box=pqEl('div','pqControls'),bar=pqEl('div','pqMode'),body=pqEl('div','pqBody');
+ const options=[['free','Serbest'],['source','Kaynak'],['queue','Yapılacaklar']];
+ function change(mode){
+  pqModes.set(day,mode);
+  for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+  body.replaceChildren(mode==='free'?free:mode==='source'?source:pqPicker(day));
+ }
+ for(const [key,label] of options){const b=pqBtn(label,()=>change(key),'viewControl');b.dataset.mode=key;bar.append(b)}
+ box.append(bar,body);change(pqModes.get(day)||'free');return box;
+}
+
 function renderPlanner(items=radarData()){
  if(!plannerWeek)plannerWeek=monday(today());$('planWeek').value=plannerWeek;renderManualPlanBackups();
  const days=datesBetween(plannerWeek,add(plannerWeek,6)),radar=new Set(items.filter(x=>x.level!=='balanced').map(x=>x.key)),counts={total:0,geo:0,physics:0,chem:0,bio:0,mat:0,other:0};
@@ -3270,7 +3437,7 @@ const oldArchive=$('planWorkArchive');if(oldArchive)oldArchive.remove();const ar
   });
 
    for(const t of incomingTransfers(s)){const row=document.createElement('div');row.className='planRow';const name=document.createElement('span');name.className='planName';name.textContent='↗ '+taskDisplayName(t.from,t.slot)+' · '+fmt(t.from)+' gününden';row.append(name);if(!COACH_MODE){for(const [text,fn] of [['✏️ Düzenle',()=>openOwnerPlanEditor(t.from,t.slot)],['Kaldır',()=>ownerRemovePlan(t.from,[t.slot])]]){const b=document.createElement('button');b.textContent=text;b.onclick=fn;row.append(b)}}card.append(row)}
-   card.append(renderParkPlan(s));card.append(renderSourcePlanAdd(s,editable));const add=document.createElement('div');add.className='planAdd freePlanAdd flexiblePlanAdd';const addTitle=document.createElement('strong');addTitle.textContent='Serbest çalışma';const select=document.createElement('select');select.setAttribute('aria-label',s+' eklenecek ders');
+   card.append(renderParkPlan(s));const sourceBox=renderSourcePlanAdd(s,editable);const add=document.createElement('div');add.className='planAdd freePlanAdd flexiblePlanAdd';const addTitle=document.createElement('strong');addTitle.textContent='Serbest çalışma';const select=document.createElement('select');select.setAttribute('aria-label',s+' eklenecek ders');
    const used=new Set(keys.map(planSlotBase)),draft=planAddDrafts.get(s)||{};
    for(const group of PLAN_GROUPS){const options=document.createElement('optgroup');options.label=group.label;for(const k of group.keys)options.append(new Option(EXTRA_NAMES[k]+' · '+xpFor(s,k)+' XP'+(radar.has(radarSubject(k))?' ⚠️':''),k));select.append(options)}
    if([...select.options].some(o=>o.value===draft.key))select.value=draft.key;else select.value=[...select.options].find(o=>!used.has(o.value))?.value||select.value;
@@ -3285,7 +3452,7 @@ const oldArchive=$('planWorkArchive');if(oldArchive)oldArchive.remove();const ar
    select.onchange=amount.oninput=()=>{remember();refresh()};note.oninput=remember;
    button.onclick=()=>{if(mode.value==='normal'){addPlannedLesson(s,select.value,note.value);return}
     const old=planAddDrafts.get(s);planAddDrafts.delete(s);const result=addFlexiblePlan(s,{subject:select.value,unit:mode.value,target:Number(amount.value),note:note.value});if(!result.ok){if(old)planAddDrafts.set(s,old);if(result.error)hint.textContent=result.error}
-   };add.append(addTitle,select,mode.box,quantity,note,hint,button);refresh();card.append(add);
+   };add.append(addTitle,select,mode.box,quantity,note,hint,button);refresh();card.append(pqPlanControls(s,add,sourceBox));
   const reset=document.createElement('button');reset.type='button';reset.className='clearDayPlanBtn';reset.textContent='🗑️ Günün tüm planını sil'+(keys.length?' ('+keys.length+')':'');const clearReason=clearDayPlanReason(s);reset.disabled=!!clearReason;reset.title=clearReason||'Yalnızca bu günün ana planı silinir';reset.onclick=()=>resetDayPlan(s);title.after(reset);if(clearReason&&keys.length&&!COACH_MODE){const hint=document.createElement('small');hint.className='notice';hint.textContent=clearReason;reset.after(hint)}wrap.append(card);
  }
 }
