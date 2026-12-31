@@ -275,7 +275,7 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 <div id="pqLists" class="pqMode"><button type="button" class="viewControl" data-list="week">Bu hafta yapılacaklar <small></small></button><button type="button" class="viewControl" data-list="tyt">TYT <small></small></button></div>
 <form id="pqForm"><label class="pqField">Ders<select id="pqSubject"></select></label><label class="pqField">Kitap veya konu<input id="pqTitle" placeholder="Örn. 345 · Trigonometri" required maxlength="80"></label><label class="pqField">İlk sayfa<input id="pqLo" type="number" min="1" max="99999" required></label><label class="pqField">Son sayfa<input id="pqHi" type="number" min="1" max="99999" placeholder="Tekse boş"></label><button class="primary" id="pqSubmit">Listeye ekle</button><button type="button" id="pqCancel" hidden>Vazgeç</button></form>
 <div id="pqMsg" role="status" class="pqMsg"></div>
-<div class="pqStats"><div><div class="top"><span id="pqSummary"></span><strong id="pqLeft"></strong></div><progress id="pqBar" aria-label="Planlanan sayfalar"></progress></div><select id="pqFilter" class="viewControl" aria-label="Ders filtresi"></select></div>
+<div class="pqStats"><div><div class="top"><span id="pqSummary"></span><strong id="pqLeft"></strong></div><progress id="pqBar" aria-label="Tamamlanan sayfalar"></progress></div><select id="pqFilter" class="viewControl" aria-label="Ders filtresi"></select></div>
 <div id="pqRows"></div></section></div>
 <div id="lockInTab" class="tab" role="tabpanel" aria-labelledby="nav-lockInTab"><div class="sectionIntro"><span class="overline">KENDİ ÇALIŞMA DÜZENİN</span><h2>🔒 Odaklanma</h2><label>Gün <input id="lockInDate" type="date" class="viewControl"></label></div><section class="panel lockInPanel" id="lockInPanel">
   <div class="lockInTop"><div><span class="overline">YKS İZOLASYON MODU</span><h2>🔒 Odaklanma</h2></div><span class="pill" id="lockInStatus">Kapalı</span></div>
@@ -794,6 +794,7 @@ function sourcePlanControls(day,slot,workDay,carryKey=''){
  const p=sourcePlan(day,slot),count=sourcePlanCount(p),box=document.createElement('div');box.className='sourcePlanControls';
  const label=document.createElement('strong');label.textContent=count+'/'+p.target+' '+sourcePlanUnit(p)+' · '+taskEarnedXP(day,slot)+'/'+taskXP(day,slot)+' XP';
  const bar=document.createElement('div'),fill=document.createElement('span');bar.className='sourceProgressBar';fill.style.width=(100*count/p.target)+'%';bar.append(fill);box.append(label,bar);
+ if(p.queueId&&count<p.target)box.append(pqEl('small','pqRemaining','Sıradaki sayfa · '+(p.queueLo+count)));
  const tr=outgoingTransfer(day,slot),sc=sourceSchedule(day,slot),carry=carryKey?parkCarryProgressContext(workDay,carryKey,day,slot):null,allocation=sourceAllocation(day,slot,carry?.quotaDay||workDay),editable=!COACH_MODE&&(carry?true:sc?!!allocation:workDay===(tr?.to||day))&&workDay<=today()&&!isRest(workDay)&&!isRest(day);
  if(sc){const note=document.createElement('p');note.className='notice'+(allocation&&!sc.history?.[workDay]?' sourceAllocationNote':'');note.textContent=carry?'Asıl günün payı: '+allocation.done+'/'+allocation.target+' '+sourcePlanUnit(p)+' · Bugünkü ilerleme bugüne kaydedilir.':sc.history?.[workDay]?'Bu günün dağıtımı geçmiş kaydı olarak korundu. Kalan ilerlemeyi yeni hedef gününden kaydet.':allocation?'Bugünün payı: '+allocation.done+'/'+allocation.target+' '+sourcePlanUnit(p):sc.deferred?sc.deferred+' '+sourcePlanUnit(p)+' bekliyor. Kurtarma merkezinden yeniden dağıt.':'Kalan yük günlere dağıtıldı. İlerlemeyi hedef günün kartından kaydet.';box.append(note)}
  if(p.study?.prerequisite){const r=recoveryRef(p.study.prerequisite),note=document.createElement('p');note.className='notice';note.textContent=r&&isDone(r.day,r.slot)?'🔓 Önceki adım tamamlandı':'🔒 Önce '+(r?taskDisplayName(r.day,r.slot):'bağlı bölüm')+' tamamlanmalı';box.append(note)}
@@ -3296,10 +3297,24 @@ function pqInfo(x){
   used.push({day:r.day,lo:p.queueLo,hi:p.queueLo+p.target-1,done:sourcePlanCount(p)});
  }
  used.sort((a,b)=>a.lo-b.lo);
- const free=[];let cursor=x.lo;
- for(const u of used){if(u.lo>cursor)free.push([cursor,u.lo-1]);cursor=Math.max(cursor,u.hi+1)}
- if(cursor<=x.hi)free.push([cursor,x.hi]);
- return {used,free,left:free.reduce((n,[a,b])=>n+b-a+1,0),size:x.hi-x.lo+1};
+ // A reservation blocks duplicate planning. Only checked pages count toward completion.
+ const done=used.filter(u=>u.done>0).map(u=>[u.lo,u.lo+u.done-1]);
+ for(const h of state.planHistory||[]){
+  const p=h.record?.goal;if(p?.queueId!==x.id)continue;
+  const n=sourcePlanCount(p);if(n>0&&pqRange(p.queueLo,p.queueLo+n-1))done.push([p.queueLo,p.queueLo+n-1]);
+ }
+ function gaps(spans){
+  let cursor=x.lo;const result=[];
+  for(const [a,b] of spans.sort((a,b)=>a[0]-b[0])){
+   if(a>x.hi)break;
+   if(cursor<a)result.push([cursor,a-1]);
+   cursor=Math.max(cursor,b+1);
+  }
+  if(cursor<=x.hi)result.push([cursor,x.hi]);return result;
+ }
+ const free=gaps([...done,...used.map(u=>[u.lo,u.hi])]),pending=gaps(done);
+ const lengthOf=spans=>spans.reduce((n,[a,b])=>n+b-a+1,0);
+ return {used,free,pending,left:lengthOf(pending),unplanned:lengthOf(free),size:x.hi-x.lo+1};
 }
 function pqAssign(id,day,lo,hi){
  const x=state.pageQueue?.find(x=>x.id===id&&!x.archived);
@@ -3345,19 +3360,21 @@ function renderPageQueue(){
  for(const b of document.querySelectorAll('#pqLists button')){b.setAttribute('aria-pressed',String(b.dataset.list===pqList));b.querySelector('small').textContent=items.filter(x=>x.list===b.dataset.list&&!x.archived).length}
  $('pqFilter').value=pqFilter;$('pqForm').hidden=COACH_MODE||pqArchived;$('pqArchive').textContent=pqArchived?'Aktif liste':'Arşiv ('+items.filter(x=>x.list===pqList&&x.archived).length+')';
  const size=rows.reduce((n,r)=>n+r.size,0),left=rows.reduce((n,r)=>n+r.left,0);
- $('pqSummary').textContent=rows.length+' çalışma · '+(size-left)+' / '+size+' sayfa planlandı';$('pqLeft').textContent=left+' sayfa kaldı';$('pqBar').max=size||1;$('pqBar').value=size-left;
+ $('pqSummary').textContent=rows.length+' çalışma · '+(size-left)+' / '+size+' sayfa tamamlandı';$('pqLeft').textContent=left+' sayfa kaldı';$('pqBar').max=size||1;$('pqBar').value=size-left;
  const root=$('pqRows');root.replaceChildren();
  if(!rows.length){root.append(pqEl('p','vaultEmpty',pqArchived?'Arşivde çalışma yok.':pqFilter?'Bu derste kayıt yok.':'İlk çalışma için ders, kitap veya konu adı ve sayfa aralığını gir.'));return}
  for(const subject of new Set(rows.map(r=>r.x.subject))){
   const group=pqEl('section','pqGroup'),subset=rows.filter(r=>r.x.subject===subject);group.append(pqEl('h3','',EXTRA_NAMES[subject]||T[subject][0]));
-  for(const {x,used,free,left,size} of subset){
+  for(const {x,used,free,pending,left,unplanned,size} of subset){
    const row=pqEl('div','pqRow'),info=pqEl('div','pqInfo'),actions=pqEl('div','pqActions');
    info.append(pqEl('strong','',x.title),pqEl('span','pqMeta',pqSpan(x.lo,x.hi)+' · '+size+' sayfa'));
-   if(left)info.append(pqEl('small','pqRemaining','Kalan '+free.map(([a,b])=>pqSpan(a,b)).join(', ')));
-   else info.append(pqEl('small','pqRemaining','✓ Tümü planlandı'));
+   if(left){
+    info.append(pqEl('small','pqRemaining',left+' sayfa kaldı · '+pending.map(([a,b])=>pqSpan(a,b)).join(', ')));
+    info.append(pqEl('small','pqDetails',(left-unplanned)+' sayfa planda · '+unplanned+' sayfa planlanmadı'));
+   }else info.append(pqEl('small','pqRemaining','✓ Tümü tamamlandı'));
    if(used.length){const d=pqEl('details','pqDetails');d.append(pqEl('summary','',used.length+' plan kaydı'));for(const u of used)d.append(pqEl('p','',fmt(u.day)+' · '+pqSpan(u.lo,u.hi)+' · '+u.done+'/'+(u.hi-u.lo+1)+' tamamlandı'));info.append(d)}
    if(!COACH_MODE){
-    if(!pqArchived&&left)actions.append(pqBtn('Plana ekle',()=>pqDialog(x),'primary'));
+    if(!pqArchived&&unplanned)actions.append(pqBtn('Plana ekle',()=>pqDialog(x),'primary'));
     if(!pqArchived)actions.append(pqBtn('Düzenle',()=>{pqReset();pqEdit=x.id;$('pqSubject').value=x.subject;$('pqSubject').disabled=!!used.length;$('pqTitle').value=x.title;$('pqLo').value=x.lo;$('pqHi').value=x.hi;$('pqSubmit').textContent='Kaydet';$('pqCancel').hidden=false;$('pqForm').scrollIntoView({block:'center'});$('pqLo').focus();if(used.length)$('pqMsg').textContent='Plan bağlantısı var. Başlık ve ders korunur.'}));
     actions.append(pqBtn(pqArchived?'Geri al':'Arşivle',()=>{if(COACH_MODE)return;x.archived=!x.archived;if(x.id===pqEdit)pqReset();save();renderPageQueue()}));
     if(pqArchived&&!used.length)actions.append(pqBtn('Sil',()=>{if(!COACH_MODE&&confirm(x.title+' arşivden silinsin mi?')){state.pageQueue=items.filter(y=>y.id!==x.id);save();renderPageQueue()}}));
@@ -3370,7 +3387,7 @@ function renderPageQueue(){
 function pqPicker(day,fixed=null,dialog=null){
  const wrap=pqEl('div','pqPicker'),sel=pqEl('select'),date=pqEl('input'),lo=pqNumber(),hi=pqNumber(),range=pqEl('div','pqRange'),hint=pqEl('small','pqRemaining'),msg=pqEl('small','pqMsg');
  date.type='date';date.value=day;date.min=START;
- const candidates=(state.pageQueue||[]).filter(x=>!x.archived&&(!fixed||x.id===fixed.id)&&pqInfo(x).left);
+ const candidates=(state.pageQueue||[]).filter(x=>!x.archived&&(!fixed||x.id===fixed.id)&&pqInfo(x).unplanned);
  if(!candidates.length){wrap.append(pqEl('span','pqMeta','Planlanacak sayfa kalmadı.'),pqBtn('Yapılacaklara git',()=>showTab('pqTab'),'viewControl'));return wrap}
  for(const key of ['week','tyt']){
   const group=pqEl('optgroup');group.label=key==='week'?'Bu hafta yapılacaklar':'TYT';
@@ -3385,8 +3402,8 @@ function pqPicker(day,fixed=null,dialog=null){
   const result=pqAssign(sel.value,date.value,Number(lo.value),Number(hi.value));
   if(result.ok){if(dialog){
    const assigned=fmt(date.value)+' · '+pqSpan(Number(lo.value),Number(hi.value))+' eklendi.';
-   const next=add(date.value,1),remaining=pqInfo(fixed).left;
-   if(remaining){const nextBox=pqPicker(next,fixed,dialog);nextBox.prepend(pqEl('small','pqRemaining',assigned+' Kalan '+remaining+' sayfa.'));wrap.replaceWith(nextBox)}
+   const next=add(date.value,1),remaining=pqInfo(fixed).unplanned;
+   if(remaining){const nextBox=pqPicker(next,fixed,dialog);nextBox.prepend(pqEl('small','pqRemaining',assigned+' Planlanmamış '+remaining+' sayfa var.'));wrap.replaceWith(nextBox)}
    else{dialog.close();$('pqMsg').textContent=assigned+' Tüm sayfalar planlandı.'}
   }else{const el=document.querySelector('.planCard[data-date="'+day+'"] .pqPicker');if(el)el.prepend(pqEl('small','pqRemaining',pqSpan(Number(lo.value),Number(hi.value))+' plana eklendi.'))}}
   else msg.textContent=result.error||'Ekleme iptal edildi.';
