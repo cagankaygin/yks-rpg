@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.122</title>
+<title>YKS RPG V3.123</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -219,7 +219,7 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.122</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.123</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📋</span>Yapılacaklar</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Konu Takibi</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -418,6 +418,22 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 .ktGrid,.ktTools{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
 .ktGrid>*,.ktTools>*{min-width:0;width:100%}.ktGrid input,.ktTools input,#pqTitle,#tytTitle{background:var(--surface-soft);color:var(--text);border:1px solid var(--border);border-radius:10px;min-height:44px;padding:10px 12px}
 .ktDialog{width:min(520px,94vw)}.ktDialog form>.pqField{margin:12px 0}
+#mxRoot[hidden],#mxOld[hidden]{display:none!important}
+.mxTop,.mxHero,.mxTools{display:flex;align-items:center;gap:12px}.mxTop{justify-content:space-between;margin:4px 0 16px}.mxTop h2,.mxHero h2{margin:0}.mxTop button{color:var(--muted);font-size:12px}
+.mxNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.mxNav button{text-align:left;padding:14px;background:#111a27;border-radius:15px;min-width:0}.mxNav button[aria-pressed=true]{border-color:var(--hue);background:color-mix(in srgb,var(--hue) 10%,#101926)}.mxNav b,.mxNav small{display:block}.mxNav small{color:var(--hue);margin:5px 0 10px;font-size:13px}
+.mxBar,.mxBar i{display:block;height:4px;border-radius:8px;background:#ffffff13}.mxBar i{background:var(--hue)}
+.mxHero{margin:14px 0;border:1px solid #334155;border-radius:19px;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--mx) 17%,#101a28),transparent 75%),#131e2d;padding:20px;gap:18px}.mxHero button{margin-left:auto}.mxHero small{font-weight:700;color:var(--mx);letter-spacing:2px}.mxHero h2{font-size:24px;margin:4px 0}.mxHero span,.mxTip{font-size:13px;color:#b7c5d8}.mxRing{width:78px;aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--mx) var(--fill),#ffffff12 0)}.mxRing b{background:#142131;border-radius:50%;width:84%;aspect-ratio:1;display:grid;place-items:center;color:var(--mx);font-size:19px}
+.mxTools{flex-wrap:wrap;gap:8px}.mxTools input{flex:1 1 160px;min-width:0}.mxTools button[aria-pressed=true],.mxTip.editing{color:var(--mx);border-color:var(--mx)}.mxTip{margin:10px 2px;line-height:1.45}
+.mxScroll{margin-top:12px;overflow:auto;max-height:65vh;max-height:65dvh;border:1px solid #314156;border-radius:17px;scrollbar-color:#43576b #101825}
+.mxScroll table{border-collapse:separate;border-spacing:0;width:100%;min-width:0;table-layout:auto;margin:0;color:#e5edf8}
+.mxScroll :is(th,td){text-align:center;padding:5px 8px;border:0;border-bottom:1px solid #ffffff0f;border-right:1px solid #ffffff08;white-space:normal;vertical-align:middle;background:#101925;font-size:14px}
+.mxScroll thead th{position:sticky;top:0;z-index:3;min-width:120px;background:#1c2a3c;padding:13px 8px}.mxScroll thead b{display:block;max-width:200px;margin:auto;overflow-wrap:anywhere}.mxScroll thead small{display:block;color:var(--mx);margin-top:6px;font-size:12px}
+.mxScroll tr th:first-child{position:sticky;left:0;z-index:2;width:clamp(140px,31vw,310px);min-width:140px;text-align:left;padding:12px 16px;background:#172233;font-weight:600;box-shadow:4px 0 8px #050b121c}.mxScroll thead tr th:first-child{z-index:4;background:#213047}
+.mxScroll tbody tr:nth-child(even) td{background:#131e2e}.mxScroll tbody tr:hover td{background:#1c293b}.mxScroll tr.mxGold th:first-child{color:#ffdb8a;background:#302b23}
+.mxScroll button.mxTick{width:44px;height:42px;padding:0;margin:auto;display:grid;place-items:center;position:relative;background:transparent;border:none;color:var(--mx);font-size:19px;font-weight:700;opacity:1;box-shadow:none}
+.mxTick:before{content:'';position:absolute;inset:7px 8px;border:1px solid #465b71;border-radius:9px;background:#ffffff03}.mxTick.on:before,.mxTick:hover:not(:disabled):before{background:color-mix(in srgb,var(--mx) 15%,transparent);border-color:var(--mx)}.mxTick.skip:before{border-style:dashed;opacity:.45}.mxTick:focus-visible{outline:2px solid var(--mx)}
+@media(max-width:650px){.mxNav{gap:5px;grid-template-columns:repeat(5,minmax(90px,1fr));overflow-x:auto;padding-bottom:4px}.mxNav button{padding:10px 7px;font-size:12px}.mxNav small{font-size:11px}.mxHero{padding:14px;gap:12px;flex-wrap:wrap}.mxHero button{flex:1 1 100%}.mxHero h2{font-size:20px}.mxRing{width:60px}.mxRing b{font-size:15px}.mxTools input{flex-basis:100%}.mxTools button{flex:1;padding:10px 6px;font-size:12px}.mxScroll tr th:first-child{min-width:118px;padding:9px;font-size:13px;overflow-wrap:anywhere}.mxScroll thead th{min-width:98px;font-size:12px}.mxScroll thead b{max-width:120px}.mxScroll td{padding:3px}}
+
 #sourceTab{font-variant-numeric:tabular-nums;--ktSoft:#afbed1;--ktMint:#98ebcd;--ktAmber:#ffce85}
 .ktTop,.ktSwitch,.ktHero,.ktFocus,.ktGroup summary,.ktHeading,.ktButtons,.ktBook,.ktTitle,.ktStatusBox{display:flex;align-items:center;gap:10px}
 .ktTop,.ktGroup summary,.ktHeading,.ktHero,.ktFocus{justify-content:space-between}
@@ -483,10 +499,10 @@ body:has(#sourceTab.active,#pqTab.active) .quickVaultFab{position:static;display
 @media(max-width:360px){.ktLine{grid-template-columns:minmax(0,1fr) auto}.ktMeter{grid-column:1/-1}.ktButtons:not(:empty){grid-column:1/-1;grid-row:3}.ktStatusBox strong{font-size:13px}.ktButtons button{min-height:41px;padding:7px 14px}.ktLine{gap:8px}.tytStart .ktGrid{grid-template-columns:1fr}}
 </style>
 <div id="sourceTab" class="tab" role="tabpanel" aria-labelledby="nav-sourceTab">
-<div class="ktTop"><h2>Konu takibi</h2><div id="ktTabs" class="ktSwitch"></div><button id="ktNew" class="primary" type="button">+ Konu ekle</button></div>
+<div class="mxTop"><h2>Konu takibi</h2><button id="mxMode" type="button" class="viewControl">Önceki kayıtlar</button></div><div id="mxRoot"></div><div id="mxOld" hidden><div class="ktTop"><h2>Önceki kayıtlar</h2><div id="ktTabs" class="ktSwitch"></div><button id="ktNew" class="primary" type="button">+ Konu ekle</button></div>
 <div id="ktStats" class="ktHero"></div><div id="ktFocus" class="ktFocus" hidden></div>
 <div class="ktTools"><input id="ktSearch" class="viewControl" type="search" placeholder="Konu veya kaynak ara" aria-label="Konu veya kaynak ara"><select id="ktLesson" class="viewControl" aria-label="Ders"></select><select id="ktStatus" class="viewControl" aria-label="Durum"><option value="">Tüm durumlar</option><option value="Yarım kaldı">Devam ediyor</option><option>Başlamadım</option><option>Bitti</option><option>Bağlantı yok</option></select></div>
-<div id="ktRows"></div></div>
+<div id="ktRows"></div></div></div>
 <div id="teacherTab" class="tab" role="tabpanel" aria-labelledby="nav-teacherTab">
   <div class="sectionIntro"><span class="overline">TAKILDIĞIN YERİ KAYBETME</span><h2>🙋 Hocaya Sor</h2><p>Video çözümden de anlamadığın soruları burada beklet. Hocaya sorup gerçekten anladığın anda tek tuşla Zor Soru Kasası’na aktar; 7 günlük bekleme o gün başlasın.</p></div>
 
@@ -783,7 +799,7 @@ function taskDisplayName(day,slot){const occ=planSlotOccurrence(day,slot),name=t
 // Keep the historical plan and task IDs intact; the new plan applies only from FLOW_START.
 const STUDY_PLAN=PLAN.map(keys=>keys.filter(k=>k!=='tyt'&&k!=='r1'&&k!=='r2'&&!ANALYSIS_KEYS.includes(k)));
 const SKILLS={geo:{name:'📐 Geometri',sources:{geo:120,anGeo:60,aytGeo:125}},physics:{name:'⚛️ Fizik',sources:{physics:110,anPhysics:60,aytPhysics:115}},chem:{name:'🧪 Kimya',sources:{chem:100,anChem:60,aytChem:100}},bio:{name:'🧬 Biyoloji',sources:{bio:90,anBio:60,aytBio:90}},problem:{name:'🧩 Problem',sources:{r1:60,r2:60,anProblem:60,problem:60}},paragraph:{name:'📖 Paragraf',sources:{paragraph:40}},mat:{name:'🔢 Matematik',sources:{mat:120,anMath:90,mathStudy:100,aytMath:120}},tr:{name:'📝 Türkçe',sources:{tr:80,turkishStudy:85}},grammar:{name:'✍️ Dil Bilgisi',sources:{grammar:90,anGrammar:40}},geoTYT:{name:'🌍 TYT Coğrafya',sources:{geoTYT:80,anGeoTYT:40}},hist:{name:'📜 TYT Tarih',sources:{hist:80,anHist:40}}};
-function emptyState(){return {topicRecords:[],tytTopics:[],pageQueue:[],legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{},parkRemainingQuestions:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
+function emptyState(){return {matrixTicks:{},topicRecords:[],tytTopics:[],pageQueue:[],legacyPlanOverrides:{},planHistory:[],manualPlanBackups:[],sourcePlans:{},sourceSchedules:{},recoveryPlanner:{options:{},undo:null},sourceXPBudgets:{},recoveryDays:{},recoveryCoach:{},recoveryChains:[],vaultGoalDays:{},transfers:{},checks:{},rests:{},purchases:0,refunds:0,spentRests:0,ticketEconomy:null,rewardBuys:[],shieldUses:{},chestClaims:{},checkins:{},claimedAchievements:{},coupons:0,streakRewardUnlocked:false,swaps:{},mockExams:[],settings:{examDate:""},weekPlans:{},planNotes:{},questionVault:{books:[],questions:[]},teacherQuestions:[],studyTimer:{running:null,sessions:[],breaks:[],breakRunning:null,parkBudgets:{},parkRemainingQuestions:{}},sleepTracking:{nights:{},routines:{},wakePresses:{}},lockIn:{days:{}},xpReset:{earned:0,spent:0},balanceReset:{id:'',offset:0}}}
 let state=emptyState();
 let selected=START,week=START,checkinLoad=0,checkinSat=0,modalLoad=0,modalSat=0;
 const $=id=>document.getElementById(id);
@@ -1631,7 +1647,7 @@ function normalizeRemoteState(st){
  if(!st||typeof st!=='object')return null;
  const cleanVault=normalizeQuestionVault(st.questionVault),cleanBookIds=new Set(cleanVault.books.map(b=>b.id)),cleanQuestionIds=new Set(cleanVault.questions.map(q=>q.id));
  const normalized={
-  topicRecords:ktNormalize(st.topicRecords),tytTopics:normalizeTytTopics(st.tytTopics),pageQueue:normalizePageQueue(st.pageQueue),legacyPlanOverrides:normalizeLegacyPlanOverrides(st.legacyPlanOverrides),planHistory:normalizePlanHistory(st.planHistory),manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceSchedules:normalizeSourceSchedules(st.sourceSchedules,normalizeSourcePlans(st.sourcePlans)),recoveryPlanner:normalizeRecoveryPlanner(st.recoveryPlanner),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
+  matrixTicks:mxNormalize(st.matrixTicks),topicRecords:ktNormalize(st.topicRecords),tytTopics:normalizeTytTopics(st.tytTopics),pageQueue:normalizePageQueue(st.pageQueue),legacyPlanOverrides:normalizeLegacyPlanOverrides(st.legacyPlanOverrides),planHistory:normalizePlanHistory(st.planHistory),manualPlanBackups:normalizeManualPlanBackups(st.manualPlanBackups),sourcePlans:normalizeSourcePlans(st.sourcePlans),sourceSchedules:normalizeSourceSchedules(st.sourceSchedules,normalizeSourcePlans(st.sourcePlans)),recoveryPlanner:normalizeRecoveryPlanner(st.recoveryPlanner),sourceXPBudgets:normalizeSourceXPBudgets(st.sourceXPBudgets),recoveryDays:normalizeRecoveryDays(st.recoveryDays),recoveryCoach:normalizeRecoveryCoach(st.recoveryCoach),recoveryChains:normalizeRecoveryChains(st.recoveryChains),vaultGoalDays:normalizeVaultGoalDays(st.vaultGoalDays),transfers:normalizeTransfers(st.transfers),checks:st.checks||{},rests:st.rests||{},purchases:Number(st.purchases)||0,refunds:Number(st.refunds)||0,
   spentRests:Number(st.spentRests)||0,ticketEconomy:normalizeTicketEconomy(st.ticketEconomy,Number(st.purchases)||0,Number(st.refunds)||0),rewardBuys:(st.rewardBuys||[]).map(x=>typeof x==='string'?{type:x,date:'',price:LEGACY_REWARD_PRICES[x]||0,couponUsed:false}:{...x,price:Number(x.price)||LEGACY_REWARD_PRICES[x.type]||0,couponUsed:!!x.couponUsed}),
   shieldUses:st.shieldUses||{},chestClaims:st.chestClaims||{},checkins:st.checkins||{},claimedAchievements:st.claimedAchievements||{},
   coupons:Math.min(1,Math.max(0,Number(st.coupons)||0)),streakRewardUnlocked:!!st.streakRewardUnlocked,
@@ -4238,7 +4254,7 @@ function ktRead(r){
 }
 function ktKey(s){return s.trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ')}
 function ktRefresh(exam){
- ktExam=exam;for(const k of ['ktSearch','ktLesson','ktStatus'])$(k).value='';
+ mxLegacy=true;ktExam=exam;for(const k of ['ktSearch','ktLesson','ktStatus'])$(k).value='';
  renderSourceProgress();
 }
 function ktEdit(old=null,preset=null,group=null){
@@ -4381,7 +4397,126 @@ function ktSourceLine(r){
  }
  line.append(book,meter,status,actions);return line;
 }
+const MX_COURSES=[
+ ['aytMath','Matematik','#86dfcd','Sayılar|Fonksiyonlar|Polinomlar|İkinci Dereceden Denklemler|Parabol|İkinci Dereceden Eşitsizlikler|PKBO|Trigonometri|Logaritma|Diziler|Limit|Türev|İntegral'],
+ ['aytGeo','Geometri','#bcadff','Üçgenler|Çokgenler|Dörtgenler|Yamuk|Paralelkenar|Eşkenar Dörtgen|Dikdörtgen|Kare|Deltoid|Çember|Dairede Alan|Noktanın Analitiği|Doğrunun Analitiği|Çemberin Analitiği|Dönüşüm Geometrisi|Katı Cisimler'],
+ ['aytPhysics','Fizik','#8cc6ff','Vektörler|Bağıl Hareket|Newton’un Hareket Yasaları|İvmeli Hareket ve Atışlar|İş, Güç ve Enerji|İtme ve Momentum|Tork, Denge ve Kütle Merkezi|Basit Makineler|Elektrik Alan, Potansiyel ve Sığaçlar|Manyetizma ve İndüksiyon|Alternatif Akım ve Transformatörler|Çembersel Hareket ve Dönme|Kütle Çekimi ve Kepler Yasaları|Basit Harmonik Hareket|Dalga Mekaniği|Atom Fiziği ve Radyoaktivite|Modern Fizik ve Uygulamaları'],
+ ['aytChem','Kimya','#ffc184','Modern Atom Teorisi ve Periyodik Sistem|Gazlar|Sıvı Çözeltiler ve Çözünürlük|Kimyasal Tepkimelerde Enerji|Kimyasal Tepkimelerde Hız|Kimyasal Denge|Asit-Baz Dengesi|Çözünürlük Dengesi|Kimya ve Elektrik|Karbon Kimyasına Giriş|Organik Kimya|Enerji Kaynakları ve Bilimsel Gelişmeler'],
+ ['aytBio','Biyoloji','#b4df89','Sinir Sistemi ve Endokrin Sistem|Duyu Organları|Destek ve Hareket Sistemi|Sindirim Sistemi|Dolaşım, Lenf ve Bağışıklık|Solunum Sistemi|Üriner Sistem|Üreme ve Embriyonik Gelişim|Komünite ve Popülasyon Ekolojisi|Genden Proteine|Genetik Mühendisliği ve Biyoteknoloji|Fotosentez ve Kemosentez|Hücresel Solunum ve Fermantasyon|Bitki Biyolojisi|Canlılar ve Çevre']
+].map(([key,name,color,topics])=>({key,name,color,topics:topics.split('|')}));
+let mxActive='aytMath',mxLegacy=false,mxScope=false,mxOnly=false,mxQuery='';
+function mxNormalize(raw){
+ const out={};
+ for(const [k,v] of Object.entries(raw||{}))if(k.startsWith('mx:')&&[1,2,3,4].includes(v))out[k]=v;
+ return out
+}
+function mxBooks(c){return sortedVaultBooks().filter(b=>b.subject===c.key||c.key==='aytGeo'&&b.subject==='geo')}
+function mxId(c,topic,b){return 'mx:'+JSON.stringify([c.key,topic,b.id])}
+function mxModel(c){
+ const books=mxBooks(c),scores=books.map(()=>({done:0,total:0})),legacy=new Set();
+ for(const r of state.topicRecords||[]){
+  if((r.exam==='AYT'||c.key==='aytGeo')&&ktKey(r.lesson).replace(/^(ayt|tyt) /,'')===ktKey(c.name)&&ktRead(r).status==='Bitti')legacy.add(JSON.stringify([ktKey(r.topic),ktKey(r.book)]))
+ }
+ let done=0,total=0,full=0,available=0;
+ const rows=c.topics.map(topic=>{
+  let count=0,size=0;
+  const cells=books.map((b,i)=>{
+   const id=mxId(c,topic,b),v=state.matrixTicks?.[id]??(legacy.has(JSON.stringify([ktKey(topic),ktKey(b.name)]))?1:2);
+   const checked=v===1||v===4,excluded=v>=3;
+   if(!excluded){size++;total++;scores[i].total++;if(checked){count++;done++;scores[i].done++}}
+   return {id,checked,excluded,b,topic}
+  });
+  const complete=size>0&&size===count;if(size)available++;if(complete)full++;
+  return {topic,cells,complete,count,size}
+ });
+ return {c,books,rows,done,total,full,available,scores}
+}
+function mxChange(cell){
+ if(COACH_MODE||cell.excluded&&!mxScope)return;
+ const checked=mxScope?cell.checked:!cell.checked,excluded=mxScope?!cell.excluded:false;
+ const old=state.matrixTicks;
+ state.matrixTicks={...old,[cell.id]:excluded?(checked?4:3):(checked?1:2)};
+ if(!save()){state.matrixTicks=old;alert('İşaret kaydedilemedi.');return}
+ mxRender(cell.id)
+}
+function mxAdd(c){
+ if(COACH_MODE)return;
+ const d=pqEl('dialog','transferDialog pqDialog'),f=pqEl('form'),input=pqEl('input'),msg=pqEl('p','notice'),actions=pqEl('div','actions'),ok=pqEl('button','primary','Kaynağı ekle');
+ input.required=true;input.maxLength=160;input.placeholder='Örn. 345 '+c.name;ok.type='submit';
+ actions.append(pqBtn('Vazgeç',()=>d.close()),ok);
+ f.append(pqEl('h3','',c.name+' · Yeni kaynak'),pqField('Kaynak adı',input),msg,actions);
+ f.onsubmit=e=>{
+  e.preventDefault();if(COACH_MODE)return;
+  let name=cleanVaultBookName(input.value);if(!name)return;
+  const prior=vaultBookNameExists(name);
+  if(prior&&!mxBooks(c).some(b=>b.id===prior.id))name+=' · '+c.name;
+  if(name.length>160||vaultBookNameExists(name)){msg.textContent='Bu ad zaten kullanılıyor veya çok uzun. Farklı bir ad yaz.';return}
+  const id=vaultId('book'),subject=c.key;
+  state.questionVault.books.push({id,name,subject,planOnly:!vaultAllowedSubject(subject),createdAt:today(),progressUnit:'page',totalUnits:0,completedUnits:0,sourceTrack:normalizeSourceTrack(null,0,0)});
+  if(!save()){state.questionVault.books.pop();msg.textContent='Kaydedilemedi.';return}
+  d.close();mxOnly=false;mxQuery='';mxScope=false;mxRender();const target=$('mxScroll').querySelector('[data-new="'+CSS.escape(id)+'"]');if(target)target.scrollIntoView({block:'nearest',inline:'center'})
+ };
+ d.append(f);document.body.append(d);d.onclose=()=>d.remove();d.showModal();input.focus()
+}
+function mxRender(focusId){
+ const root=$('mxRoot');if(!root)return;
+ $('mxOld').hidden=!mxLegacy;root.hidden=mxLegacy;
+ $('mxMode').textContent=mxLegacy?'Konu tablosu':'Önceki kayıtlar';
+ $('mxMode').onclick=()=>{mxLegacy=!mxLegacy;renderSourceProgress()};
+ if(mxLegacy)return;
+ const navLeft=$('mxNav')?.scrollLeft||0,sc=$('mxScroll'),top=sc?.scrollTop||0,left=sc?.scrollLeft||0,typing=document.activeElement===$('mxSearch')&&!!$('mxSearch'),caret=$('mxSearch')?.selectionStart;
+ root.replaceChildren();
+ const courses=MX_COURSES.map(mxModel),m=courses.find(x=>x.c.key===mxActive),{c,books,rows,done,total,full,available,scores}=m;
+ const percent=(n,d)=>d?'%'+Math.round(n*100/d):'—';
+ root.style.setProperty('--mx',c.color);
+ const nav=pqEl('div','mxNav');nav.id='mxNav';
+ for(const item of courses){
+  const btn=pqBtn('',()=>{mxActive=item.c.key;mxScope=false;mxQuery='';mxOnly=false;mxRender();$('mxScroll').scrollTop=$('mxScroll').scrollLeft=0},'viewControl');
+  btn.style.setProperty('--hue',item.c.color);btn.setAttribute('aria-pressed',String(item===m));
+  const bar=pqEl('span','mxBar'),fill=pqEl('i');fill.style.width=(item.total?100*item.done/item.total:0)+'%';bar.append(fill);
+  btn.append(pqEl('b','',item.c.name),pqEl('small','',item.total?percent(item.done,item.total):item.c.topics.length+' konu'),bar);nav.append(btn)
+ }
+ const hero=pqEl('div','mxHero'),desc=pqEl('div'),ring=pqEl('div','mxRing');
+ ring.style.setProperty('--fill',(total?100*done/total:0)+'%');ring.append(pqEl('b','',percent(done,total)));
+ desc.append(pqEl('small','',c.key==='aytGeo'?'TYT + AYT':'AYT'),pqEl('h2','',c.name),pqEl('span','',books.length?full+' / '+available+' konu bitti · '+done+' / '+total+' tik':rows.length+' konu hazır. İlk kaynağını ekle.'));
+ hero.append(ring,desc);if(!COACH_MODE)hero.append(pqBtn('+ Kaynak ekle',()=>mxAdd(c),'primary'));
+ const tools=pqEl('div','mxTools'),search=pqEl('input');search.type='search';search.id='mxSearch';search.className='viewControl';search.placeholder='Konu ara';search.setAttribute('aria-label','Konu ara');search.value=mxQuery;search.oninput=()=>{mxQuery=search.value;mxRender();$('mxScroll').scrollTop=0};
+ tools.append(search);
+ if(books.length){
+  const filter=pqBtn('Sadece eksikler',()=>{mxOnly=!mxOnly;mxRender()},'viewControl');filter.setAttribute('aria-pressed',String(mxOnly));filter.disabled=mxScope;tools.append(filter);
+  if(!COACH_MODE){const scope=pqBtn(mxScope?'Düzenlemeyi bitir':'Kapsamı düzenle',()=>{mxScope=!mxScope;mxOnly=false;mxRender()});scope.setAttribute('aria-pressed',String(mxScope));tools.append(scope)}
+ }
+ const wrap=pqEl('div','mxScroll'),table=pqEl('table'),head=pqEl('thead'),tr=pqEl('tr'),body=pqEl('tbody');
+ wrap.id='mxScroll';table.setAttribute('aria-label',c.name+' konu takibi');
+ tr.append(pqEl('th','','Konu'));
+ books.forEach((b,i)=>{
+  const th=pqEl('th'),p=scores[i];th.scope='col';th.dataset.new=b.id;
+  th.append(pqEl('b','',b.name),pqEl('small','',p.done+'/'+p.total+' · '+percent(p.done,p.total)));tr.append(th)
+ });
+ if(!books.length)tr.append(pqEl('th','','Kaynak bekleniyor'));
+ head.append(tr);table.append(head,body);wrap.append(table);
+ let focus;
+ for(const row of rows){
+  if(!ktKey(row.topic).includes(ktKey(mxQuery))||mxOnly&&(row.complete||!row.size))continue;
+  const line=pqEl('tr',row.complete?'mxGold':''),name=pqEl('th','',(row.complete?'★ ':'')+row.topic);name.scope='row';line.append(name);
+  if(!books.length)line.append(pqEl('td','','—'));
+  for(const cell of row.cells){
+   const td=pqEl('td'),button=pqBtn(cell.excluded?'–':cell.checked?'✓':'',()=>mxChange(cell),'mxTick'+(cell.excluded?' skip':cell.checked?' on':''));
+   const label=row.topic+' · '+cell.b.name+' · '+(cell.excluded?'Kapsam dışı':cell.checked?'Bitti':'Bitmedi');
+   button.title=label;button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(mxScope?!cell.excluded:cell.checked));button.disabled=COACH_MODE||cell.excluded&&!mxScope;
+   if(focusId===cell.id)focus=button;td.append(button);line.append(td)
+  }
+  body.append(line)
+ }
+ root.append(nav,hero,tools);
+ if(books.length)root.append(pqEl('p',mxScope?'mxTip editing':'mxTip',mxScope?'Kitapta olmayan konulara dokun. Çizgili hücreler hesaba katılmaz. Tekrar dokunarak geri alabilirsin.':'Her sütun bir kaynak. Altın yıldız, konunun tüm ilgili kaynaklarda bittiğini gösterir.'));
+ root.append(wrap);if(!body.children.length)root.append(pqEl('p','mxTip',mxQuery?'Bu aramayla eşleşen konu yok.':'Tüm konular tamamlandı.'));
+ nav.scrollLeft=navLeft;wrap.scrollLeft=left;wrap.scrollTop=top;
+ if(focus&&focus.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)focus.animate([{transform:'scale(.82)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:180});
+ if(typing){search.focus({preventScroll:true});search.setSelectionRange(caret,caret)}else if(focus)focus.focus({preventScroll:true})
+}
 function renderSourceProgress(){
+ mxRender();
  const rows=$('ktRows'),tabs=$('ktTabs'),lesson=$('ktLesson'),search=$('ktSearch'),status=$('ktStatus'),focus=$('ktFocus');
  if(!rows)return;
  $('ktNew').hidden=COACH_MODE;$('ktNew').onclick=()=>ktEdit();
