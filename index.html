@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.122</title>
+<title>YKS RPG V3.123</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -219,7 +219,7 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 </head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.122</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true">🎮</span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.123</span></div><p class="sub">Her gün biraz daha güçlü. · Gün değişimi 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">LEVEL / XP · KULLANILABİLİR BAKİYE</span><div class="big" id="balance">0 XP</div></div><div class="heroEmblem" aria-hidden="true">✦</div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><span class="navIcon" aria-hidden="true">📅</span>Günlük</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📋</span>Yapılacaklar</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🔒</span>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><span class="navIcon" aria-hidden="true">⚔️</span>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📝</span>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🗓️</span>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🌙</span>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🧠</span>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><span class="navIcon" aria-hidden="true">📚</span>Konu Takibi</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🙋</span>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><span class="navIcon" aria-hidden="true">🛍️</span>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><span class="navIcon" aria-hidden="true">💾</span>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -287,7 +287,7 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 </div>
 <div id="pqWork">
 <div id="pqExamIntro" hidden><strong>Sınava kadar</strong><p>Bu hafta bitirmek zorunda olmadığın çalışmaları burada tut. İstediğin kadarını bir güne planla veya tamamını Yapılacaklar’a taşı.</p></div>
-<form id="pqForm"><label class="pqField">Ders<select id="pqSubject"></select></label><label class="pqField">Kaynak<select id="pqBook"></select></label><label class="pqField">Konu / Ödev<input id="pqTitle" placeholder="Örn. 345 · Trigonometri" required maxlength="80"></label><label class="pqField">Hedef türü<select id="pqUnit"><option value="page">Sayfa</option><option value="test">Test</option><option value="task">Normal</option></select></label><label class="pqField" id="pqAmount"><span id="pqCaption">Sayfa sayısı</span><input id="pqCount" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="Örn. 30" required></label><button class="primary" id="pqSubmit">Listeye ekle</button><button type="button" id="pqCancel" hidden>Vazgeç</button></form>
+<form id="pqForm"><label class="pqField">Ders<select id="pqSubject"></select></label><label class="pqField">Kaynak<select id="pqBook"></select></label><label class="pqField">Konu / Ödev<input id="pqTitle" placeholder="Örn. 345 · Trigonometri" required maxlength="80"></label><label class="pqField">Hedef türü<select id="pqUnit"><option value="page">Sayfa</option><option value="test">Test</option><option value="task">Normal</option></select></label><label class="pqField" id="pqAmount"><span id="pqCaption">Sayfa sayısı</span><input id="pqCount" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="Örn. 30" required></label><label id="pqAutoField" style="display:flex;gap:7px;align-items:center;font-size:13px"><input id="pqAuto" type="checkbox" style="width:auto">Konuya otomatik bağla</label><button class="primary" id="pqSubmit">Listeye ekle</button><button type="button" id="pqCancel" hidden>Vazgeç</button></form>
 <div id="pqTracking" class="notice" role="status"></div><div id="pqMsg" role="status" class="pqMsg"></div>
 <div class="pqStats"><div><div class="top"><span id="pqSummary"></span><strong id="pqLeft"></strong></div><progress id="pqBar" aria-label="Tamamlanan sayfalar"></progress></div><select id="pqFilter" class="viewControl" aria-label="Ders filtresi"></select></div>
 <div id="pqRows"></div></div></section></div>
@@ -429,7 +429,7 @@ button.studyTimerClock{display:block;padding:0;border:0;border-radius:8px;backgr
 .ktRing b{display:grid;place-items:center;background:#172832;width:84%;aspect-ratio:1;border-radius:50%;color:var(--ktMint);font-size:20px;letter-spacing:-.04em}
 .ktNumbers{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ktNumbers div{border-left:1px solid #ffffff1c;padding-left:clamp(12px,3vw,32px)}
 .ktNumbers div:first-child{border:0;padding-left:0}.ktNumbers b{display:block;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.035em}
-.ktNumbers small{color:var(--ktSoft);font-size:13px;display:block}.ktNumbers span{color:var(--ktSoft);font-size:.65em;font-weight:500}
+.ktNumbers b.ktAmounts{font-size:clamp(14px,1.6vw,21px);overflow-wrap:anywhere}.ktNumbers small{color:var(--ktSoft);font-size:13px;display:block}.ktNumbers span{color:var(--ktSoft);font-size:.65em;font-weight:500}
 .ktFocus{margin:10px 0 0;padding:10px 16px;background:#eab35a0a;border:1px solid #e9be7629;border-radius:13px;font-size:13px;overflow-wrap:anywhere}
 .ktFocus b{color:var(--ktAmber)}.ktFocus button{flex:none;background:none;border:0;color:var(--ktAmber);padding:4px 0;min-height:36px;font-size:13px}
 .ktFocus.isDone{background:#84cbb810;border-color:#84cbb837}.ktFocus.isDone b{color:var(--ktMint)}
@@ -3405,6 +3405,7 @@ function pqBooks(id=''){
 }
 function pqFields(){
  const u=$('pqUnit').value;
+ $('pqAutoField').hidden=!!pqEdit||u==='task';
  $('pqCaption').textContent=u==='test'?'Test sayısı':'Sayfa sayısı';
  $('pqAmount').hidden=$('pqCount').disabled=u==='task';
  $('pqTracking').textContent=pqArchived||COACH_MODE?'':pqTrackingText(vaultBook($('pqBook').value),u);
@@ -3463,7 +3464,7 @@ function pqSubjects(select,all=false){
  for(const g of PLAN_GROUPS){const group=pqEl('optgroup');group.label=g.label;for(const k of g.keys)group.append(new Option(EXTRA_NAMES[k]||T[k][0],k));select.append(group)}
 }
 function pqReset(){
- pqEdit='';$('pqBook').disabled=$('pqUnit').disabled=$('pqTitle').readOnly=false;$('pqUnit').value='page';pqBooks();pqFields();$('pqTitle').value='';$('pqCount').value='';$('pqSubject').disabled=false;$('pqSubmit').textContent='Listeye ekle';$('pqCancel').hidden=true;$('pqMsg').textContent='';
+ pqEdit='';$('pqAuto').checked=false;$('pqBook').disabled=$('pqUnit').disabled=$('pqTitle').readOnly=false;$('pqUnit').value='page';pqBooks();pqFields();$('pqTitle').value='';$('pqCount').value='';$('pqSubject').disabled=false;$('pqSubmit').textContent='Listeye ekle';$('pqCancel').hidden=true;$('pqMsg').textContent='';
 }
 const tytSubjects=['mathStudy','problem','geo','physics','chem','bio','turkishStudy','grammar','hist','geoTYT','paragraph'];
 function normalizeTytTopics(raw){
@@ -3590,8 +3591,19 @@ function pqInit(){
   if(existing&&hi<existing.hi&&(state.planHistory||[]).some(h=>{const p=h.record?.goal;return p?.queueId===existing.id&&sourcePlanCount(p)>0&&p.queueLo+sourcePlanCount(p)-1>hi})){msg.textContent='Tamamlanmış miktar toplamdan çıkarılamaz.';return}
   const entry={unit,bookId,id:pqEdit||vaultId('pages'),list:pqList,subject,title,lo,hi,archived:false};
   if(items.some(x=>x!==existing&&pqOverlaps(x,entry))){msg.textContent='Bu ödev zaten kayıtlı. Yapılacaklar veya Sınava Kadar sekmesinden düzenleyebilir ya da taşıyabilirsin.';return}
+  const auto=!existing&&unit!=='task'&&$('pqAuto').checked;
+  const beforeTopics=state.topicRecords,prior=existing?{...existing}:null;
+  if(auto){
+   const t={id:vaultId('topic'),exam:AYT_TASK_KEYS.includes(subject)?'AYT':'TYT',lesson:vaultSubjectLabel(subject).replace(/^(TYT|AYT) /,''),topic:title,book:book?.name||'Kaynaksız',unit,q:entry.id,left:count,size:count};
+   if(beforeTopics.some(v=>!v.q&&pqUnitOf(v)===unit&&['exam','lesson','topic','book'].every(k=>ktKey(v[k])===ktKey(t[k])))){
+    msg.textContent='Bu konu zaten elle takip ediliyor. Otomatik bağlamayı kapatıp ödevi ekle. Konu Takibi → Düzenle → Yapılacaklar bağlantısı üzerinden bağla.';return
+   }
+   state.topicRecords=beforeTopics.concat(t);
+  }
   if(existing)Object.assign(existing,entry);else items.unshift(entry);
-  state.pageQueue=items;const saved=save();pqReset();pqFilter='';renderPageQueue();msg.textContent=saved?title+' · '+count+' '+pqLabel(entry)+' kaydedildi.':'Cihaz kaydı başarısız. Yedeğini indir.';$('pqTitle').focus();
+  state.pageQueue=items;
+  if(!save()){state.topicRecords=beforeTopics;if(existing)Object.assign(existing,prior);else items.shift();msg.textContent='Kayıt başarısız. Tekrar dene.';return}
+  pqReset();pqFilter='';renderPageQueue();msg.textContent=title+' · '+count+' '+pqLabel(entry)+(auto?' kaydedildi ve Konu Takibi’ne bağlandı.':' kaydedildi.');$('pqTitle').focus();
  };
 }
 function renderPageQueue(){
@@ -3630,12 +3642,13 @@ function renderPageQueue(){
    }else info.append(pqEl('small','pqRemaining','✓ Tümü tamamlandı'));
    if(used.length){const d=pqEl('details','pqDetails');d.append(pqEl('summary','',used.length+' plan kaydı'));for(const u of used)d.append(pqEl('p','',fmt(u.day)+' · '+u.done+'/'+(u.hi-u.lo+1)+' '+label+' tamamlandı'));info.append(d)}
    if(!COACH_MODE){
-    if(pqUnitOf(x)==='page'&&!state.topicRecords.some(t=>t.q===x.id))actions.append(pqBtn('Konuya bağla',()=>ktEdit(null,x)));
+    if(pqUnitOf(x)!=='task'&&!state.topicRecords.some(t=>t.q===x.id))actions.append(pqBtn('Konuya bağla',()=>ktEdit(null,x)));
+    else if(state.topicRecords.some(t=>t.q===x.id))info.append(pqEl('small','pqRemaining','✓ Konu Takibi’ne bağlı'));
     if(!pqArchived&&pqUnitOf(x)!=='task')actions.append(pqBtn(exam?'Yapılacaklar’a taşı':'Sınava Kadar’a taşı',()=>pqMove(x)));
     if(!pqArchived&&unplanned)actions.append(pqBtn('Plana ekle',()=>pqDialog(x),'primary'));
     if(!pqArchived)actions.append(pqBtn('Düzenle',()=>{pqReset();pqEdit=x.id;$('pqSubject').value=x.subject;pqBooks(x.bookId);$('pqUnit').value=pqUnitOf(x);pqFields();$('pqBook').disabled=$('pqUnit').disabled=$('pqSubject').disabled=!!used.length||left<size||state.topicRecords.some(t=>t.q===x.id);$('pqTitle').readOnly=!!used.length;$('pqTitle').value=x.title;$('pqCount').value=x.hi-x.lo+1;$('pqSubmit').textContent='Kaydet';$('pqCancel').hidden=false;$('pqForm').scrollIntoView({block:'center'});$('pqCount').focus();if(used.length)$('pqMsg').textContent='Plan bağlantısı var. Başlık ve ders korunur.'}));
     actions.append(pqBtn(pqArchived?'Geri al':'Arşivle',()=>{if(COACH_MODE)return;x.archived=!x.archived;if(x.id===pqEdit)pqReset();save();renderPageQueue()}));
-    if(pqArchived&&!used.length)actions.append(pqBtn('Sil',()=>{if(!COACH_MODE&&confirm(x.title+' arşivden silinsin mi?')){for(const t of state.topicRecords)if(t.q===x.id){const i=pqInfo(x);Object.assign(t,{q:'',left:i.left,size:i.size})}state.pageQueue=items.filter(y=>y.id!==x.id);save();renderPageQueue()}}));
+    if(pqArchived&&!used.length)actions.append(pqBtn('Sil',()=>{if(!COACH_MODE&&confirm(x.title+' arşivden silinsin mi?')){for(const t of state.topicRecords)if(t.q===x.id){const i=pqInfo(x);Object.assign(t,{q:'',unit:pqUnitOf(x),left:i.left,size:i.size})}state.pageQueue=items.filter(y=>y.id!==x.id);save();renderPageQueue()}}));
    }
    row.append(info,actions);group.append(row);
   }root.append(group);
@@ -4228,13 +4241,13 @@ function sourceStats(book){
 }
 let ktExam='AYT';
 function ktNormalize(raw){
- return (Array.isArray(raw)?raw:[]).filter(r=>r&&['TYT','AYT'].includes(r.exam)&&['id','lesson','topic','book'].every(k=>typeof r[k]==='string'&&r[k].trim())&&Number.isInteger(r.left)&&r.left>=0&&Number.isInteger(r.size)&&(!r.size||r.size>=r.left)).map(({id,exam,lesson,topic,book,left,size,q})=>({id,exam,lesson,topic,book,left,size,q:typeof q==='string'?q:''}));
+ return (Array.isArray(raw)?raw:[]).filter(r=>r&&['TYT','AYT'].includes(r.exam)&&['id','lesson','topic','book'].every(k=>typeof r[k]==='string'&&r[k].trim())&&Number.isInteger(r.left)&&r.left>=0&&Number.isInteger(r.size)&&(!r.size||r.size>=r.left)).map(({id,exam,lesson,topic,book,left,size,q,unit})=>({id,exam,lesson,topic,book,left,size,unit:unit==='test'?'test':'page',q:typeof q==='string'?q:''}));
 }
 function ktRead(r){
  const x=r.q&&state.pageQueue.find(x=>x.id===r.q);
  const info=x?pqInfo(x):r;
  const status=r.q&&!x?'Bağlantı yok':!info.left?'Bitti':info.left===info.size?'Başlamadım':'Yarım kaldı';
- return {...r,x,left:info.left,size:info.size,status};
+ return {...r,x,unit:x?pqUnitOf(x):pqUnitOf(r),left:info.left,size:info.size,status};
 }
 function ktKey(s){return s.trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ')}
 function ktRefresh(exam){
@@ -4288,28 +4301,33 @@ function ktEdit(old=null,preset=null,group=null){
  const filtered=$('ktLesson').value?$('ktLesson').selectedOptions[0]?.textContent:'';
  fillLessons(old?.lesson||group?.lesson||filtered||'');
  link.add(new Option('Kendim güncelleyeceğim',''));
- for(const x of state.pageQueue)if(pqUnitOf(x)==='page'&&!state.topicRecords.some(r=>r.q===x.id&&r.id!==old?.id))link.add(new Option((pqShelf(x)==='exam'?'Sınava Kadar · ':'')+(x.archived?'Arşiv · ':'')+vaultSubjectLabel(x.subject)+' · '+pqName(x)+' · '+(x.hi-x.lo+1)+' sayfa',x.id));
+ for(const x of state.pageQueue)if(pqUnitOf(x)!=='task'&&!state.topicRecords.some(r=>r.q===x.id&&r.id!==old?.id))link.add(new Option((pqShelf(x)==='exam'?'Sınava Kadar · ':'')+(x.archived?'Arşiv · ':'')+vaultSubjectLabel(x.subject)+' · '+pqName(x)+' · '+(x.hi-x.lo+1)+' '+pqLabel(x),x.id));
  left.min=0;left.placeholder='Bittiyse 0';left.value=old?.left??'';size.value=old?.size||'';size.placeholder='İsteğe bağlı';
  const a=pqField('Kalan sayfa',left),b=pqField('Toplam sayfa',size),hint=pqEl('p','notice');
+ const unit=pqEl('select');unit.add(new Option('Sayfa','page'));unit.add(new Option('Test','test'));unit.value=old?.unit||'page';
+ const unitField=pqField('Hedef türü',unit);
+ function labels(){const u=pqLabel({unit:unit.value});a.firstChild.nodeValue='Kalan '+u;b.firstChild.nodeValue='Toplam '+u}
+ unit.onchange=labels;
  let autoTopic='';
  function sync(fill){
  const x=state.pageQueue.find(y=>y.id===link.value);
  a.hidden=b.hidden=left.disabled=size.disabled=!!x;left.required=!x;
- exam.disabled=lesson.disabled=!!x;
+ exam.disabled=lesson.disabled=unitField.hidden=!!x;
+ if(x)unit.value=pqUnitOf(x);labels();
  if(x){
   if(fill){
    exam.value=examOf(x.subject);fillLessons(lessonOf(x.subject));
    if(!topic.value||topic.value===autoTopic)topic.value=autoTopic=x.title;
   }
   fillBooks(!fill&&old?old.book:vaultBook(x.bookId)?.name||'');
-  const i=pqInfo(x);hint.textContent=i.size+' sayfadan '+i.left+' kaldı. Günlük’te işaretlediğin sayfalar otomatik düşer.';
+  const i=pqInfo(x);hint.textContent=i.size+' '+pqLabel(x)+' · '+i.left+' kaldı. Günlük’te işaretlediklerin otomatik düşer.';
  }else{
   fillBooks(fill?book.value:old?.book||'');
-  hint.textContent='Bitirdiğin kaynak için kalan sayfaya 0 yaz. Toplamı bilmiyorsan boş bırak.';
+  hint.textContent='Bitirdiğin kaynak için kalan miktara 0 yaz. Toplamı bilmiyorsan boş bırak.';
  }
  }
  link.onchange=()=>sync(true);link.value=preset?.id||old?.q||'';if(!link.value)link.value='';sync(!!preset);
- grid.append(pqField('Sınav',exam),pqField('Ders',lesson),pqField('Konu',topic),pqField('Kaynak',book),a,b);
+ grid.append(pqField('Sınav',exam),pqField('Ders',lesson),pqField('Konu',topic),pqField('Kaynak',book),unitField,a,b);
  const actions=pqEl('div','actions'),ok=pqEl('button','primary','Kaydet');ok.type='submit';
  if(old)actions.append(pqBtn('Takipten çıkar',()=>{if(!COACH_MODE&&confirm('Sadece konu takibinden kaldırılsın mı? Plan ve Yapılacaklar korunur.')){state.topicRecords=state.topicRecords.filter(r=>r.id!==old.id);save();d.close();renderSourceProgress()}}));
  actions.append(pqBtn('Vazgeç',()=>d.close()),ok);
@@ -4319,10 +4337,10 @@ function ktEdit(old=null,preset=null,group=null){
  const x=state.pageQueue.find(y=>y.id===link.value);
  if(link.value&&!x)return alert('Ödev değişti. Lütfen bağlantıyı yeniden seç.');
  const i=x?pqInfo(x):{left:Number(left.value),size:Number(size.value||0)};
- const r={id:old?.id||vaultId('topic'),exam:exam.value,lesson:lesson.value.trim(),topic:topic.value.trim(),book:book.value.trim(),q:x?.id||'',left:i.left,size:i.size};
- if((!x&&size.value&&r.left>r.size)||!ktNormalize([r]).length)return alert('Dersi ve kaynağı seç, konu adını gir. Kalan sayfa toplamı aşamaz.');
- if(state.topicRecords.some(t=>t.id!==r.id&&((r.q&&r.q===t.q)||['exam','lesson','topic','book'].every(k=>ktKey(t[k])===ktKey(r[k]))&&(!r.q||!t.q))))return alert('Bu kayıt zaten var. Düzenle ile güncelleyebilirsin.');
- state.topicRecords=state.topicRecords.filter(t=>t.id!==r.id).concat(r);save();d.close();ktRefresh(r.exam);if(preset)render();
+ const r={id:old?.id||vaultId('topic'),exam:exam.value,lesson:lesson.value.trim(),topic:topic.value.trim(),book:book.value.trim(),q:x?.id||'',unit:x?pqUnitOf(x):unit.value,left:i.left,size:i.size};
+ if((!x&&size.value&&r.left>r.size)||!ktNormalize([r]).length)return alert('Dersi ve kaynağı seç, konu adını gir. Kalan miktar toplamı aşamaz.');
+ if(state.topicRecords.some(t=>t.id!==r.id&&((r.q&&r.q===t.q)||['exam','lesson','topic','book'].every(k=>ktKey(t[k])===ktKey(r[k]))&&pqUnitOf(t)===r.unit&&(!r.q||!t.q))))return alert('Bu kayıt zaten var. Düzenle ile güncelleyebilirsin.');
+ const before=state.topicRecords;state.topicRecords=before.filter(t=>t.id!==r.id).concat(r);if(!save()){state.topicRecords=before;return alert('Kayıt başarısız. Tekrar dene.')}d.close();ktRefresh(r.exam);if(preset)render();
  };
  d.append(form);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
 }
@@ -4339,7 +4357,9 @@ function ktGroups(records){
  return groups;
 }
 function ktDone(r){return r.status==='Bitti'}
-function ktRemaining(records){return records.reduce((n,r)=>n+(r.status==='Bağlantı yok'?0:r.left),0)}
+function ktRemaining(records){
+ return ['page','test'].filter(u=>records.some(r=>pqUnitOf(r)===u)).map(u=>records.reduce((n,r)=>n+(r.status==='Bağlantı yok'||pqUnitOf(r)!==u?0:r.left),0).toLocaleString('tr-TR')+' '+pqLabel({unit:u})).join(' · ');
+}
 function ktComplete(records){return records.length>0&&records.every(ktDone)}
 function ktOverview(all,groups){
  const topics=[...groups.values()].flatMap(g=>[...g.values()]),finished=topics.filter(ktComplete).length;
@@ -4347,9 +4367,9 @@ function ktOverview(all,groups){
  const pct=topics.length?Math.floor(100*finished/topics.length):0;
  ring.style.setProperty('--sweep',pct+'%');ring.append(pqEl('b','','%'+pct));ring.title='Tüm kaynakları biten konuların oranı';
  const missing=all.some(r=>r.status==='Bağlantı yok');
- for(const [name,n,total] of [['Biten konu',finished,topics.length],['Biten kaynak',all.filter(ktDone).length,all.length],[missing?'Bilinen kalan sayfa':'Kalan sayfa',ktRemaining(all)]]){
+ for(const [name,n,total] of [['Biten konu',finished,topics.length],['Biten kaynak',all.filter(ktDone).length,all.length],[missing?'Bilinen kalan':'Kalan',ktRemaining(all)]]){
   const box=pqEl('div'),value=pqEl('b','',n.toLocaleString('tr-TR'));
-  if(total!==undefined)value.append(pqEl('span','',' / '+total));
+  if(total===undefined)value.className='ktAmounts';if(total!==undefined)value.append(pqEl('span','',' / '+total));
   box.append(value,pqEl('small','',name));numbers.append(box);
  }
  stats.replaceChildren(ring,numbers);stats.hidden=!all.length;
@@ -4359,20 +4379,20 @@ function ktSourceLine(r){
  const line=pqEl('div','ktLine '+(done?'isDone':fresh?'isNew':lost?'isLost':'isActive'));
  const book=pqEl('div','ktBook'),name=pqEl('div'),mark=pqEl('span','ktMark',done?'✓':'');mark.setAttribute('aria-hidden','true');
  name.append(pqEl('b','',r.book));
- if(r.x)name.append(pqEl('small','',r.x.archived?'Arşivde':'Yapılacaklar’a bağlı'));
+ if(r.x)name.append(pqEl('small','',r.x.archived?'Arşivde':pqShelf(r.x)==='exam'?'Sınava Kadar’a bağlı':'Yapılacaklar’a bağlı'));
  book.append(mark,name);
  const meter=pqEl('div','ktMeter');
  if(r.size&&!lost){
-  const p=pqEl('progress'),read=pqEl('small','',(r.size-r.left)+' / '+r.size+' sayfa');
-  p.max=r.size;p.value=r.size-r.left;p.setAttribute('aria-label',r.book+' tamamlanan sayfa');
+  const p=pqEl('progress'),read=pqEl('small','',(r.size-r.left)+' / '+r.size+' '+pqLabel(r));
+  p.max=r.size;p.value=r.size-r.left;p.setAttribute('aria-label',r.book+' tamamlanan '+pqLabel(r));
   read.append(pqEl('span','','%'+Math.floor(100*p.value/r.size)));meter.append(read,p);
  }else if(!done)meter.append(pqEl('small','',lost?'Bağlantıyı kontrol et':'Toplam girilmedi'));
  const status=pqEl('div','ktStatusBox'),actions=pqEl('div','ktButtons');
- status.append(pqEl('strong','',done?'Bitti':lost?'Bağlantı yok':r.left+' sayfa kaldı'));
+ status.append(pqEl('strong','',done?'Bitti':lost?'Bağlantı yok':r.left+' '+pqLabel(r)+' kaldı'));
  if(!done&&!lost)status.append(pqEl('small','',fresh?'Başlamadım':'Devam ediyor'));
  if(!COACH_MODE){
   if(r.x&&!r.x.archived&&pqInfo(r.x).unplanned)actions.append(pqBtn('Plana ekle',()=>pqDialog(r.x),'ktQuick'));
-  if(!r.q&&r.left)actions.append(pqBtn('−1 sayfa',()=>{
+  if(!r.q&&r.left)actions.append(pqBtn('−1 '+pqLabel(r),()=>{
    const t=state.topicRecords.find(t=>t.id===r.id);
    if(!COACH_MODE&&t&&!t.q&&t.left>0){t.left--;save();renderSourceProgress()}
   },'ktQuick'));
@@ -4400,10 +4420,10 @@ function renderSourceProgress(){
  if(!list.length){
   rows.append(pqEl('div','panel ktEmpty',all.length?'Filtrelere uygun kayıt bulunamadı.':ktExam+' için henüz konu yok.'+(COACH_MODE?'':' “Konu ekle” ile ilk kaynağını kaydet.')));return;
  }
- const next=list.filter(r=>r.status==='Yarım kaldı').sort((a,b)=>a.left-b.left)[0];
+ const next=list.filter(r=>r.status==='Yarım kaldı').sort((a,b)=>a.left/(a.size||a.left)-b.left/(b.size||b.left))[0];
  for(const [k,g] of groups){
   const section=pqEl('details','ktGroup'),heading=pqEl('summary'),records=[...g.values()].flat(),id=ktExam+'|'+k;
-  heading.append(pqEl('strong','',names.get(k)),pqEl('small','',g.size+' konu · '+ktRemaining(records)+' sayfa kaldı'));
+  heading.append(pqEl('strong','',names.get(k)),pqEl('small','',g.size+' konu · '+ktRemaining(records)+' kaldı'));
   section.append(heading);section.open=!ktCollapsed.has(id)||!!search.value||!!lesson.value||!!status.value;
   section.ontoggle=()=>{if(section.isConnected){if(section.open)ktCollapsed.delete(id);else ktCollapsed.add(id)}};
   for(const [topic,entries] of g){
@@ -4417,7 +4437,7 @@ function renderSourceProgress(){
    for(const r of entries.sort((a,b)=>Number(ktDone(a))-Number(ktDone(b))||a.left-b.left)){
     const line=ktSourceLine(r);block.append(line);
     if(r===next){
-     const label=pqEl('div');label.append(pqEl('b','','Bitirmeye en yakın'),document.createTextNode(r.topic+' · '+r.book+' · '+r.left+' sayfa'));
+     const label=pqEl('div');label.append(pqEl('b','','Bitirmeye en yakın'),document.createTextNode(r.topic+' · '+r.book+' · '+r.left+' '+pqLabel(r)));
      focus.hidden=false;focus.append(label,pqBtn('Göster ↓',()=>{
       section.open=true;block.tabIndex=-1;block.focus({preventScroll:true});block.scrollIntoView({block:'center'});
      },'viewControl'));
