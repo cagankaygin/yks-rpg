@@ -363,9 +363,9 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 .flowControls .parkFocusButton{border-color:color-mix(in srgb,var(--shine,var(--accent)) 40%,transparent);color:var(--shine,var(--accent));gap:5px}
 @media(max-width:420px){.periodBox>summary{gap:6px}.flowControls .parkFocusButton{font-size:12px;padding-inline:8px}.periodTotals{gap:2px}}
 </style><style>
-#academyTab [hidden]{display:none!important}#academyTab h2,#acNow{margin:0;overflow-wrap:anywhere}#academyTab .panel{margin-top:14px}#acForm,#acShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#acForm label{display:grid;gap:6px;font-size:13px;color:var(--muted)}#acForm input,#acForm select{width:100%;min-width:0}.acWide{grid-column:1/-1}#acMsg:empty{display:none}#acMsg{color:var(--gold)}#acStage{scroll-margin-top:96px}#acScreen iframe,#acScreen>div{width:100%;aspect-ratio:16/9;height:auto;min-height:210px;border:0;display:block;background:#080e16;margin:14px 0}#acFilters,#acMarks{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#acFilters button,#acMarks button{font-size:13px;min-height:38px;padding:7px 12px;border-radius:30px}#acFilters [aria-pressed=true]{color:var(--accent);background:#8ce2ca15;border-color:var(--accent)}.acItem{display:flex;align-items:center;gap:7px;padding:12px;background:linear-gradient(122deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:19px;min-width:0}
-.acItem .acPlay{flex:1;display:flex;align-items:center;gap:13px;background:none;border:0;text-align:left;min-width:0;padding:4px;white-space:normal}.acPlay>span:first-child{display:grid;place-items:center;flex:none;width:48px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);font-size:20px}.acPlay>span+span{flex:1;min-width:0;overflow-wrap:anywhere}.acPlay b,.acPlay small{display:block}.acPlay b{font-size:16px;line-height:1.35;margin:4px 0}.acPlay small{font-weight:500;font-size:12px;color:var(--muted)}.acPlay small:first-child{color:var(--ink)}.acItem progress{width:100%;height:5px;accent-color:var(--ink)}#academyTab a{color:var(--accent)}#acShelf .acWide{padding:26px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted)}
-@media(max-width:760px){#acForm,#acShelf{grid-template-columns:minmax(0,1fr)}#acFilters button{padding:6px 9px}#acStage{padding:10px}}
+#academyTab [hidden]{display:none!important}#academyTab h2,#acNow{margin:0;overflow-wrap:anywhere}#academyTab .panel{margin-top:14px}#acShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.acWide{grid-column:1/-1}#acMsg:empty{display:none}#acMsg{color:var(--gold)}#acStage{scroll-margin-top:96px}#acScreen iframe,#acScreen>div{width:100%;aspect-ratio:16/9;height:auto;min-height:210px;border:0;display:block;background:#080e16;margin:14px 0}#acFilters,#acMarks{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#acFilters button,#acMarks button{font-size:13px;min-height:38px;padding:7px 12px;border-radius:30px}#acFilters [aria-pressed=true]{color:var(--accent);background:#8ce2ca15;border-color:var(--accent)}.acItem{display:flex;align-items:center;gap:7px;padding:12px;background:linear-gradient(122deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:19px;min-width:0}
+.acItem .acPlay{width:100%;flex:1;display:flex;align-items:center;gap:13px;background:none;border:0;text-align:left;min-width:0;padding:4px;white-space:normal}.acPlay>span:first-child{display:grid;place-items:center;flex:none;width:48px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);font-size:20px}.acPlay>span+span{flex:1;min-width:0;overflow-wrap:anywhere}.acPlay b,.acPlay small{display:block}.acPlay b{font-size:16px;line-height:1.35;margin:4px 0}.acPlay small{font-weight:500;font-size:12px;color:var(--muted)}.acPlay small:first-child{color:var(--ink)}.acItem progress{width:100%;height:5px;accent-color:var(--ink)}#academyTab a{color:var(--accent)}#acShelf .acWide{padding:26px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted)}
+@media(max-width:760px){#acShelf{grid-template-columns:minmax(0,1fr)}#acFilters button{padding:6px 9px}#acStage{padding:10px}}
 </style></head>
 <body>
 <main>
@@ -413,17 +413,7 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 </div>
 
 <div id="academyTab" class="tab" role="tabpanel" aria-labelledby="nav-academyTab">
-<div class="top"><h2>Video Akademisi</h2><button type="button" class="primary" id="acAdd">＋ Ekle</button></div>
-<section id="acEdit" class="panel" hidden>
-<form id="acForm">
-<label>İçerik<select id="acType"><option value="video">Tek video</option><option value="list">Oynatma listesi</option><option value="channel">Kanal</option></select></label>
-<label>Adı<input id="acName" maxlength="80" placeholder="Örn. Türev soru kampı" required></label>
-<label class="acWide">YouTube bağlantısı<input id="acURL" autocomplete="off" required maxlength="2048"></label>
-<details id="acHelp" class="acWide" hidden><summary>@kanaladı bağlantıları</summary>
-<p>UC ile başlayan kanal kimliğini veya /channel/UC… bağlantısını anahtarsız ekleyebilirsin. @kanaladı için kendi YouTube Data API v3 anahtarın gerekir. Anahtarı bu siteyle ve bu API ile sınırla. Yalnızca kanal sorgusu için Google’a gönderilir, kaydedilmez.</p>
-<label>API anahtarı<input id="acKey" type="password" autocomplete="off"></label></details>
-<div class="actions acWide"><button class="primary" id="acSave">Kaydet</button><button type="button" id="acCancel">Vazgeç</button></div>
-</form></section>
+<h2>Video Akademisi</h2>
 <p role="status" id="acMsg"></p>
 <section class="panel" id="acStage" hidden>
 <div class="top"><h3 id="acNow"></h3><button type="button" id="acClose">Kapat</button></div>
@@ -434,7 +424,7 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 </section>
 <div id="acFilters"><button data-kind="all" aria-pressed="true">Tümü</button><button data-kind="video">Videolar</button><button data-kind="list">Listeler</button><button data-kind="channel">Kanallar</button></div>
 <div id="acShelf"></div>
-<p class="notice">Kitaplık ve izleme konumu bu tarayıcıda saklanır. <a href="https://www.youtube.com/t/terms">YouTube koşulları</a> · <a href="https://policies.google.com/privacy">Gizlilik</a></p>
+<p class="notice">İzleme konumu ve soru işaretleri bu tarayıcıda saklanır. <a href="https://www.youtube.com/t/terms">YouTube koşulları</a> · <a href="https://policies.google.com/privacy">Gizlilik</a></p>
 </div>
 <div id="shopTab" class="tab" role="tabpanel" aria-labelledby="nav-shopTab"><div class="sectionIntro"><span class="overline">EMEĞİNİ ÖDÜLLENDİR</span><h2>🛍️ Ödül mağazası</h2><p>Biriktirdiğin XP ile kendine küçük molalar ve yeni hedefler aç.</p></div>
 <section class="panel"><div class="top"><h2>🛍️ Ödül Dükkânı</h2><span class="pill">🏷️ Kupon: <span id="couponShop">0</span></span></div><p class="notice">Ödül aldığında XP gerçekten bakiyenden düşer. Kupon varsa uygun ödülde −250 XP kullanmayı seçebilirsin.</p><div id="rewardShop"></div><div class="divider"></div><div class="actions"><button id="buy" class="primary">🎟️ 5.000 XP → Pazartesi Tam Boş Gün Bileti</button><button id="refund">Son kullanılmamış bileti iade et</button><button id="undoReward">Son mağaza alışını geri al</button></div><p id="shopnote" class="notice"></p></section>
@@ -5650,37 +5640,10 @@ function videoId(raw){
  }catch{return ''}
 }
 
-function parse(raw,type){
- raw=raw.trim();
- if(type==='video'){const id=videoId(raw);if(id)return id}
- if(type==='channel'&&/^UC[\w-]{22}$/.test(raw))return raw;
- if(type==='channel'&&/^@[^\s/?#]+$/.test(raw))return raw;
- let u;try{u=new URL(raw)}catch{}
- if(!u||!['https:','http:'].includes(u.protocol)||!['youtube.com','www.youtube.com','m.youtube.com','youtu.be','music.youtube.com'].includes(u.hostname)||u.username||u.password||u.port)throw Error('Geçerli bir YouTube bağlantısı gir.');
- if(type==='list'){
-  const id=u.searchParams.get('list');if(/^(PL|UU|OLAK5uy_|FL)[\w-]{10,100}$/.test(id||''))return id;
-  throw Error('Herkese açık bir oynatma listesi bağlantısı gir. Otomatik miksler desteklenmiyor.')
- }
- if(type==='channel'){
-  const [,first,second]=u.pathname.split('/');
-  if(first==='channel'&&/^UC[\w-]{22}$/.test(second||''))return second;
-  if(first?.startsWith('@'))return parse(decodeURIComponent(first),type);
-  throw Error('Kanal kimliğini veya @kanaladı bağlantısını gir.')
- }
- throw Error('Tek bir video bağlantısı gir.')
-}
-async function resolve(handle){
- const token=el('Key').value.trim();if(!token){el('Help').open=true;throw Error('Bu adres için kanal kimliği veya API anahtarı gerekiyor.')}
- const url=new URL('https://www.googleapis.com/youtube/v3/channels');
- url.search=new URLSearchParams({part:'id',forHandle:handle});
- const r=await fetch(url,{headers:{'X-Goog-Api-Key':token},signal:AbortSignal.timeout(12000)});
- const id=(await r.json()).items?.[0]?.id;
- if(!r.ok||!/^UC[\w-]{22}$/.test(id||''))throw Error('Kanal bulunamadı. Kanal kimliğini veya API anahtarını kontrol et.');
- return id
-}
+const catalog=Object.freeze([]);
 function persist(){
  if(COACH_MODE||locked)return;
- try{localStorage.setItem(key,JSON.stringify(library))}catch{msg('Cihaza yazılamadı. Değişiklikler sayfa kapanınca kaybolabilir.')}
+ try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(library.map(({type,id,progress,last,pos})=>[type+'|'+id,{progress,last,pos}]))))}catch{msg('Cihaza yazılamadı. Değişiklikler sayfa kapanınca kaybolabilir.')}
 }
 function stamp(s){return formatStudyClock(s).replace(/^00:/,'')}
 function draw(){
@@ -5695,10 +5658,9 @@ function draw(){
   desc.append(pqEl('small','',types[item.type]),pqEl('b','',item.name),pqEl('small','',status));
   if(p?.duration){const bar=pqEl('progress');bar.max=p.duration;bar.value=p.done?p.duration:p.at;bar.setAttribute('aria-label','İzlenen süre');desc.append(bar)}
   play.append(pqEl('span','','▶'),desc);
-  const del=pqBtn('Sil',()=>{if(!confirm(item.name+' ve bu kaydın yer işaretleri silinsin mi?'))return;if(current===item)close();library=library.filter(x=>x!==item);persist();draw()});
-  del.setAttribute('aria-label',item.name+' kaydını sil');row.append(play,del);root.append(row)
+  row.append(play);root.append(row)
  }
- if(!root.children.length)root.append(pqEl('div','acWide',library.length?'Bu kategoride kayıt yok.':'İlk dersini eklemek için ＋ Ekle’ye dokun.'))
+ if(!root.children.length)root.append(pqEl('div','acWide',library.length?'Bu kategoride kayıt yok.':'Henüz ders eklenmedi.'))
 }
 function api(){
  if(window.YT?.Player)return Promise.resolve();
@@ -5782,25 +5744,20 @@ async function mount(){
 }
 function openItem(item){
  if(current)close();msg('');current=item;ids=item.type==='video'?[item.id]:[];index=0;
- el('Now').textContent=item.name;el('Stage').hidden=false;el('Edit').hidden=true;el('Key').value='';mount();el('Stage').scrollIntoView({block:'start'})
+ el('Now').textContent=item.name;el('Stage').hidden=false;mount();el('Stage').scrollIntoView({block:'start'})
 }
 function init(){
  if(COACH_MODE)return
- try{library=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(library)||!library.every(x=>x&&Object.hasOwn(types,x.type)&&typeof x.name==='string'&&x.progress&&typeof x.progress==='object'&&typeof x.id==='string'&&/^[\w-]+$/.test(x.id)))throw Error()}catch{locked=true;library=[];msg('Kitaplık okunamadı. Eski kayıtlar korunuyor.');el('Add').disabled=true}
- el('Add').onclick=()=>{if(current)close();el('Edit').hidden=false;el('Name').focus()};
- el('Cancel').onclick=()=>{el('Edit').hidden=true;el('Key').value='';msg('')};
- el('Type').onchange=()=>{const t=el('Type').value;el('Help').hidden=t!=='channel';el('URL').placeholder={video:'https://youtu.be/…',list:'https://www.youtube.com/playlist?list=…',channel:'UC… veya @kanaladı'}[t]};
- el('Type').onchange();
- el('Form').onsubmit=async e=>{
-  e.preventDefault();const name=el('Name').value.trim(),type=el('Type').value;if(!name||locked||el('Save').disabled)return;
-  el('Save').disabled=true;
-  try{
-   let id=parse(el('URL').value,type);if(id.startsWith('@'))id=await resolve(id);
-   if(el('Edit').hidden||el('Name').value.trim()!==name||el('Type').value!==type)return;
-   if(library.some(x=>x.type===type&&x.id===id))throw Error('Bu içerik zaten kitaplığında.');
-   library.unshift({type,id,name,progress:{},last:'',pos:0});filter='all';msg('');persist();el('Form').reset();el('Type').onchange();el('Edit').hidden=true;draw()
-  }catch(e){msg(e.message)}finally{el('Save').disabled=false;el('Key').value=''}
- };
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{locked=true;msg('İzleme konumları okunamadı. Eski kayıtlar korunuyor.')}
+ library=catalog.map(entry=>{
+  const old=saved[entry.type+'|'+entry.id]||{},progress=Object.create(null);
+  for(const [id,p] of Object.entries(old.progress||{})){
+   if(!valid(id)||!p)continue;
+   progress[id]={at:Math.max(0,Number(p.at)||0),duration:Math.max(0,Number(p.duration)||0),done:p.done===true,marks:Array.isArray(p.marks)?p.marks.filter(t=>Number.isInteger(t)&&t>=0):[]}
+  }
+  return {...entry,progress,last:valid(old.last)?old.last:'',pos:Number.isInteger(old.pos)?old.pos:0}
+ });
  for(const b of el('Filters').children)b.onclick=()=>{filter=b.dataset.kind;draw()};
  el('Jump').onchange=()=>{const n=Number(el('Jump').value);if(ids[n]&&n!==index){capture();index=n;mount()}};
  el('Back').onclick=()=>{if(index>0){capture();index--;mount()}};
@@ -5812,7 +5769,7 @@ function init(){
  };
  window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});draw()
 }
-return {init,leave(){if(current)close();el('Key').value='';el('Edit').hidden=true}}
+return {init,leave(){if(current)close();}}
 })();
 
 async function init(){
