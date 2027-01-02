@@ -366,6 +366,7 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 #academyTab [hidden]{display:none!important}#academyTab h2,#acNow{margin:0;overflow-wrap:anywhere}#academyTab .panel{margin-top:14px}#acShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.acWide{grid-column:1/-1}#acMsg:empty{display:none}#acMsg{color:var(--gold)}#acStage{scroll-margin-top:96px}#acScreen iframe,#acScreen>div{width:100%;aspect-ratio:16/9;height:auto;min-height:210px;border:0;display:block;background:#080e16;margin:14px 0}#acFilters,#acMarks{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#acFilters button,#acMarks button{font-size:13px;min-height:38px;padding:7px 12px;border-radius:30px}#acFilters [aria-pressed=true]{color:var(--accent);background:#8ce2ca15;border-color:var(--accent)}.acItem{display:flex;align-items:center;gap:7px;padding:12px;background:linear-gradient(122deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:19px;min-width:0}
 .acItem .acPlay{width:100%;flex:1;display:flex;align-items:center;gap:13px;background:none;border:0;text-align:left;min-width:0;padding:4px;white-space:normal}.acPlay>span:first-child{display:grid;place-items:center;flex:none;width:48px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);font-size:20px}.acPlay>span+span{flex:1;min-width:0;overflow-wrap:anywhere}.acPlay b,.acPlay small{display:block}.acPlay b{font-size:16px;line-height:1.35;margin:4px 0}.acPlay small{font-weight:500;font-size:12px;color:var(--muted)}.acPlay small:first-child{color:var(--ink)}.acItem progress{width:100%;height:5px;accent-color:var(--ink)}#academyTab a{color:var(--accent)}#acShelf .acWide{padding:26px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted)}
 @media(max-width:760px){#acShelf{grid-template-columns:minmax(0,1fr)}#acFilters button{padding:6px 9px}#acStage{padding:10px}}
+#acSections{display:flex;gap:5px;margin:16px 0;background:var(--surface-soft);padding:5px;border-radius:16px}#acSections button{flex:1;border:0;background:transparent;font-weight:650}#acSections [aria-pressed=true]{background:#8ce2ca17;color:var(--accent)}#acLast{color:var(--accent);width:100%}#acFind,#acLast,#acChapters{margin:12px 0}#acDirectory{margin:16px 0}.acTopic{border-top:1px solid var(--border);padding:14px 0}.acTopic summary{cursor:pointer;font-size:14px;font-weight:650}.acTopic[open] summary{color:var(--accent)}.acGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px;margin-top:12px}.acGrid button{white-space:normal;overflow-wrap:anywhere;min-height:50px}.acItem .acPlay .acCover{background:linear-gradient(140deg,#8355b9,#3d316f);color:white;box-shadow:inset 5px 0 #ffffff20;border-radius:4px 10px 10px 4px;height:86px;width:66px;font-size:17px}
 </style></head>
 <body>
 <main>
@@ -414,13 +415,13 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 
 <div id="academyTab" class="tab" role="tabpanel" aria-labelledby="nav-academyTab">
 <h2>Video Akademisi</h2>
-<p role="status" id="acMsg"></p>
+<div id="acSections"><button id="acPicks">Seçme Sorular</button><button id="acBooks">Kitap Çözümleri</button></div><p role="status" id="acMsg"></p>
 <section class="panel" id="acStage" hidden>
 <div class="top"><h3 id="acNow"></h3><button type="button" id="acClose">Kapat</button></div>
 <div id="acScreen"></div>
 <div class="actions"><button id="acBack" type="button">← Önceki</button><span id="acIndex"></span><button id="acNext" type="button">Sonraki →</button><button id="acMark" type="button">+ Soru işaretle</button></div>
 <label id="acJumpWrap" hidden>Videoya geç<select id="acJump"></select></label><div id="acMarks"></div>
-<small>Seçimin dışına geçiş algılanırsa oynatıcı kapanır. Harici bağlantılar için AppBlock açık kalsın.</small>
+<div id="acDirectory" hidden><button id="acLast" hidden></button><input type="search" id="acFind" aria-label="Konu veya test ara" placeholder="Konu veya test ara"><small id="acCount"></small><button id="acRetry" hidden>Başlıkları tekrar al</button><div id="acChapters"></div></div><small>Seçimin dışına geçiş algılanırsa oynatıcı kapanır. Harici bağlantılar için AppBlock açık kalsın.</small>
 </section>
 <div id="acFilters"><button data-kind="all" aria-pressed="true">Tümü</button><button data-kind="video">Videolar</button><button data-kind="list">Listeler</button><button data-kind="channel">Kanallar</button></div>
 <div id="acShelf"></div>
@@ -5621,8 +5622,8 @@ function initSleepTracking(){
 }
 
 const academy=(()=>{
-const el=id=>document.getElementById('ac'+id),key='yks-rpg.academy.v1',types={video:'Video',list:'Oynatma listesi',channel:'Kanal'};
-let library=[],filter='all',current=null,ids=[],index=0,player=null,epoch=0,clock,limit,loader=null,locked=false;
+const el=id=>document.getElementById('ac'+id),key='yks-rpg.academy.v1',types={book:'2026 · Soner Akıncı',video:'Video',list:'Oynatma listesi',channel:'Kanal'};
+let books=true,library=[],filter='all',current=null,ids=[],index=0,player=null,epoch=0,clock,limit,loader=null,locked=false;
 const msg=t=>el('Msg').textContent=t;
 const valid=id=>typeof id==='string'&&/^[\w-]{11}$/.test(id);
 
@@ -5640,24 +5641,102 @@ function videoId(raw){
  }catch{return ''}
 }
 
-const catalog=Object.freeze([]);
+const catalog=Object.freeze([{type:'book',name:'Orijinal AYT Matematik',id:'PLSKqG1c0berd9gjLHNHFMuyvMaioJzUDd'}]);
+let batch=0;
+const titles=new Map(),topics=new Set();
+function splitTitle(raw){
+ const name=raw.split('|')[0].trim(),m=name.match(/^(.+?)\s+test\s*[-.:#]?\s*(\d{1,3})(?:\s+(.*))?$/i);
+ if(!m)return {topic:'Diğer çözümler',label:name};
+ return {topic:m[1].trim().replace(/\s+/g,' ').toLocaleUpperCase('tr-TR'),label:'Test '+m[2].padStart(2,'0')+(m[3]?' · '+m[3]:''),n:Number(m[2])}
+}
+function solution(id,i){
+ const title=titles.get(id);
+ if(!title)return 'Video '+(i+1);
+ const t=splitTitle(title);return t.n?t.topic+' · '+t.label:t.label
+}
+function directory(){
+ if(current?.type!=='book'||!ids.length)return;
+ const root=el('Chapters'),q=el('Find').value.trim().toLocaleUpperCase('tr-TR'),groups=new Map();
+ let found=0;
+ ids.forEach((id,i)=>{
+  if(!titles.has(id))return;
+  found++;
+  const t=splitTitle(titles.get(id));
+  if(![t.topic,t.label].join(' ').toLocaleUpperCase('tr-TR').includes(q))return;
+  if(!groups.has(t.topic))groups.set(t.topic,[]);
+  groups.get(t.topic).push({...t,id,i})
+ });
+ el('Count').textContent=found+' / '+ids.length+' başlık';
+ const selected=ids[index];
+ if(selected)el('Now').textContent=current.name+' · '+solution(selected,index);
+ root.replaceChildren();
+ for(const [topic,items] of groups){
+  const d=pqEl('details','acTopic'),grid=pqEl('div','acGrid');
+  d.open=!!q||topics.has(topic);
+  d.ontoggle=()=>{if(d.isConnected&&!el('Find').value)d.open?topics.add(topic):topics.delete(topic)};
+  d.append(pqEl('summary','',topic+' · '+items.length));
+  for(const t of items.sort((a,b)=>a.n-b.n||a.i-b.i)){
+   const b=pqBtn(t.label,()=>go(t.i),selected===t.id?'primary':'');
+   b.title=titles.get(t.id);grid.append(b)
+  }
+  d.append(grid);root.append(d)
+ }
+ if(!groups.size&&q)root.append(pqEl('p','notice','Eşleşen başlık bulunamadı.'));
+ const rec=current.progress[current.last],i=ids.indexOf(current.last);
+ el('Last').hidden=i<0;
+ if(i>=0){el('Last').textContent='Son çözüm · '+solution(current.last,i)+(rec?.at?' · '+stamp(rec.at):'');el('Last').onclick=()=>go(i)}
+}
+function go(i){
+ if(!ids[i])return;capture();index=i;mount();directory();el('Stage').scrollIntoView({block:'start'})
+}
+async function loadTitles(){
+ const version=++batch,queue=[];
+ el('Retry').hidden=true;
+ for(const id of ids){
+  try{const cached=JSON.parse(localStorage.getItem(key+'.title.'+id));if(cached?.time>Date.now()-604800000&&typeof cached.title==='string')titles.set(id,cached.title)}catch{}
+  if(!titles.has(id))queue.push(id)
+ }
+ directory();
+ let done=0,failed=0;
+ async function worker(){
+  while(version===batch&&queue.length&&!(failed>=8&&failed===done)){
+   const id=queue.shift();
+   try{
+    const url='https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id);
+    const res=await fetch(url,{signal:AbortSignal.timeout(7000),referrerPolicy:'no-referrer'});
+    if(!res.ok)throw Error();
+    const {title}=await res.json();if(typeof title!=='string'||!title.trim())throw Error();
+    titles.set(id,title);
+    try{localStorage.setItem(key+'.title.'+id,JSON.stringify({title,time:Date.now()}))}catch{}
+   }catch{failed++}
+   if(version!==batch)return;
+   if(++done%12===0)directory()
+  }
+ }
+ await Promise.all([worker(),worker(),worker()]);
+ if(version!==batch)return;
+ directory();el('Retry').hidden=!failed;
+ if(failed)el('Count').textContent+=' · Eksik başlıklar için liste sırasını kullan.'
+}
+
 function persist(){
  if(COACH_MODE||locked)return;
  try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(library.map(({type,id,progress,last,pos})=>[type+'|'+id,{progress,last,pos}]))))}catch{msg('Cihaza yazılamadı. Değişiklikler sayfa kapanınca kaybolabilir.')}
 }
 function stamp(s){return formatStudyClock(s).replace(/^00:/,'')}
 function draw(){
+ el('Filters').hidden=books;el('Books').setAttribute('aria-pressed',String(books));el('Picks').setAttribute('aria-pressed',String(!books));
  const root=el('Shelf');root.replaceChildren();
  for(const b of el('Filters').children)b.setAttribute('aria-pressed',String(b.dataset.kind===filter));
  for(const item of library){
-  if(filter!=='all'&&item.type!==filter)continue;
+  if((item.type==='book')!==books||(!books&&filter!=='all'&&item.type!==filter))continue;
   const row=pqEl('article','acItem'),play=pqBtn('',()=>openItem(item),'acPlay'),desc=pqEl('span'),p=item.progress[item.last];
-  row.style.setProperty('--ink',{video:'var(--accent)',list:'var(--blue)',channel:'var(--gold)'}[item.type]);
+  row.style.setProperty('--ink',{book:'var(--violet)',video:'var(--accent)',list:'var(--blue)',channel:'var(--gold)'}[item.type]);
   let status=p?.done?'İzlendi':p?.at?stamp(p.at)+' · Devam et':'İzle';
   if(item.type!=='video'&&p)status=(item.pos+1)+'. video · '+status;
-  desc.append(pqEl('small','',types[item.type]),pqEl('b','',item.name),pqEl('small','',status));
-  if(p?.duration){const bar=pqEl('progress');bar.max=p.duration;bar.value=p.done?p.duration:p.at;bar.setAttribute('aria-label','İzlenen süre');desc.append(bar)}
-  play.append(pqEl('span','','▶'),desc);
+  if(books)status=p?'Son çözüm · '+solution(item.last,item.pos)+(p.at?' · '+stamp(p.at):''):'Konu ve test seç';desc.append(pqEl('small','',types[item.type]),pqEl('b','',item.name),pqEl('small','',status));
+  if(!books&&p?.duration){const bar=pqEl('progress');bar.max=p.duration;bar.value=p.done?p.duration:p.at;bar.setAttribute('aria-label','İzlenen süre');desc.append(bar)}
+  play.append(books?pqEl('span','acCover','AYT'):pqEl('span','','▶'),desc);
   row.append(play);root.append(row)
  }
  if(!root.children.length)root.append(pqEl('div','acWide',library.length?'Bu kategoride kayıt yok.':'Henüz ders eklenmedi.'))
@@ -5683,18 +5762,18 @@ function capture(){
   Object.assign(p,{at,duration,done:false});current.last=id;current.pos=index;persist()
  }catch{}
 }
-function close(){capture();destroy();current=null;ids=[];el('Stage').hidden=true;draw()}
+function close(){batch++;capture();destroy();current=null;ids=[];el('Stage').hidden=true;draw()}
 function fail(text){close();msg(text)}
 function controls(){
- el('Back').disabled=index<=0;el('Next').disabled=index+1>=ids.length;
+ el('Back').disabled=index<=0;el('JumpWrap').firstChild.textContent=current?.type==='book'?'Liste sırası':'Videoya geç';el('Next').disabled=index+1>=ids.length;
  el('Index').textContent=ids.length>1?(index+1)+' / '+ids.length:'';
- el('JumpWrap').hidden=ids.length<2;
- if(ids.length>1){
-  const jump=el('Jump');jump.replaceChildren();
+ el('JumpWrap').hidden=!ids.length||(ids.length===1&&index>=0);
+ if(ids.length>1||index<0){
+  const jump=el('Jump');jump.replaceChildren();if(index<0)jump.add(new Option("Video seç","-1"));
   ids.forEach((v,i)=>{const rec=current.progress[v];jump.add(new Option((i+1)+'. video'+(rec?.done?' · İzlendi':rec?.at?' · '+stamp(rec.at):''),String(i)))});
   jump.value=String(index)
  }
- el('Mark').disabled=!player||!ids[index];
+ el('Mark').disabled=!player||!ids[index];if(current?.type==='book')directory();
  const wrap=el('Marks');wrap.replaceChildren();
  for(const t of current.progress[ids[index]]?.marks||[]){
   const b=pqBtn('⚑ '+stamp(t),()=>{if(player)player.seekTo(t,true);else{current.progress[ids[index]].at=t;current.progress[ids[index]].done=false;mount()}});
@@ -5707,7 +5786,8 @@ function inspect(p,state){
  if(!ids.length){
   const values=p.getPlaylist?.();
   if(Array.isArray(values)&&values.length&&values.every(valid)){
-   ids=values.slice();index=Math.max(0,ids.indexOf(current.last));mount();return
+   ids=values.slice();if(current.type==='book'){destroy();index=-1;controls();loadTitles();return}
+   index=Math.max(0,ids.indexOf(current.last));mount();return
   }
   if(state===1)fail('Liste doğrulanamadı. Tek video bağlantısıyla deneyebilirsin.');return
  }
@@ -5744,10 +5824,14 @@ async function mount(){
 }
 function openItem(item){
  if(current)close();msg('');current=item;ids=item.type==='video'?[item.id]:[];index=0;
+ el('Directory').hidden=!books;el('Chapters').replaceChildren();el('Find').value='';el('Count').textContent='';el('Last').hidden=true;el('Retry').hidden=true;topics.clear();
  el('Now').textContent=item.name;el('Stage').hidden=false;mount();el('Stage').scrollIntoView({block:'start'})
 }
 function init(){
  if(COACH_MODE)return
+ el('Find').oninput=directory;el('Retry').onclick=loadTitles;
+ function section(value){if(current)close();books=value;filter='all';msg('');draw()}
+ el('Picks').onclick=()=>section(false);el('Books').onclick=()=>section(true);
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{locked=true;msg('İzleme konumları okunamadı. Eski kayıtlar korunuyor.')}
  library=catalog.map(entry=>{
