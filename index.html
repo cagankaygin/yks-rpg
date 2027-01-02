@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.128</title>
+<title>YKS RPG V3.129</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -356,10 +356,16 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 .periodChoices label:has(:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .periodChoices input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:none;accent-color:var(--accent)}
 @media(max-width:560px){.periodBox>summary{padding:14px 10px;gap:8px}.periodBadge{height:36px;width:36px;font-size:15px;border-radius:12px}.periodTitle strong{font-size:15px}.periodTitle small{font-size:9px;letter-spacing:.04em}.periodList{margin:0 6px 7px;padding:4px}.periodActions{padding:0 10px 10px;gap:5px}.periodActions button{padding:6px 9px}.periodCount{font-size:12px}.periodBox .flowCard{padding:10px}.periodFoot{padding:11px}.periodEditor .actions{gap:5px}}
+</style><style>
+.periodTotals{display:grid;justify-items:end;gap:3px;flex:none;font-variant-numeric:tabular-nums}
+.periodTotals .periodCount{font-size:12px;color:var(--muted)}
+.periodElapsed{font-size:clamp(15px,2vw,20px);letter-spacing:.015em;color:var(--round);line-height:1.25}
+.flowControls .parkFocusButton{border-color:color-mix(in srgb,var(--shine,var(--accent)) 40%,transparent);color:var(--shine,var(--accent));gap:5px}
+@media(max-width:420px){.periodBox>summary{gap:6px}.flowControls .parkFocusButton{font-size:12px;padding-inline:8px}.periodTotals{gap:2px}}
 </style></head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 6l12 8L28 6v7l-12 8L4 13zM5 19l11 8 11-8"/></svg></span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.128</span></div><p class="sub">Gün başlangıcı 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 6l12 8L28 6v7l-12 8L4 13zM5 19l11 8 11-8"/></svg></span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.129</span></div><p class="sub">Gün başlangıcı 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">KULLANILABİLİR XP</span><div class="big" id="balance">0 XP</div></div><div id="ticketDial" title="Boş gün bileti için biriken XP"><b id="ticketDialText">%0</b></div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></svg>Günlük</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H4v16h16V5h-5M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3"/></svg>Yapılacaklar</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>Odaklanma</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/></svg>Gelişme</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>Denemeler</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v15H3zM3 10h18M9 10v10m6-10v10M7 3v4m10-4v4"/></svg>Plan</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3zM5 3h14v4M9 11h6m-3 4v2"/></svg>Zor Soru</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Konu Takibi</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM9 9a3 3 0 1 1 4 3l-1 1m0 2h.01"/></svg>Hocaya Sor</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 1 1 8 0v3"/></svg>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H4zM8 3v6h8V3m-8 18v-8h9v8"/></svg>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
@@ -2282,7 +2288,8 @@ function renderParkDaily(){
   meta.textContent=item.carry?fmt(item.carry.day)+' gününden · Bugünkü telafi '+formatStudyDuration(spent)+' · '+parkRemainingWork(day,item.key)+' kaldı':(target?'Hedef '+formatStudyDuration(target)+' · ':'Süre atanmamış · ')+'Çözüm '+formatStudyDuration(spent)+(done&&target&&spent<target?' · '+formatStudyDuration(target-spent)+' kazanıldı':makeup?' · '+parkRemainingWork(day,item.key)+' kaldı':'');
   left.append(name,meta,analysisTime);r.append(left);
   const actions=document.createElement('div');actions.className='parkRowActions';const choice=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');choice.className='parkAnalysisChoice';check.type='checkbox';check.checked=analyzing;check.setAttribute('aria-label',item.label+' yanlış analizi');check.disabled=COACH_MODE||day!==today()||!!run&&!active||!!studyBreakRunning()&&!active;check.onchange=()=>{if(!parkToggleAnalysis(day,item.key,check.checked))check.checked=analyzing};caption.textContent='Yanlış analizi';choice.title='Çözümü kaydedip ek analiz süresini başlatır. İşareti kaldırınca analiz kaydedilir.';choice.append(check,caption);actions.append(choice);
-  if(!done){const b=document.createElement('button');b.type='button';b.className=makeup?'gold':'primary';b.textContent=active?(analyzing?'Analiz sürüyor':'Çalışıyor'):makeup?'Telafiye başla':spent?'Devam et':'▶ Başlat';b.disabled=COACH_MODE||day!==today()||!!run||!!studyBreakRunning();b.onclick=()=>{if(item.key===VAULT_GOAL_KEY){startVaultGoal(vaultAytEnabled(day)?undefined:'TYT');return}startStudyTimerForTask(item.key,item.label)};actions.append(b)}
+  if(!done){const b=document.createElement('button');b.type='button';b.className=makeup?'gold':'primary';b.textContent=active?(analyzing?'Analiz sürüyor':'Çalışıyor'):makeup?'Telafiye başla':spent?'Devam et':'▶ Başlat';b.disabled=COACH_MODE||day!==today()||!!run||!!studyBreakRunning();b.onclick=()=>{if(item.key===VAULT_GOAL_KEY){startVaultGoal(vaultAytEnabled(day)?undefined:'TYT');return}startStudyTimerForTask(item.key,item.label)};actions.append(b);
+   if(!active&&item.key!==VAULT_GOAL_KEY)actions.append(sessionFocusButton(b,()=>studyRunning()?.day===day&&studyRunning()?.taskKey===item.key,item.label))}
   if(active&&run.parkMode){const focus=parkFocusButton();focus.dataset.parkFocus=item.key;actions.append(focus)}
   r.append(actions);if(makeup&&!done)r.append(renderParkRemainingQuestions(day,item));if(item.carry)r.append(parkCarryControls(day,item));return r;
  }
@@ -2770,7 +2777,11 @@ function periodDeck(day,deck,order,items){
   const title=p.name||[...new Set(block.map(r=>{const t=items.find(x=>x.key===r.key),key=taskSubject(t.ref.day,t.ref.slot);return VAULT_SUBJECTS[key]||EXTRA_NAMES[key]||t.label}))].slice(0,3).join(' + ');
   name.append(pqEl('small','',no+'. PERİYOT · '+(all?'TAMAMLANDI':active?'SIRADA':'PLANLANDI')),pqEl('strong','',title));
   for(const r of block)steps.append(pqEl('i',complete(r)?'filled':''));
-  name.append(steps);summary.append(pqEl('span','periodBadge',all?'✓':String(no).padStart(2,'0')),name,pqEl('b','periodCount',done+' / '+block.length));box.append(summary);
+  const totals=pqEl('span','periodTotals'),elapsed=pqEl('b','periodElapsed','00:00:00');
+  elapsed.title='Net periyot süresi · analiz dahil, molalar hariç';elapsed.setAttribute('role','timer');elapsed.setAttribute('aria-label','Net periyot süresi');
+  totals.append(elapsed,pqEl('span','periodCount',done+' / '+block.length+' oturum'));
+  const members=block.map(r=>cards[order.indexOf(r)]);
+  name.append(steps);summary.append(pqEl('span','periodBadge',all?'✓':String(no).padStart(2,'0')),name,totals);box.append(summary);
   const controls=pqEl('div','periodActions'),rest=STUDY_BREAK_TYPES[p.rest];
   controls.append(pqEl('span','',rest.seconds?'☕ '+rest.seconds/60+' dk mola':'☕ Serbest mola'));
   if(!COACH_MODE){
@@ -2786,12 +2797,13 @@ function periodDeck(day,deck,order,items){
   const footer=pqEl('div','periodFoot');box.append(footer);
   let previous='';
   footer.refresh=()=>{
+   timerText(elapsed,formatStudyClock(members.reduce((sum,c)=>sum+(c.netSeconds||0),0)));
    const br=studyBreakRunning(),own=br?.taskKey==='round:'+p.id&&br.day===day;
    const mode=[own,!!br,!!studyRunning(),day===today()].join('|');
    if(previous!==mode){
     previous=mode;footer.replaceChildren();footer.hidden=!all&&!own;
     if(own){
-     footer.append(pqEl('strong','periodClock'));
+     footer.append(pqEl('strong','periodClock'),parkFocusButton());
      if(!COACH_MODE)footer.append(pqBtn(after<0?'Molayı bitir':'Molayı bitir ve ilerle',()=>{if(studyBreakRunning()?.taskKey!=='round:'+p.id)return;endStudyBreak();if(after>=0)periodJump(after)},'primary'))
     }else if(all){
      footer.append(pqEl('strong','','✓ Periyot bitti!'));
@@ -2875,6 +2887,17 @@ function flowCurrentPart(key){
  const cards=Array.from(document.querySelectorAll('#tasks .flowCard')).filter(c=>c.dataset.timerKey===key);
  const current=cards.find(c=>c.dataset.nextPeriod==='yes')||cards.at(-1);
  return Number(current?.dataset.period)||0
+}
+function sessionFocusButton(start,isActive,label){
+ const focus=parkFocusButton();
+ focus.title='Oturumu başlat ve büyük sayacı aç';
+ focus.setAttribute('aria-label',label+' · Büyük sayaç');
+ focus.onclick=()=>{
+  if(!isActive()&&!studyRunning()&&!studyBreakRunning()&&!start.disabled)start.click();
+  if(isActive())openTimerFocus()
+ };
+ focus.disabled=start.disabled&&!isActive();
+ return focus
 }
 function flowTick(){
  const run=studyRunning();
@@ -2966,7 +2989,9 @@ function flowRender(day){
   let last='';
   card.updateClock=run=>{
    const on=active(),paused=on&&run.pausedAt,analysis=on&&run.parkMode==='analysis';
-   const seconds=studySessions(day).filter(x=>x.taskKey===key&&x.parkMode!=='analysis'&&(n===1||(x.flowPart||1)===i+1)).reduce((v,x)=>v+x.seconds,0)+(on&&!analysis?runningStudySeconds():0);
+   const saved=studySessions(day).filter(x=>x.taskKey===key&&(n===1||(x.flowPart||1)===i+1)),live=on?runningStudySeconds():0;
+   card.netSeconds=saved.reduce((v,x)=>v+x.seconds,live);
+   const seconds=saved.reduce((v,x)=>x.parkMode==='analysis'?v:v+x.seconds,analysis?0:live);
    const quota=b-a;
    timerText(clock,formatStudyClock(analysis?runningStudySeconds():seconds));
    timerText(sub,analysis?'Yanlış analizi':paused?'Molada':quota?(seconds<quota?'Kalan '+formatStudyClock(quota-seconds):'Hedef süre doldu'):on?'Çalışıyor':'Net süre');
@@ -2974,6 +2999,7 @@ function flowRender(day){
    const mode=[on,!!paused,!!run,!!studyBreakRunning(),analysis,day===today()].join('|');if(mode===last)return;last=mode;
    card.classList.toggle('running',!!on);buttons.replaceChildren();if(COACH_MODE||day!==today())return;
    if(on){
+    buttons.append(parkFocusButton());
     if(!analysis&&!paused)buttons.append(pqBtn('Analiz',()=>{
      if(!active())return;
      endRunningStudySession(run.label,key);if(!startStudyTimerForTask(key,name,{analysis:true,flowPart:i+1})){save();render()}
@@ -2985,7 +3011,7 @@ function flowRender(day){
     return
    }
    const start=pqBtn(seconds?'Devam et':'▶ Başlat',()=>{if(selected===day)startStudyTimerForTask(key,name,{flowPart:i+1})},'primary');
-   start.disabled=!!run||!!studyBreakRunning();buttons.append(start)
+   start.disabled=!!run||!!studyBreakRunning();buttons.append(start,sessionFocusButton(start,active,name))
   };
   deck.append(card)
  });
@@ -3007,7 +3033,7 @@ function renderExtra(){
   const xp=document.createElement('span');xp.className='xp';xp.textContent='+'+xpFor(selected,k)+' XP';label.append(input,subjectIcon(k),name,xp);
   const row=document.createElement('div');row.className='extraStudy';row.dataset.studyExtra=k;row.append(label);
   const controls=document.createElement('div');controls.className='extraStudyTimer';const time=document.createElement('span');time.className='extraStudyTime';controls.append(time);
-  for(const [action,text,handler] of [['start','⏱ Başlat',()=>startExtraStudyTimer(k)],['pause','⏸ Duraklat',toggleStudyTimerPause],['stop','■ Bitir',stopStudyTimer]]){const button=document.createElement('button');button.type='button';button.dataset.extraTimerAction=action;button.textContent=text;button.setAttribute('aria-label',EXTRA_NAMES[k]+' ek çalışma · '+text);button.onclick=handler;controls.append(button)}
+  for(const [action,text,handler] of [['start','⏱ Başlat',()=>startExtraStudyTimer(k)],['pause','⏸ Duraklat',toggleStudyTimerPause],['stop','■ Bitir',stopStudyTimer]]){const button=document.createElement('button');button.type='button';button.dataset.extraTimerAction=action;button.textContent=text;button.setAttribute('aria-label',EXTRA_NAMES[k]+' ek çalışma · '+text);button.onclick=handler;controls.append(button);if(action==='start')controls.append(sessionFocusButton(button,()=>studyRunning()?.day===selected&&studyRunning()?.taskKey===extraKey(k),EXTRA_NAMES[k]))}
   row.append(controls);if(selected<today()||planNoteText(selected,key))appendPlanNoteEditor(row,selected,key);(done?doneWrap:wrap).append(row);
  }
  $('extraMini').textContent=completedExtras(selected).length+' oturum';$('extraNotice').textContent=`${completedExtras(selected).length} ek oturum · +${extraXP(selected)} XP`;renderExtraStudyTimers();
@@ -3019,6 +3045,7 @@ function renderExtraStudyTimers(){
   row.classList.toggle('timerActive',active);timerText(row.querySelector('.extraStudyTime'),'⏱ Toplam '+formatStudyClock(studyTaskSeconds(selected,extraKey(key)))+(active?(run.pausedAt?' · Molada':' · Çalışıyor'):''));
   const start=row.querySelector('[data-extra-timer-action="start"]'),pause=row.querySelector('[data-extra-timer-action="pause"]'),stop=row.querySelector('[data-extra-timer-action="stop"]');
   start.hidden=active;start.disabled=COACH_MODE||selected!==today()||!!run||!!studyBreakRunning();
+  start.nextElementSibling.disabled=!active&&start.disabled;
   pause.hidden=!active;pause.disabled=COACH_MODE||!active;timerText(pause,run?.pausedAt?'▶ Devam Et':'⏸ Duraklat');const aria=EXTRA_NAMES[key]+' ek çalışma · '+pause.textContent;if(pause.getAttribute('aria-label')!==aria)pause.setAttribute('aria-label',aria);
   stop.hidden=!active;stop.disabled=COACH_MODE||!active;
  }
