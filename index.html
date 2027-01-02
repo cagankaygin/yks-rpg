@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1220">
-<title>YKS RPG V3.130</title>
+<title>YKS RPG V3.131</title>
 <style>
 .planAdd.freePlanAdd{display:grid;grid-template-columns:minmax(0,1fr)}
 
@@ -362,12 +362,16 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 .periodElapsed{font-size:clamp(15px,2vw,20px);letter-spacing:.015em;color:var(--round);line-height:1.25}
 .flowControls .parkFocusButton{border-color:color-mix(in srgb,var(--shine,var(--accent)) 40%,transparent);color:var(--shine,var(--accent));gap:5px}
 @media(max-width:420px){.periodBox>summary{gap:6px}.flowControls .parkFocusButton{font-size:12px;padding-inline:8px}.periodTotals{gap:2px}}
+</style><style>
+#academyTab [hidden]{display:none!important}#academyTab h2,#acNow{margin:0;overflow-wrap:anywhere}#academyTab .panel{margin-top:14px}#acForm,#acShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#acForm label{display:grid;gap:6px;font-size:13px;color:var(--muted)}#acForm input,#acForm select{width:100%;min-width:0}.acWide{grid-column:1/-1}#acMsg:empty{display:none}#acMsg{color:var(--gold)}#acStage{scroll-margin-top:96px}#acScreen iframe,#acScreen>div{width:100%;aspect-ratio:16/9;height:auto;min-height:210px;border:0;display:block;background:#080e16;margin:14px 0}#acFilters,#acMarks{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#acFilters button,#acMarks button{font-size:13px;min-height:38px;padding:7px 12px;border-radius:30px}#acFilters [aria-pressed=true]{color:var(--accent);background:#8ce2ca15;border-color:var(--accent)}.acItem{display:flex;align-items:center;gap:7px;padding:12px;background:linear-gradient(122deg,color-mix(in srgb,var(--ink) 10%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:19px;min-width:0}
+.acItem .acPlay{flex:1;display:flex;align-items:center;gap:13px;background:none;border:0;text-align:left;min-width:0;padding:4px;white-space:normal}.acPlay>span:first-child{display:grid;place-items:center;flex:none;width:48px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);font-size:20px}.acPlay>span+span{flex:1;min-width:0;overflow-wrap:anywhere}.acPlay b,.acPlay small{display:block}.acPlay b{font-size:16px;line-height:1.35;margin:4px 0}.acPlay small{font-weight:500;font-size:12px;color:var(--muted)}.acPlay small:first-child{color:var(--ink)}.acItem progress{width:100%;height:5px;accent-color:var(--ink)}#academyTab a{color:var(--accent)}#acShelf .acWide{padding:26px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted)}
+@media(max-width:760px){#acForm,#acShelf{grid-template-columns:minmax(0,1fr)}#acFilters button{padding:6px 9px}#acStage{padding:10px}}
 </style></head>
 <body>
 <main>
-<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 6l12 8L28 6v7l-12 8L4 13zM5 19l11 8 11-8"/></svg></span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.130</span></div><p class="sub">Gün başlangıcı 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
+<header class="appHeader"><div class="brand"><span class="brandMark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 6l12 8L28 6v7l-12 8L4 13zM5 19l11 8 11-8"/></svg></span><div><div class="brandLine"><h1>YKS RPG</h1><span class="version">V3.131</span></div><p class="sub">Gün başlangıcı 06.00</p></div></div><div class="headerBadges"><span class="pill" id="cloudPill">☁️ <span id="cloudStatus">Yerel</span></span><span class="pill" title="Boş gün bileti">🎟️ <span id="tickets">0</span></span><span class="pill" title="İndirim kuponu">🏷️ <span id="coupons">0</span></span></div></header>
 <section class="panel hero"><div class="heroHeading"><div><span class="overline">KULLANILABİLİR XP</span><div class="big" id="balance">0 XP</div></div><div id="ticketDial" title="Boş gün bileti için biriken XP"><b id="ticketDialText">%0</b></div></div><div class="bar"><div id="progress"></div></div><div class="heroReward"><small id="next">Sonraki tam boş gün biletine 5.000 XP</small><span class="pill">🎟️ 5.000 XP</span></div><div class="stats heroStats"><div class="stat"><small>BU HAFTA</small><b id="weekly">0</b></div><div class="stat"><small>🔥 STREAK</small><b id="topStreak">0 gün</b></div><div class="stat"><small>BUGÜNKÜ RANK</small><b id="heroRank">D-Rank</b></div><div class="stat"><small>👹 BOSS POWER</small><b id="bossMini">0/100</b><div class="bar miniBoss"><div id="heroBossProgress"></div></div></div></div><div class="heroFooter"><button id="countdown" class="viewControl" type="button">🎯 YKS tarihini ayarla</button><div class="ledgerRow"><span>Toplam <b id="earned">0</b> XP</span><span>Harcanan <b id="spent">0</b> XP</span><span>En iyi seri <b id="bestStreak">0 gün</b></span></div></div></section>
-<nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></svg>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>Odaklanma</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3zM5 3h14v4M9 11h6m-3 4v2"/></svg>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM9 9a3 3 0 1 1 4 3l-1 1m0 2h.01"/></svg>Hocaya Sor</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>Denemeler</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Konu Takibi</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/></svg>Gelişme</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H4v16h16V5h-5M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3"/></svg>Yapılacaklar</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v15H3zM3 10h18M9 10v10m6-10v10M7 3v4m10-4v4"/></svg>Plan</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 1 1 8 0v3"/></svg>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H4zM8 3v6h8V3m-8 18v-8h9v8"/></svg>Yedek</button></nav>
+<nav class="tabs" role="tablist" aria-label="Uygulama bölümleri"><button id="nav-daily" data-tab="daily" role="tab" aria-controls="daily" aria-selected="true" class="active"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></svg>Günlük</button><button id="nav-lockInTab" data-tab="lockInTab" role="tab" aria-controls="lockInTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>Odaklanma</button><button id="nav-sleepTab" data-tab="sleepTab" role="tab" aria-controls="sleepTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Uyku</button><button id="nav-vaultTab" data-tab="vaultTab" role="tab" aria-controls="vaultTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3zM5 3h14v4M9 11h6m-3 4v2"/></svg>Zor Soru</button><button id="nav-teacherTab" data-tab="teacherTab" role="tab" aria-controls="teacherTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM9 9a3 3 0 1 1 4 3l-1 1m0 2h.01"/></svg>Hocaya Sor</button><button id="nav-mockTab" data-tab="mockTab" role="tab" aria-controls="mockTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>Denemeler</button><button id="nav-sourceTab" data-tab="sourceTab" role="tab" aria-controls="sourceTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Konu Takibi</button><button id="nav-rpg" data-tab="rpg" role="tab" aria-controls="rpg" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/></svg>Gelişme</button><button id="nav-pqTab" data-tab="pqTab" role="tab" aria-controls="pqTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H4v16h16V5h-5M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3"/></svg>Yapılacaklar</button><button id="nav-planTab" data-tab="planTab" role="tab" aria-controls="planTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v15H3zM3 10h18M9 10v10m6-10v10M7 3v4m10-4v4"/></svg>Plan</button><button id="nav-academyTab" data-tab="academyTab" role="tab" aria-controls="academyTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8v8l6-4z"/></svg>Akademi</button><button id="nav-shopTab" data-tab="shopTab" role="tab" aria-controls="shopTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 1 1 8 0v3"/></svg>Mağaza</button><button id="nav-backupTab" data-tab="backupTab" role="tab" aria-controls="backupTab" aria-selected="false"><svg class="navIcon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l4 4v14H4zM8 3v6h8V3m-8 18v-8h9v8"/></svg>Yedek</button></nav>
 <div id="parkDeadlineBanner" class="parkBanner" role="status" hidden><span id="parkDeadlineText"></span><button type="button" id="parkDeadlineDismiss" aria-label="Bildirimi kapat">Kapat</button></div><div id="studyTimerMini" class="studyTimerMini" hidden><span id="studyTimerMiniLabel">Çalışıyor</span><strong id="studyTimerMiniClock">00:00:00</strong><button type="button" class="viewControl" id="studyTimerMiniOpen">Kronometreye dön</button></div>
 
 <div id="daily" class="tab active" role="tabpanel" aria-labelledby="nav-daily">
@@ -408,6 +412,30 @@ dialog.periodEditor{width:min(94vw,510px);max-height:90dvh;overflow:auto;padding
 <section class="panel"><h2>XP işlem geçmişi · Odaklanma</h2><p class="notice">Ortak kuralların ödülü günlük en fazla 55 XP; Ev modunun televizyon kuralı ayrıca günde bir kez 10 XP verir. Onaylanan sosyal programı yarıda bırakma cezası bakiyeden düşer. Haftalık ve uzun dönem XP özetleri Odaklanma net değişimini içerir.</p><div id="xpTransactions"></div></section><section class="panel"><h2>📈 Haftalık geçmiş</h2><div class="actions"><button id="prev">← Önceki hafta</button><button id="current">Bu hafta</button><button id="following">Sonraki hafta →</button></div><div id="history"></div></section>
 </div>
 
+<div id="academyTab" class="tab" role="tabpanel" aria-labelledby="nav-academyTab">
+<div class="top"><h2>Video Akademisi</h2><button type="button" class="primary" id="acAdd">＋ Ekle</button></div>
+<section id="acEdit" class="panel" hidden>
+<form id="acForm">
+<label>İçerik<select id="acType"><option value="video">Tek video</option><option value="list">Oynatma listesi</option><option value="channel">Kanal</option></select></label>
+<label>Adı<input id="acName" maxlength="80" placeholder="Örn. Türev soru kampı" required></label>
+<label class="acWide">YouTube bağlantısı<input id="acURL" autocomplete="off" required maxlength="2048"></label>
+<details id="acHelp" class="acWide" hidden><summary>@kanaladı bağlantıları</summary>
+<p>UC ile başlayan kanal kimliğini veya /channel/UC… bağlantısını anahtarsız ekleyebilirsin. @kanaladı için kendi YouTube Data API v3 anahtarın gerekir. Anahtarı bu siteyle ve bu API ile sınırla. Yalnızca kanal sorgusu için Google’a gönderilir, kaydedilmez.</p>
+<label>API anahtarı<input id="acKey" type="password" autocomplete="off"></label></details>
+<div class="actions acWide"><button class="primary" id="acSave">Kaydet</button><button type="button" id="acCancel">Vazgeç</button></div>
+</form></section>
+<p role="status" id="acMsg"></p>
+<section class="panel" id="acStage" hidden>
+<div class="top"><h3 id="acNow"></h3><button type="button" id="acClose">Kapat</button></div>
+<div id="acScreen"></div>
+<div class="actions"><button id="acBack" type="button">← Önceki</button><span id="acIndex"></span><button id="acNext" type="button">Sonraki →</button><button id="acMark" type="button">+ Soru işaretle</button></div>
+<label id="acJumpWrap" hidden>Videoya geç<select id="acJump"></select></label><div id="acMarks"></div>
+<small>Seçimin dışına geçiş algılanırsa oynatıcı kapanır. Harici bağlantılar için AppBlock açık kalsın.</small>
+</section>
+<div id="acFilters"><button data-kind="all" aria-pressed="true">Tümü</button><button data-kind="video">Videolar</button><button data-kind="list">Listeler</button><button data-kind="channel">Kanallar</button></div>
+<div id="acShelf"></div>
+<p class="notice">Kitaplık ve izleme konumu bu tarayıcıda saklanır. <a href="https://www.youtube.com/t/terms">YouTube koşulları</a> · <a href="https://policies.google.com/privacy">Gizlilik</a></p>
+</div>
 <div id="shopTab" class="tab" role="tabpanel" aria-labelledby="nav-shopTab"><div class="sectionIntro"><span class="overline">EMEĞİNİ ÖDÜLLENDİR</span><h2>🛍️ Ödül mağazası</h2><p>Biriktirdiğin XP ile kendine küçük molalar ve yeni hedefler aç.</p></div>
 <section class="panel"><div class="top"><h2>🛍️ Ödül Dükkânı</h2><span class="pill">🏷️ Kupon: <span id="couponShop">0</span></span></div><p class="notice">Ödül aldığında XP gerçekten bakiyenden düşer. Kupon varsa uygun ödülde −250 XP kullanmayı seçebilirsin.</p><div id="rewardShop"></div><div class="divider"></div><div class="actions"><button id="buy" class="primary">🎟️ 5.000 XP → Pazartesi Tam Boş Gün Bileti</button><button id="refund">Son kullanılmamış bileti iade et</button><button id="undoReward">Son mağaza alışını geri al</button></div><p id="shopnote" class="notice"></p></section>
 <section class="panel"><h2>💎 30 Gün Streak Büyük Ödülü</h2><p id="streakStatus"></p><p class="notice">XP ile satın alınmaz. En iyi streak'in 30 güne ulaştığında kalıcı olarak açılmış sayılır.</p></section>
@@ -3093,7 +3121,8 @@ function formatNumber(value,digits=2){return Number(value).toLocaleString('tr-TR
 function formatPercent(value){return value===null?'—':'%'+formatNumber(value,1)}
 function showTab(id){
  const view=$(id);
- if(!view||!view.classList.contains('tab'))return;
+ if(!view||!view.classList.contains('tab')||id==='academyTab'&&COACH_MODE)return;
+ if(!COACH_MODE&&id!=='academyTab'&&$('academyTab').classList.contains('active'))academy.leave();
  document.querySelectorAll('.tabs button').forEach(button=>{const active=button.dataset.tab===id;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));if(active)button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})});
  document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.id===id));
  // Update the newly visible panel rather than redrawing every hidden panel.
@@ -5601,8 +5630,193 @@ function initSleepTracking(){
  sleepEditorFill();
 }
 
+const academy=(()=>{
+const el=id=>document.getElementById('ac'+id),key='yks-rpg.academy.v1',types={video:'Video',list:'Oynatma listesi',channel:'Kanal'};
+let library=[],filter='all',current=null,ids=[],index=0,player=null,epoch=0,clock,limit,loader=null,locked=false;
+const msg=t=>el('Msg').textContent=t;
+const valid=id=>typeof id==='string'&&/^[\w-]{11}$/.test(id);
+
+function videoId(raw){
+ try{
+  const u=new URL(raw),host=u.hostname.replace(/^(www\.|m\.|music\.)/,'');
+  if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.port)return '';
+  let id='';
+  if(host==='youtu.be')id=u.pathname.slice(1);
+  if(host==='youtube.com'&&u.pathname==='/watch')id=u.searchParams.get('v');
+  if(host==='youtube.com'||host==='youtube-nocookie.com'){
+   const m=u.pathname.match(/^\/(?:embed|live|shorts)\/([\w-]{11})\/?$/);if(m)id=m[1]
+  }
+  return /^[\w-]{11}$/.test(id||'')?id:''
+ }catch{return ''}
+}
+
+function parse(raw,type){
+ raw=raw.trim();
+ if(type==='video'){const id=videoId(raw);if(id)return id}
+ if(type==='channel'&&/^UC[\w-]{22}$/.test(raw))return raw;
+ if(type==='channel'&&/^@[^\s/?#]+$/.test(raw))return raw;
+ let u;try{u=new URL(raw)}catch{}
+ if(!u||!['https:','http:'].includes(u.protocol)||!['youtube.com','www.youtube.com','m.youtube.com','youtu.be','music.youtube.com'].includes(u.hostname)||u.username||u.password||u.port)throw Error('Geçerli bir YouTube bağlantısı gir.');
+ if(type==='list'){
+  const id=u.searchParams.get('list');if(/^(PL|UU|OLAK5uy_|FL)[\w-]{10,100}$/.test(id||''))return id;
+  throw Error('Herkese açık bir oynatma listesi bağlantısı gir. Otomatik miksler desteklenmiyor.')
+ }
+ if(type==='channel'){
+  const [,first,second]=u.pathname.split('/');
+  if(first==='channel'&&/^UC[\w-]{22}$/.test(second||''))return second;
+  if(first?.startsWith('@'))return parse(decodeURIComponent(first),type);
+  throw Error('Kanal kimliğini veya @kanaladı bağlantısını gir.')
+ }
+ throw Error('Tek bir video bağlantısı gir.')
+}
+async function resolve(handle){
+ const token=el('Key').value.trim();if(!token){el('Help').open=true;throw Error('Bu adres için kanal kimliği veya API anahtarı gerekiyor.')}
+ const url=new URL('https://www.googleapis.com/youtube/v3/channels');
+ url.search=new URLSearchParams({part:'id',forHandle:handle});
+ const r=await fetch(url,{headers:{'X-Goog-Api-Key':token},signal:AbortSignal.timeout(12000)});
+ const id=(await r.json()).items?.[0]?.id;
+ if(!r.ok||!/^UC[\w-]{22}$/.test(id||''))throw Error('Kanal bulunamadı. Kanal kimliğini veya API anahtarını kontrol et.');
+ return id
+}
+function persist(){
+ if(COACH_MODE||locked)return;
+ try{localStorage.setItem(key,JSON.stringify(library))}catch{msg('Cihaza yazılamadı. Değişiklikler sayfa kapanınca kaybolabilir.')}
+}
+function stamp(s){return formatStudyClock(s).replace(/^00:/,'')}
+function draw(){
+ const root=el('Shelf');root.replaceChildren();
+ for(const b of el('Filters').children)b.setAttribute('aria-pressed',String(b.dataset.kind===filter));
+ for(const item of library){
+  if(filter!=='all'&&item.type!==filter)continue;
+  const row=pqEl('article','acItem'),play=pqBtn('',()=>openItem(item),'acPlay'),desc=pqEl('span'),p=item.progress[item.last];
+  row.style.setProperty('--ink',{video:'var(--accent)',list:'var(--blue)',channel:'var(--gold)'}[item.type]);
+  let status=p?.done?'İzlendi':p?.at?stamp(p.at)+' · Devam et':'İzle';
+  if(item.type!=='video'&&p)status=(item.pos+1)+'. video · '+status;
+  desc.append(pqEl('small','',types[item.type]),pqEl('b','',item.name),pqEl('small','',status));
+  if(p?.duration){const bar=pqEl('progress');bar.max=p.duration;bar.value=p.done?p.duration:p.at;bar.setAttribute('aria-label','İzlenen süre');desc.append(bar)}
+  play.append(pqEl('span','','▶'),desc);
+  const del=pqBtn('Sil',()=>{if(!confirm(item.name+' ve bu kaydın yer işaretleri silinsin mi?'))return;if(current===item)close();library=library.filter(x=>x!==item);persist();draw()});
+  del.setAttribute('aria-label',item.name+' kaydını sil');row.append(play,del);root.append(row)
+ }
+ if(!root.children.length)root.append(pqEl('div','acWide',library.length?'Bu kategoride kayıt yok.':'İlk dersini eklemek için ＋ Ekle’ye dokun.'))
+}
+function api(){
+ if(window.YT?.Player)return Promise.resolve();
+ if(!loader)loader=new Promise((ok,fail)=>{
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
+  window.onYouTubeIframeAPIReady=()=>ok();s.onerror=()=>{loader=null;s.remove();fail(Error('YouTube yüklenemedi. Bağlantıyı ve AppBlock’u kontrol et.'))};document.head.append(s)
+ });return loader
+}
+function destroy(){
+ epoch++;clearInterval(clock);clearTimeout(limit);const old=player;player=null;try{old?.destroy()}catch{}el('Screen').replaceChildren()
+}
+function capture(){
+ if(!current||!player||!ids[index])return;
+ try{
+  const id=ids[index];if(videoId(player.getVideoUrl())!==id||![1,2].includes(player.getPlayerState()))return;
+  const at=Math.floor(player.getCurrentTime()),duration=Math.floor(player.getDuration());
+  if(!Number.isFinite(at)||at<0||!duration||at>duration)return;
+  const p=current.progress[id]??={marks:[]};if(!at&&p.at)return;
+  if(p.at===at&&p.done===false)return;
+  Object.assign(p,{at,duration,done:false});current.last=id;current.pos=index;persist()
+ }catch{}
+}
+function close(){capture();destroy();current=null;ids=[];el('Stage').hidden=true;draw()}
+function fail(text){close();msg(text)}
+function controls(){
+ el('Back').disabled=index<=0;el('Next').disabled=index+1>=ids.length;
+ el('Index').textContent=ids.length>1?(index+1)+' / '+ids.length:'';
+ el('JumpWrap').hidden=ids.length<2;
+ if(ids.length>1){
+  const jump=el('Jump');jump.replaceChildren();
+  ids.forEach((v,i)=>{const rec=current.progress[v];jump.add(new Option((i+1)+'. video'+(rec?.done?' · İzlendi':rec?.at?' · '+stamp(rec.at):''),String(i)))});
+  jump.value=String(index)
+ }
+ el('Mark').disabled=!player||!ids[index];
+ const wrap=el('Marks');wrap.replaceChildren();
+ for(const t of current.progress[ids[index]]?.marks||[]){
+  const b=pqBtn('⚑ '+stamp(t),()=>{if(player)player.seekTo(t,true);else{current.progress[ids[index]].at=t;current.progress[ids[index]].done=false;mount()}});
+  const remove=pqBtn('×',()=>{current.progress[ids[index]].marks=current.progress[ids[index]].marks.filter(x=>x!==t);persist();controls()});
+  remove.setAttribute('aria-label',stamp(t)+' işaretini kaldır');const group=pqEl('span');group.append(b,remove);wrap.append(group)
+ }
+}
+function inspect(p,state){
+ const id=videoId(p.getVideoUrl());
+ if(!ids.length){
+  const values=p.getPlaylist?.();
+  if(Array.isArray(values)&&values.length&&values.every(valid)){
+   ids=values.slice();index=Math.max(0,ids.indexOf(current.last));mount();return
+  }
+  if(state===1)fail('Liste doğrulanamadı. Tek video bağlantısıyla deneyebilirsin.');return
+ }
+ if(id&&id!==ids[index]){fail('Seçili videodan çıkıldığı için oynatıcı kapatıldı.');return}
+ if(!id&&(state===1||state===3)){fail('Video doğrulanamadı. Oynatıcı kapatıldı.');return}
+ if(state===0&&id){
+  const rec=current.progress[id]??={marks:[]};rec.done=true;rec.at=0;current.last=id;current.pos=index;
+  persist();destroy();controls();draw();el('Screen').append(pqBtn('Tekrar izle',mount,'primary'));return
+ }
+ if(state===2)capture()
+}
+async function mount(){
+ destroy();const token=epoch;controls();
+ el('Screen').append(pqEl('p','notice',ids.length?'Video yükleniyor…':'Liste alınıyor…'));
+ limit=setTimeout(()=>{if(epoch===token){loader=null;fail('YouTube yanıt vermedi. Liste gizli veya bağlantı engellenmiş olabilir.')}},18000);
+ try{
+  await api();if(token!==epoch)return;
+  const slot=pqEl('div');slot.id='acYT';el('Screen').replaceChildren(slot);
+  const id=ids[index],p=current.progress[id],vars={origin:location.origin,playsinline:1,rel:0,autoplay:0};
+  if(!id)Object.assign(vars,{listType:'playlist',list:current.type==='channel'?'UU'+current.id.slice(2):current.id});
+  else if(p?.at&&!p.done)vars.start=p.at;
+  let count=0;
+  player=new YT.Player('acYT',{...(id?{videoId:id}:{}),width:'100%',height:'100%',playerVars:vars,events:{
+   onReady:e=>{
+    if(token!==epoch)return;
+    if(id)clearTimeout(limit);controls();
+    clock=setInterval(()=>{if(token!==epoch)return;inspect(e.target,e.target.getPlayerState());if(token===epoch&&++count%10===0)capture()},350);
+    inspect(e.target,e.target.getPlayerState())
+   },
+   onStateChange:e=>{if(token===epoch)inspect(e.target,e.data)},
+   onError:e=>{if(token===epoch)fail('Video veya liste açılamadı. YouTube kodu '+e.data+' · Tek video bağlantısıyla deneyebilirsin.')}
+  }})
+ }catch(e){if(token===epoch)fail('YouTube yüklenemedi. Bağlantıyı kontrol et.')}
+}
+function openItem(item){
+ if(current)close();msg('');current=item;ids=item.type==='video'?[item.id]:[];index=0;
+ el('Now').textContent=item.name;el('Stage').hidden=false;el('Edit').hidden=true;el('Key').value='';mount();el('Stage').scrollIntoView({block:'start'})
+}
+function init(){
+ if(COACH_MODE)return
+ try{library=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(library)||!library.every(x=>x&&Object.hasOwn(types,x.type)&&typeof x.name==='string'&&x.progress&&typeof x.progress==='object'&&typeof x.id==='string'&&/^[\w-]+$/.test(x.id)))throw Error()}catch{locked=true;library=[];msg('Kitaplık okunamadı. Eski kayıtlar korunuyor.');el('Add').disabled=true}
+ el('Add').onclick=()=>{if(current)close();el('Edit').hidden=false;el('Name').focus()};
+ el('Cancel').onclick=()=>{el('Edit').hidden=true;el('Key').value='';msg('')};
+ el('Type').onchange=()=>{const t=el('Type').value;el('Help').hidden=t!=='channel';el('URL').placeholder={video:'https://youtu.be/…',list:'https://www.youtube.com/playlist?list=…',channel:'UC… veya @kanaladı'}[t]};
+ el('Type').onchange();
+ el('Form').onsubmit=async e=>{
+  e.preventDefault();const name=el('Name').value.trim(),type=el('Type').value;if(!name||locked||el('Save').disabled)return;
+  el('Save').disabled=true;
+  try{
+   let id=parse(el('URL').value,type);if(id.startsWith('@'))id=await resolve(id);
+   if(el('Edit').hidden||el('Name').value.trim()!==name||el('Type').value!==type)return;
+   if(library.some(x=>x.type===type&&x.id===id))throw Error('Bu içerik zaten kitaplığında.');
+   library.unshift({type,id,name,progress:{},last:'',pos:0});filter='all';msg('');persist();el('Form').reset();el('Type').onchange();el('Edit').hidden=true;draw()
+  }catch(e){msg(e.message)}finally{el('Save').disabled=false;el('Key').value=''}
+ };
+ for(const b of el('Filters').children)b.onclick=()=>{filter=b.dataset.kind;draw()};
+ el('Jump').onchange=()=>{const n=Number(el('Jump').value);if(ids[n]&&n!==index){capture();index=n;mount()}};
+ el('Back').onclick=()=>{if(index>0){capture();index--;mount()}};
+ el('Next').onclick=()=>{if(index+1<ids.length){capture();index++;mount()}};
+ el('Close').onclick=close;
+ el('Mark').onclick=()=>{if(!player||!ids[index]||videoId(player.getVideoUrl())!==ids[index])return;
+  const p=current.progress[ids[index]]??={marks:[]},t=Math.floor(player.getCurrentTime());
+  if(Number.isFinite(t)&&!p.marks.includes(t)){p.marks.push(t);p.marks.sort((a,b)=>a-b);persist();controls()}
+ };
+ window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});draw()
+}
+return {init,leave(){if(current)close();el('Key').value='';el('Edit').hidden=true}}
+})();
+
 async function init(){
- initTimerFocus();renderTabs();load();if(ownerToken&&!COACH_MODE){try{const p=JSON.parse(localStorage.getItem(KEY+'-pending-cloud')||'null');cloudPending=!!p?.pending;lastCloudSavedAt=p?.base||null}catch(e){}}studyTimerSavedSignature=studyTimerSignature(state.studyTimer);$('studyTimerMiniOpen').onclick=()=>{showTab('lockInTab');$('studyTimerPanel').scrollIntoView({block:'start'})};initSleepTracking();$('listPlanBackups').onclick=showPlanBackups;initV32();initV33();initLockInV334();initQuestionVault();initTeacherQuestions();selected=today()<START?START:today();setCheckinButtons();cloudUi();$('studySubjectSummary').ontoggle=renderStudySubjectTimes;$('addStudySession').onclick=()=>openStudySessionEditor();$('closeStudySessionEditor').onclick=closeStudySessionEditor;$('studySessionForm').onsubmit=saveStudySessionEdit;$('studySessionEditor').onclick=e=>{if(e.target===$('studySessionEditor'))closeStudySessionEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStudySessionEditor()});$('studyTimerStart').onclick=openStudyTimerTaskPicker;$('studyTimerPause').onclick=toggleStudyTimerPause;$('studyTimerStop').onclick=stopStudyTimer;$('closeStudyTimerTaskModal').onclick=closeStudyTimerTaskPicker;$('studyTimerTaskModal').onclick=e=>{if(e.target===$('studyTimerTaskModal'))closeStudyTimerTaskPicker()};suppressCloud=!!ownerToken&&!COACH_MODE;render();suppressCloud=false;let lastCalendarDay=calendarToday(),lastStudyDay=today();setInterval(()=>{const calendar=calendarToday();if(calendar!==lastCalendarDay){const previous=lastCalendarDay;lastCalendarDay=calendar;$('sleepWakeDate').max=calendar;if($('sleepWakeDate').value===previous){$('sleepWakeDate').value=calendar;sleepEditorFill()}if(document.querySelector('.tab.active')?.id==='sleepTab')renderSleepTracking()}const current=today();if(current!==lastStudyDay){const previous=lastStudyDay;lastStudyDay=current;if(selected===previous)selected=current;render()}renderStudyTimerClock();updateMathFinishClocks()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderStudyTimerClock()});window.addEventListener('pageshow',renderStudyTimerClock);
+ initTimerFocus();if(COACH_MODE)$('nav-academyTab').remove();else academy.init();renderTabs();load();if(ownerToken&&!COACH_MODE){try{const p=JSON.parse(localStorage.getItem(KEY+'-pending-cloud')||'null');cloudPending=!!p?.pending;lastCloudSavedAt=p?.base||null}catch(e){}}studyTimerSavedSignature=studyTimerSignature(state.studyTimer);$('studyTimerMiniOpen').onclick=()=>{showTab('lockInTab');$('studyTimerPanel').scrollIntoView({block:'start'})};initSleepTracking();$('listPlanBackups').onclick=showPlanBackups;initV32();initV33();initLockInV334();initQuestionVault();initTeacherQuestions();selected=today()<START?START:today();setCheckinButtons();cloudUi();$('studySubjectSummary').ontoggle=renderStudySubjectTimes;$('addStudySession').onclick=()=>openStudySessionEditor();$('closeStudySessionEditor').onclick=closeStudySessionEditor;$('studySessionForm').onsubmit=saveStudySessionEdit;$('studySessionEditor').onclick=e=>{if(e.target===$('studySessionEditor'))closeStudySessionEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStudySessionEditor()});$('studyTimerStart').onclick=openStudyTimerTaskPicker;$('studyTimerPause').onclick=toggleStudyTimerPause;$('studyTimerStop').onclick=stopStudyTimer;$('closeStudyTimerTaskModal').onclick=closeStudyTimerTaskPicker;$('studyTimerTaskModal').onclick=e=>{if(e.target===$('studyTimerTaskModal'))closeStudyTimerTaskPicker()};suppressCloud=!!ownerToken&&!COACH_MODE;render();suppressCloud=false;let lastCalendarDay=calendarToday(),lastStudyDay=today();setInterval(()=>{const calendar=calendarToday();if(calendar!==lastCalendarDay){const previous=lastCalendarDay;lastCalendarDay=calendar;$('sleepWakeDate').max=calendar;if($('sleepWakeDate').value===previous){$('sleepWakeDate').value=calendar;sleepEditorFill()}if(document.querySelector('.tab.active')?.id==='sleepTab')renderSleepTracking()}const current=today();if(current!==lastStudyDay){const previous=lastStudyDay;lastStudyDay=current;if(selected===previous)selected=current;render()}renderStudyTimerClock();updateMathFinishClocks()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderStudyTimerClock()});window.addEventListener('pageshow',renderStudyTimerClock);
  if(COACH_MODE){await loadCoachCloud();setInterval(loadCoachCloud,30000)}
  else if(ownerToken){const ok=await pullOwnerCloud();render();if(!ok){const retry=async()=>{if(!ownerToken||cloudReady)return;if(await pullOwnerCloud())render();else setTimeout(retry,15000)};setTimeout(retry,15000)}}
 }
